@@ -1,0 +1,39 @@
+zBoard is a fast, modern keyboard for Android – free, open source and offline.
+
+Everything you type stays on your device. zBoard has no internet permission, shows no ads and collects no data. Unlike typical cloud keyboards, zBoard learns on your device only – and you can turn learning off or delete it at any time.
+
+TYPE THE WAY YOU'RE USED TO
+• Word suggestions and auto-correction in 18 languages: English, German, French, Spanish, Italian, Dutch, Polish, Czech, Hungarian, Romanian, Turkish, Vietnamese, Greek, Russian, Ukrainian, Bulgarian, Arabic and Chinese (Pinyin)
+• Multilingual typing: up to three languages at once, no switching needed
+• Next-word suggestions – and whole phrases like "best regards"
+• Personal dictionary with shortcuts ("brb" → "be right back")
+• Email addresses are suggested once you've typed them
+
+GLIDE INSTEAD OF TAP
+• Glide typing: enter words by sliding from letter to letter
+• Slide along the space bar to move the cursor
+• Slide left from the delete key to delete whole words
+• Text editing with arrow keys, select, copy, cut and paste
+
+EMOJI, CLIPBOARD, VOICE
+• Over 1,800 emoji with skin tones, "recently used" and search in all 18 languages
+• Clipboard history with pinning – passwords are never kept
+• Voice typing via your device's speech recognition, offline by default
+
+MAKE IT YOURS
+• Themes: light, dark, Material You or your own background image
+• Floating keyboard, split keyboard for tablets and foldables, one-handed mode
+• Number row, keyboard height, sound and vibration
+• Backup & restore: take your settings and everything learned along as a file – no account needed
+
+EXTEND IT WITH PLUGINS
+zBoard itself stays offline. If you want more, install a plugin app – only the plugin gets internet access:
+• zBoard DeepL – translate right in the keyboard
+• zBoard Pen – write with your finger or stylus
+• zBoard Sync – sync words and settings between devices
+
+OPEN SOURCE
+zBoard is free software under the BSD 2-Clause License. Source code on GitHub:
+github.com/World-of-Bytes/zBoard
+
+A World of Bytes project – world-of-bytes.de

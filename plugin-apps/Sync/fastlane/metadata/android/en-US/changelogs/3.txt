@@ -1,0 +1,1 @@
+First store release: sync settings, learned words, personal dictionary and email addresses via Google Drive, OneDrive, Dropbox or WebDAV.

@@ -1,0 +1,29 @@
+Translate without switching apps: zBoard DeepL is a plugin for the free keyboard zBoard.
+
+Type your message as usual, tap the puzzle icon above the keyboard and pick the target language – the text in the field is translated and replaced. Don't like the result? "Undo" brings back the original.
+
+HOW IT WORKS
+• Translates the selected text or – without a selection – the whole field
+• 15 target languages of your choice
+• Works in every app where you type with zBoard
+• A free DeepL API Free key is all you need
+
+YOUR DATA
+• zBoard itself has no internet permission – only this plugin does.
+• Text is only sent to DeepL when you explicitly tap "Translate".
+• The plugin has to be turned on in zBoard first; until then it sees no text.
+• zBoard never offers plugins in password fields.
+• Your API key stays on your device. No account with us, no ads, no tracking.
+
+SETUP
+1. Install zBoard and enable it as your keyboard.
+2. Enter your API key in zBoard DeepL and choose target languages.
+3. In zBoard, go to Settings → Plugins and turn on "zBoard DeepL".
+
+Requires the keyboard app zBoard (free) and a DeepL API key.
+
+Open source (BSD 2-Clause): github.com/World-of-Bytes/zBoard
+
+"DeepL" is a trademark of DeepL SE. zBoard DeepL is an independent app by World of Bytes and uses the official DeepL API.
+
+A World of Bytes project – world-of-bytes.de

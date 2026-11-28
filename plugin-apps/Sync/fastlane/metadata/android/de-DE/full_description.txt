@@ -1,0 +1,31 @@
+Neues Handy, Tablet dazu? zBoard Sync hält die freie Tastatur zBoard auf all deinen Geräten auf demselben Stand.
+
+Abgeglichen werden deine Einstellungen, gelernte Wörter und Wortfolgen, dein persönliches Wörterbuch und gemerkte E-Mail-Adressen – über einen Speicher, den du selbst wählst.
+
+DEIN SPEICHER, DEINE WAHL
+• Google Drive – im versteckten App-Ordner
+• Microsoft OneDrive – im Ordner „Apps/zBoard Sync“
+• Dropbox – im eigenen App-Ordner
+• WebDAV – HiDrive, Nextcloud, ownCloud oder dein NAS
+
+SO FUNKTIONIERT ES
+• zBoard gleicht beim Öffnen und Schließen der Tastatur ab (höchstens alle 15 Minuten) oder auf Knopfdruck.
+• Gelerntes wird zusammengeführt, nichts geht verloren. Bei den Einstellungen gewinnt die zuletzt geänderte Seite.
+• Ein neues Gerät übernimmt beim ersten Abgleich deine Einstellungen.
+
+DEINE DATEN
+• zBoard selbst hat keine Internet-Berechtigung – nur dieses Plugin.
+• Das Plugin transportiert nur eine Datei (zboard-sync.zip) zu deinem Speicher; bei Google Drive, OneDrive und Dropbox sieht es keine anderen Dateien.
+• Anmeldedaten liegen verschlüsselt auf dem Gerät. Abmelden löscht sie.
+• Keine Server von uns, kein Konto bei uns, keine Werbung, kein Tracking.
+
+EINRICHTEN
+1. zBoard installieren und als Tastatur aktivieren.
+2. In zBoard Sync einen Speicher wählen und anmelden.
+3. In zBoard unter Einstellungen → Plugins „zBoard Sync“ einschalten.
+
+Voraussetzung: die Tastatur-App zBoard (kostenlos) und ein Konto bei einem der Speicherdienste.
+
+Open Source (BSD-2-Clause): github.com/World-of-Bytes/zBoard
+
+Ein Projekt von World of Bytes – world-of-bytes.de

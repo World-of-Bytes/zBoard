@@ -1,0 +1,1 @@
+First store release: translate into 15 target languages right from the zBoard keyboard, with undo.

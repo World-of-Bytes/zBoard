@@ -1,0 +1,40 @@
+zBoard ist eine schnelle, moderne Tastatur für Android – frei, quelloffen und ohne Internetverbindung.
+
+Alles, was du tippst, bleibt auf deinem Gerät. zBoard hat keine Internet-Berechtigung, zeigt keine Werbung und sammelt keine Daten. Anders als übliche Cloud-Tastaturen lernt zBoard ausschließlich auf deinem Gerät – abschaltbar und jederzeit löschbar.
+
+TIPPEN WIE GEWOHNT
+• Wortvorschläge und Autokorrektur in 18 Sprachen: Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Polnisch, Tschechisch, Ungarisch, Rumänisch, Türkisch, Vietnamesisch, Griechisch, Russisch, Ukrainisch, Bulgarisch, Arabisch und Chinesisch (Pinyin)
+• Mehrsprachig tippen: bis zu drei Sprachen gleichzeitig, ohne umzuschalten
+• Vorschläge für das nächste Wort – und ganze Wortfolgen wie „freundlichen Grüßen“
+• Deutsche Substantive werden automatisch großgeschrieben
+• Persönliches Wörterbuch mit Kürzeln („mfg“ → „Mit freundlichen Grüßen“)
+• E-Mail-Adressen werden vorgeschlagen, sobald du sie einmal getippt hast
+
+WISCHEN STATT TIPPEN
+• Wischeingabe: Wörter schreiben, indem du von Buchstabe zu Buchstabe wischst
+• Über die Leertaste wischen bewegt den Cursor
+• Von der Löschtaste nach links wischen löscht ganze Wörter
+• Textbearbeitung mit Pfeiltasten, Markieren, Kopieren, Ausschneiden und Einfügen
+
+EMOJI, ZWISCHENABLAGE, SPRACHE
+• Über 1.800 Emoji mit Hauttönen, „Zuletzt verwendet“ und Suche in allen 18 Sprachen
+• Zwischenablage-Verlauf mit Anheften – Passwörter werden nie übernommen
+• Spracheingabe über die Spracherkennung deines Geräts, standardmäßig offline
+
+PASST SICH AN
+• Designs: hell, dunkel, Material You oder dein eigenes Hintergrundbild
+• Schwebende Tastatur, geteilte Tastatur für Tablets und Foldables, Einhandmodus
+• Zahlenreihe, Tastaturhöhe, Ton und Vibration einstellbar
+• Sichern & wiederherstellen: Einstellungen und alles Gelernte als Datei mitnehmen – ohne Konto
+
+ERWEITERBAR MIT PLUGINS
+zBoard selbst bleibt offline. Wer mehr möchte, installiert eine Plugin-App – nur diese bekommt Internetzugriff:
+• zBoard DeepL – Text direkt in der Tastatur übersetzen
+• zBoard Pen – mit Finger oder Stift schreiben
+• zBoard Sync – Wörter und Einstellungen zwischen Geräten abgleichen
+
+OPEN SOURCE
+zBoard ist freie Software unter der BSD-2-Clause-Lizenz. Den Quellcode findest du auf GitHub:
+github.com/World-of-Bytes/zBoard
+
+Ein Projekt von World of Bytes – world-of-bytes.de

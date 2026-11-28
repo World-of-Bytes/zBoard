@@ -1,0 +1,1 @@
+Erste Veröffentlichung im Store: Übersetzen in 15 Zielsprachen direkt aus der zBoard-Tastatur, mit Rückgängig.

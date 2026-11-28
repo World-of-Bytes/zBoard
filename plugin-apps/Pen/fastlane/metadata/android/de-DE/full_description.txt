@@ -1,0 +1,26 @@
+Schreiben statt tippen: zBoard Pen bringt Handschrift in die freie Tastatur zBoard.
+
+Tipp in der Werkzeugleiste auf den Stift und schreib mit Finger oder Eingabestift auf die Schreibfläche. Schon während du schreibst, erscheinen Vorschläge – ein Tipp, und das Wort steht im Text.
+
+DAS KANN zBoard Pen
+• Handschrifterkennung in allen 18 Sprachen von zBoard – auch Griechisch, Kyrillisch, Arabisch und Chinesisch
+• Erkennung direkt auf dem Gerät mit Google ML Kit
+• Bis zu acht Vorschläge pro Wort, mit Blick auf den Satz davor
+• Ideal für Tablets, Foldables und Geräte mit Stift
+
+DEINE DATEN
+• Deine Striche bleiben auf dem Gerät und werden dort erkannt.
+• Internet braucht zBoard Pen nur, um das Schriftmodell einer Sprache einmalig zu laden (etwa 20 MB). Modelle lassen sich in der App laden und löschen.
+• Google ML Kit kann anonyme Nutzungsdaten (z. B. Gerätemodell, Laufzeiten, Fehler) an Google senden – Details in der Datenschutzerklärung.
+• zBoard selbst bleibt ohne Internet-Berechtigung. Kein Konto, keine Werbung.
+
+EINRICHTEN
+1. zBoard installieren und als Tastatur aktivieren.
+2. zBoard Pen öffnen und die Schriftmodelle deiner Sprachen laden.
+3. In zBoard unter Einstellungen → Plugins „zBoard Pen“ einschalten – der Stift erscheint in der Werkzeugleiste.
+
+Voraussetzung: die Tastatur-App zBoard (kostenlos).
+
+Open Source (BSD-2-Clause): github.com/World-of-Bytes/zBoard
+
+Ein Projekt von World of Bytes – world-of-bytes.de

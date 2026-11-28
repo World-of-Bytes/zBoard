@@ -1,0 +1,26 @@
+Write instead of type: zBoard Pen brings handwriting to the free keyboard zBoard.
+
+Tap the pen in the toolbar and write on the writing area with your finger or stylus. Suggestions appear while you write – one tap and the word is in your text.
+
+WHAT zBoard Pen DOES
+• Handwriting recognition in all 18 zBoard languages – including Greek, Cyrillic, Arabic and Chinese
+• Recognition on the device with Google ML Kit
+• Up to eight suggestions per word, taking the sentence before into account
+• Great on tablets, foldables and devices with a stylus
+
+YOUR DATA
+• Your strokes stay on your device and are recognized there.
+• zBoard Pen only needs the internet to download a language's handwriting model once (about 20 MB). You can download and delete models in the app.
+• Google ML Kit may send anonymous usage data (e.g. device model, timings, errors) to Google – see the privacy policy.
+• zBoard itself stays without internet permission. No account, no ads.
+
+SETUP
+1. Install zBoard and enable it as your keyboard.
+2. Open zBoard Pen and download the handwriting models for your languages.
+3. In zBoard, go to Settings → Plugins and turn on "zBoard Pen" – the pen appears in the toolbar.
+
+Requires the keyboard app zBoard (free).
+
+Open source (BSD 2-Clause): github.com/World-of-Bytes/zBoard
+
+A World of Bytes project – world-of-bytes.de
