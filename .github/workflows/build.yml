@@ -231,6 +231,22 @@ jobs:
           fi
           echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload.keystore"
 
+      # Prüft Keystore, Passwort und Alias vorab: jarsigner meldet sonst nur "exited with code 1" ohne Grund
+      - name: Upload-Schlüssel prüfen
+        env:
+          STORE_PASS: ${{ secrets.ZBOARD_UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ZBOARD_UPLOAD_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ZBOARD_UPLOAD_KEY_PASSWORD }}
+        run: |
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env STORE_PASS -alias "$KEY_ALIAS"; then
+            echo "::error::Upload-Keystore lässt sich nicht öffnen oder der Alias fehlt (Meldung von keytool oben). Secrets ZBOARD_UPLOAD_KEYSTORE, ZBOARD_UPLOAD_STORE_PASSWORD und ZBOARD_UPLOAD_KEY_ALIAS prüfen."
+            exit 1
+          fi
+          if [ "$STORE_PASS" != "$KEY_PASS" ]; then
+            echo "::error::ZBOARD_UPLOAD_KEY_PASSWORD weicht vom Speicher-Passwort ab. Bei einem PKCS12-Keystore müssen beide gleich sein."
+            exit 1
+          fi
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
