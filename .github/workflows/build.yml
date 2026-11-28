@@ -238,6 +238,9 @@ jobs:
           KEY_ALIAS: ${{ secrets.ZBOARD_UPLOAD_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.ZBOARD_UPLOAD_KEY_PASSWORD }}
         run: |
+          # Prüfsumme und Größe zum Vergleich mit der lokalen Datei (Get-FileHash) – der Keystore ist verschlüsselt
+          sha256sum "$RUNNER_TEMP/upload.keystore"
+          stat -c "Keystore: %s Bytes" "$RUNNER_TEMP/upload.keystore"
           if ! keytool -list -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env STORE_PASS -alias "$KEY_ALIAS"; then
             echo "::error::Upload-Keystore lässt sich nicht öffnen oder der Alias fehlt (Meldung von keytool oben). Secrets ZBOARD_UPLOAD_KEYSTORE, ZBOARD_UPLOAD_STORE_PASSWORD und ZBOARD_UPLOAD_KEY_ALIAS prüfen."
             exit 1
