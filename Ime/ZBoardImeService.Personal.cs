@@ -1,3 +1,5 @@
+using Android.Widget;
+using ZBoard.Localization;
 using ZBoard.Suggestions;
 
 namespace ZBoard.Ime;
@@ -14,6 +16,9 @@ public sealed partial class ZBoardImeService
 
     PersonalDictionary _personal = PersonalDictionary.Empty;
     string _personalRaw = string.Empty;
+
+    /// <summary>Angetipptes unbekanntes Wort, das die Leiste zum Aufnehmen ins Wörterbuch anbietet.</summary>
+    string? _pendingPersonalWord;
 
     /// <summary>Beim Öffnen der Tastatur: Wörterbuch aus den Einstellungen übernehmen, wenn es sich geändert hat.</summary>
     void StartPersonal()
@@ -88,6 +93,50 @@ public sealed partial class ZBoardImeService
         _autoSpaceInserted = true;
         _currentSuggestions = SuggestionResult.Empty;
         UpdateAutoShift();
+        UpdateSuggestions();
+    }
+
+    // ---------- Ins Wörterbuch aufnehmen (wie Gboard) ----------
+
+    /// <summary>
+    /// Lohnt es sich, <paramref name="word"/> zum Aufnehmen anzubieten? Nur ein einzelnes Wort, das weder im persönlichen
+    /// Wörterbuch steht noch einer aktiven Sprache bekannt ist, und nicht in Passwortfeldern oder wenn die App das
+    /// Lernen untersagt (Inkognito).
+    /// </summary>
+    bool CanOfferPersonal(string word)
+    {
+        if (_profile.IsPassword || _profile.NoPersonalizedLearning || IsChinese) return false;
+        if (word.Length < 2 || word.Length > PersonalDictionary.MaxWordLength || !word.Any(char.IsLetter)) return false;
+        if (!word.All(c => char.IsLetterOrDigit(c) || c is '-' or '\'' or '’' or '.')) return false;
+        if (_personal.Word(word) != null) return false;
+        var engine = Engine;
+        return engine != null && !engine.Knows(word) && !engine.Knows(word.ToLowerInvariant());
+    }
+
+    /// <summary>Nach dem Antippen des Getippten: Die Leiste bietet an, das Wort ins persönliche Wörterbuch aufzunehmen.</summary>
+    void OfferPersonal(string word)
+    {
+        if (_suggestionBar == null) return;
+        _pluginChoices = [];
+        _choicesAreUndo = false;
+        _pendingPersonalWord = word;
+        _suggestionBar.SetChoices([L.T($"＋ „{word}“ ins Wörterbuch", $"＋ Add “{word}” to dictionary")]);
+    }
+
+    void AddPendingPersonal()
+    {
+        string? word = _pendingPersonalWord;
+        _pendingPersonalWord = null;
+        if (word != null && PersonalDictionary.Normalize(word, null) is { } entry)
+        {
+            var dictionary = PersonalDictionary.Parse(_settings.PersonalDictionary).With(entry);
+            string raw = dictionary.Serialize();
+            _settings.PersonalDictionary = raw;
+            _personalRaw = raw;
+            _personal = dictionary;
+            Toast.MakeText(this, L.T($"„{word}“ ins Wörterbuch aufgenommen", $"Added “{word}” to dictionary"), ToastLength.Short)!.Show();
+        }
+
         UpdateSuggestions();
     }
 }

@@ -97,6 +97,7 @@ public sealed partial class ZBoardImeService
             return;
         }
 
+        _pendingPersonalWord = null;
         _pluginChoices = actions;
         _choicesAreUndo = false;
         _suggestionBar.SetChoices([.. actions.Select(a => a.Label)]);
@@ -105,7 +106,11 @@ public sealed partial class ZBoardImeService
     /// <summary>Eintrag der Auswahlleiste angetippt (Plugin-Aktion oder Rückgängig).</summary>
     void OnChoicePicked(int index)
     {
-        if (_choicesAreUndo)
+        if (_pendingPersonalWord != null)
+        {
+            AddPendingPersonal();
+        }
+        else if (_choicesAreUndo)
         {
             UndoPlugin();
         }
@@ -117,6 +122,7 @@ public sealed partial class ZBoardImeService
 
     void CloseChoices()
     {
+        _pendingPersonalWord = null;
         _pluginChoices = [];
         _choicesAreUndo = false;
         _pluginUndo = null;
@@ -208,6 +214,7 @@ public sealed partial class ZBoardImeService
 
         ReplaceRange(input.Start, input.Text.Length, result.Text);
         _pluginUndo = new PluginUndo(input.Start, result.Text, input.Text);
+        _pendingPersonalWord = null;
         _pluginChoices = [];
         _choicesAreUndo = true;
         _suggestionBar.SetChoices([L.T("↶ Rückgängig", "↶ Undo")]);
