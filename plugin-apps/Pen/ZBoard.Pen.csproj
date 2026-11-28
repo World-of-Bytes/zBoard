@@ -17,6 +17,16 @@
   </PropertyGroup>
 
   <!--
+    Seit .NET 9 baut .NET für Android standardmäßig nur 64-Bit (arm64-v8a, x86_64).
+    android-arm (armeabi-v7a) dazu, damit zBoard auch auf 32-Bit-ARM-Geräten läuft.
+    32-Bit-x86 bewusst nicht: praktisch nur alte Emulatoren, und .NET 11 unterstützt es nicht mehr.
+    Prüfung im Build: tools/check_abis.sh
+  -->
+  <PropertyGroup>
+    <RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <!--
     Google ML Kit: Handschrifterkennung auf dem Gerät (dieselbe Technik wie in Gboard). Die Schriftmodelle (je Sprache
     rund 20 MB) lädt ML Kit beim ersten Gebrauch aus dem Internet. Bewusst Version 18.1: dort liegen alle Klassen in
     einem Paket (Xamarin.Google.MLKit.Vision.DigitalInk).
