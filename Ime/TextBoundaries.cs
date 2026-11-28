@@ -108,5 +108,36 @@ public static class TextBoundaries
         return word.Length is 0 or > 40 || !word.Any(char.IsLetter) ? null : word;
     }
 
+    /// <summary>
+    /// Wie Gboard: Tippt man in oder direkt an einem Wort weiter (Cursor per Antippen hineingesetzt), gehört der neue
+    /// Buchstabe zu diesem Wort, und die Vorschläge gelten dem ganzen Wort. Liefert den Teil des Worts links vom Cursor
+    /// und den rechts davon bis zum nächsten Leer- oder Satzzeichen, oder null, wenn am Cursor kein Wort steht oder es
+    /// nicht angefasst werden soll (Adresse, Link, Hashtag, nur Ziffern, Wortanfang außerhalb des Ausschnitts).
+    /// </summary>
+    /// <param name="before">Text vor dem Cursor (Ausschnitt).</param>
+    /// <param name="after">Text hinter dem Cursor (Ausschnitt).</param>
+    /// <param name="beforeFull">Der Ausschnitt vor dem Cursor ist voll, links davon kann noch mehr Text stehen.</param>
+    /// <param name="afterFull">Der Ausschnitt hinter dem Cursor ist voll, rechts davon kann noch mehr Text stehen.</param>
+    public static (string Left, string Right)? WordAroundCursor(string before, string after, bool beforeFull, bool afterFull)
+    {
+        int left = before.Length;
+        while (left > 0 && IsWordChar(before[left - 1])) left--;
+        while (left < before.Length && before[left] is '\'' or '-') left++; // "'Grü" → "Grü"
+
+        int right = 0;
+        while (right < after.Length && IsWordChar(after[right])) right++;
+        while (right > 0 && after[right - 1] is '\'' or '-') right--; // "sse'" → "sse"
+
+        if (left == 0 && beforeFull && before.Length > 0) return null; // Wortanfang liegt außerhalb des Ausschnitts
+        if (right == after.Length && afterFull && right > 0) return null; // Wortende liegt außerhalb des Ausschnitts
+        if (left > 0 && before[left - 1] is '@' or '.' or '/' or '_' or '#' or ':') return null; // Adresse, Link, Hashtag
+        if (right < after.Length && after[right] is '@' or '/' or '_') return null;
+        if (right < after.Length - 1 && after[right] == '.' && IsWordChar(after[right + 1])) return null; // "beso|ci.de"
+
+        string word = before[left..] + after[..right];
+        if (word.Length is 0 or > 40 || !word.Any(char.IsLetter)) return null;
+        return (before[left..], after[..right]);
+    }
+
     static bool IsWordChar(char c) => char.IsLetterOrDigit(c) || c is '\'' or '-';
 }

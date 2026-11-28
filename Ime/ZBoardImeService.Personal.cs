@@ -74,8 +74,13 @@ public sealed partial class ZBoardImeService
         var ic = Ic;
         if (ic == null) return;
         MarkEdit();
+        string tail = WordTail;
+        ic.BeginBatchEdit();
+        if (tail.Length > 0) ic.DeleteSurroundingText(0, tail.Length); // Rest des angetippten Worts gehört dazu
         ic.CommitText(J(slot.Word + " "), 1);
+        ic.EndBatchEdit();
         _composing.Clear();
+        _wordTail = string.Empty;
         _glideActive = false;
         _lastCorrection = null;
         _restoredWord = null;
