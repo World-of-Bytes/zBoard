@@ -74,6 +74,9 @@ public sealed class MultilingualEngine
     public static string SpaceLabel(IReadOnlyList<string> languages) =>
         string.Join(" · ", languages.Select(l => l.ToUpperInvariant()));
 
+    /// <summary>Kennt eine der aktiven Sprachen das Wort (Wörterbuch oder selbst gelernt)?</summary>
+    public bool Knows(string word) => _engines.Any(e => e.Engine.Knows(word));
+
     /// <summary>Der Nutzer hat dieses Wort bewusst so gewollt: in keiner Sprache mehr korrigieren.</summary>
     public void SuppressCorrection(string word)
     {

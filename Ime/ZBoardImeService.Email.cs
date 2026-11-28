@@ -156,6 +156,16 @@ public sealed partial class ZBoardImeService
         SuggestionSlot? Slot(int i) => i < suggestions.Count
             ? new SuggestionSlot(suggestions[i].Display, suggestions[i].Address, i == 0, false, IsEmail: true)
             : null;
+
+        // Formularfeld, in dem nur ein angefangenes Wort steht ("Zeriadtke"): Es kann genauso gut ein Name sein. Links
+        // bleibt deshalb das Getippte wählbar (und lässt sich ins Wörterbuch aufnehmen), daneben die Adressen.
+        if (!emailField && !token.Contains('@') && _composing.Length > 0)
+        {
+            string typed = CurrentWord;
+            _suggestionBar.SetSlots(new SuggestionSlot($"„{typed}“", typed, false, true), Slot(0), Slot(1));
+            return true;
+        }
+
         _suggestionBar.SetSlots(Slot(0), Slot(1), Slot(2));
         return true;
     }

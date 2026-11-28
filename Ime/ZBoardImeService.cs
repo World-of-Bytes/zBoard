@@ -811,6 +811,7 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         MarkEdit();
 
         if (slot.IsLiteral) Engine?.SuppressCorrection(slot.Word);
+        bool offerPersonal = slot.IsLiteral && CanOfferPersonal(slot.Word); // vor dem Lernen: danach gilt es als bekannt
 
         string? previous = PreviousWord();
         string tail = WordTail;
@@ -840,7 +841,8 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         }
 
         UpdateAutoShift();
-        UpdateSuggestions();
+        if (offerPersonal) OfferPersonal(slot.Word);
+        else UpdateSuggestions();
     }
 
     void Learn(string? previous, string word, bool accepted = false)
@@ -1035,6 +1037,7 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
     void UpdateSuggestions()
     {
         if (_suggestionBar == null || _emojiSearchActive || _voiceActive) return;
+        _pendingPersonalWord = null; // die Frage „ins Wörterbuch?“ gilt nur bis zur nächsten Eingabe
         if (HandwritingOpen)
         {
             ShowHandwritingBar();
