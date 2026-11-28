@@ -123,6 +123,9 @@ jobs:
           "$APKSIGNER" verify --print-certs "$APK" | tee signer.txt
           grep -qi "7f94a11a131b687073d97d011fff3ab194834eb125007ba3a0feaf46eaaa3e8c" signer.txt
 
+      - name: ABIs prüfen (32- und 64-Bit-ARM, x86_64)
+        run: bash tools/check_abis.sh bin/Release/net10.0-android/*-Signed.apk
+
       - name: APK bereitstellen
         uses: actions/upload-artifact@v5
         with:
@@ -308,6 +311,7 @@ jobs:
           cp store-pen/*-Signed.aab "out/zboard-pen-$PEN_VERSION.aab"
           cp store-pen/*-Signed.apk "out/zboard-pen-$PEN_VERSION.apk"
           ls -l out
+          bash tools/check_abis.sh out/*.aab out/*.apk
 
       - name: Bereitstellen
         uses: actions/upload-artifact@v5

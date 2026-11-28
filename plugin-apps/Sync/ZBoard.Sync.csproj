@@ -16,6 +16,16 @@
     <ApplicationDisplayVersion>1.2</ApplicationDisplayVersion>
   </PropertyGroup>
 
+  <!--
+    Seit .NET 9 baut .NET für Android standardmäßig nur 64-Bit (arm64-v8a, x86_64).
+    android-arm (armeabi-v7a) dazu, damit zBoard auch auf 32-Bit-ARM-Geräten läuft.
+    32-Bit-x86 bewusst nicht: praktisch nur alte Emulatoren, und .NET 11 unterstützt es nicht mehr.
+    Prüfung im Build: tools/check_abis.sh
+  -->
+  <PropertyGroup>
+    <RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+
   <!-- Gemeinsamer Vertrag mit zBoard -->
   <ItemGroup>
     <Compile Include="../../Plugins/PluginContract.cs" Link="Contract/PluginContract.cs" />
