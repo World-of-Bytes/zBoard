@@ -1,0 +1,1 @@
+Erste Veröffentlichung im Store: Abgleich von Einstellungen, gelernten Wörtern, persönlichem Wörterbuch und E-Mail-Adressen über Google Drive, OneDrive, Dropbox oder WebDAV.

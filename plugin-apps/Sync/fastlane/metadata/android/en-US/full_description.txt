@@ -1,0 +1,31 @@
+New phone, extra tablet? zBoard Sync keeps the free keyboard zBoard in step on all your devices.
+
+It syncs your settings, learned words and phrases, your personal dictionary and remembered email addresses – through a storage service you choose.
+
+YOUR STORAGE, YOUR CHOICE
+• Google Drive – in the hidden app data folder
+• Microsoft OneDrive – in the folder "Apps/zBoard Sync"
+• Dropbox – in its own app folder
+• WebDAV – HiDrive, Nextcloud, ownCloud or your NAS
+
+HOW IT WORKS
+• zBoard syncs when the keyboard opens and closes (at most every 15 minutes) or at the tap of a button.
+• Learned data is merged, nothing gets lost. For settings, the most recent change wins.
+• A new device takes over your settings on its first sync.
+
+YOUR DATA
+• zBoard itself has no internet permission – only this plugin does.
+• The plugin only carries one file (zboard-sync.zip) to your storage; with Google Drive, OneDrive and Dropbox it can't see any other files.
+• Sign-in data is stored encrypted on your device. Signing out deletes it.
+• No servers of ours, no account with us, no ads, no tracking.
+
+SETUP
+1. Install zBoard and enable it as your keyboard.
+2. In zBoard Sync, choose a storage service and sign in.
+3. In zBoard, go to Settings → Plugins and turn on "zBoard Sync".
+
+Requires the keyboard app zBoard (free) and an account with one of the storage services.
+
+Open source (BSD 2-Clause): github.com/World-of-Bytes/zBoard
+
+A World of Bytes project – world-of-bytes.de

@@ -1,0 +1,1 @@
+Translate right in the zBoard keyboard – with your own DeepL API key.

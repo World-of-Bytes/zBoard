@@ -1,5 +1,8 @@
 # Play-Store-Eintrag
 
+> **Aktuelle Texte und Grafiken für alle Stores und alle vier Apps: siehe [README.md](README.md) und die Ordner `fastlane/`.**
+> Dieser Abschnitt ist der ursprüngliche Entwurf für zBoard und wird nicht mehr gepflegt.
+
 Texte für die Play Console (Hauptsprache Deutsch, dazu Englisch). Grafiken liegen im selben Ordner.
 Hinweis: Im Store die Marke „Gboard“ nicht nennen und zBoard nicht als Kopie bewerben.
 

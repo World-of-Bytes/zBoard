@@ -1,0 +1,1 @@
+Erste Veröffentlichung im Store: 18 Sprachen, Wischeingabe, Wortfolgen, persönliches Wörterbuch, Textbearbeitung, eigene Designs, schwebende und geteilte Tastatur, Sichern & wiederherstellen. Handschrift, Übersetzen und Synchronisation kommen als Plugin-Apps.
