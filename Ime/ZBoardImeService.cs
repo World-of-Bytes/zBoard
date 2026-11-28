@@ -72,6 +72,7 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
     Correction? _lastCorrection;
     string? _restoredWord;      // per Rücktaste wiederhergestelltes Original; das nächste Leerzeichen übernimmt und lernt es
     string? _resumedWord;       // per Rücktaste wieder aufgenommenes Wort; unverändert abgeschlossen: nicht korrigieren, nicht erneut lernen
+    string _wordTail = string.Empty; // Rest des Worts rechts vom Cursor, wenn mitten in einem Wort weitergetippt wird
     SuggestionResult _currentSuggestions = SuggestionResult.Empty;
 
     bool _glideActive;                          // das Wort in Bearbeitung kam aus der Wischeingabe
@@ -350,6 +351,7 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         if (wordChar && _profile.AllowSuggestions)
         {
             _autoSpaceInserted = false;
+            if (_composing.Length == 0) ResumeWordAtCursor(); // in ein angetipptes Wort weitertippen: ganzes Wort suchen
             TrackTouches(text, _keyboardView?.TapPoint);
             if (text.Length == 1 && _language == "vi" && _settings.VietnameseTelex)
             {
@@ -497,6 +499,7 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         {
             ic.DeleteSurroundingText(c.Corrected.Length + c.Separator.Length, 0);
             _composing.Append(c.Original);
+            _wordTail = string.Empty;
             ic.SetComposingText(J(c.Original), 1);
             Engine?.SuppressCorrection(c.Original);
             _restoredWord = c.Original;
@@ -533,6 +536,54 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         UpdateAutoShift();
     }
 
+    /// <summary>Rest des Worts in Bearbeitung rechts vom Cursor; leer, wenn am Wortende getippt wird.</summary>
+    string WordTail => _composing.Length > 0 ? _wordTail : string.Empty;
+
+    /// <summary>Das ganze Wort in Bearbeitung, auch wenn der Cursor mitten darin steht.</summary>
+    string CurrentWord => _composing + WordTail;
+
+    /// <summary>
+    /// Wie Gboard: Wird in oder direkt an einem Wort weitergetippt (Cursor per Antippen gesetzt, z. B. hinter "Grü"),
+    /// gehört der Buchstabe zu diesem Wort. Der Teil links vom Cursor wird wieder zum Wort in Bearbeitung, der Teil
+    /// rechts bis zum Leerzeichen zählt für Vorschläge mit und wird beim Antippen eines Vorschlags mit ersetzt.
+    /// </summary>
+    void ResumeWordAtCursor()
+    {
+        _wordTail = string.Empty;
+        if (!_profile.AllowSuggestions || _profile.IsEmail || IsChinese || _emojiSearchActive || _voiceActive) return;
+        if (_language == "vi" && _settings.VietnameseTelex) return; // Telex baut das Wort Zeichen für Zeichen um
+        var ic = Ic;
+        if (ic == null) return;
+        if (ic.GetSelectedTextFormatted(0)?.ToString() is { Length: > 0 }) return; // Markierung wird ersetzt
+
+        const int Window = 64;
+        string before = TextBeforeCursor(Window);
+        string after = ic.GetTextAfterCursorFormatted(Window, 0)?.ToString() ?? string.Empty;
+        if (TextBoundaries.WordAroundCursor(before, after, before.Length >= Window, after.Length >= Window)
+            is not { } word)
+        {
+            return;
+        }
+
+        var (left, right) = word;
+
+        if (left.Length > 0)
+        {
+            // Linken Teil in einem Schritt zum Wort in Bearbeitung machen (wie beim Löschen bis an ein Wort heran)
+            ic.BeginBatchEdit();
+            ic.DeleteSurroundingText(left.Length, 0);
+            ic.SetComposingText(J(left), 1);
+            ic.EndBatchEdit();
+        }
+
+        _composing.Clear().Append(left);
+        _wordTail = right;
+        _touches.Clear(); // Fingerpunkte gehören zu einem früheren Wort
+        _resumedWord = null;
+        _restoredWord = null;
+        _lastSpaceCommit = null;
+    }
+
     /// <summary>
     /// Wie Gboard: Löscht die Rücktaste bis an ein Wort heran ("Haste rene␣" → "Haste rene"), wird es wieder zum Wort
     /// in Bearbeitung. Die Leiste zeigt dann dieselben Vorschläge wie beim Tippen, und Weitertippen oder Löschen
@@ -557,6 +608,7 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         ic.EndBatchEdit();
 
         _composing.Clear().Append(word);
+        _wordTail = string.Empty;
         _touches.Clear(); // Fingerpunkte gehören zu einem früheren Wort
         _resumedWord = word;
         _restoredWord = null;
@@ -639,6 +691,20 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         }
 
         string typed = _composing.ToString();
+        if (WordTail.Length > 0)
+        {
+            // Leer- oder Satzzeichen mitten im Wort trennt es dort, wie bei Gboard: nichts korrigieren, nichts lernen.
+            ic.CommitText(J(typed + separator), 1);
+            _composing.Clear();
+            _wordTail = string.Empty;
+            _restoredWord = null;
+            _resumedWord = null;
+            _lastSpaceCommit = null;
+            _glideActive = false;
+            _currentSuggestions = SuggestionResult.Empty;
+            return;
+        }
+
         string final = typed;
         bool restored = typed == _restoredWord; // wiederhergestelltes Original: nicht korrigieren, sondern lernen
         _restoredWord = null;
@@ -711,7 +777,7 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         string current = _composing.ToString();
         string before = TextBeforeCursor(256);
         if (before.EndsWith(current, StringComparison.Ordinal)) before = before[..^current.Length];
-        return TextBoundaries.IsInUrlOrAddress(before, current);
+        return TextBoundaries.IsInUrlOrAddress(before, current + WordTail);
     }
 
     /// <summary>Steht der Cursor direkt hinter dem autokorrigierten Wort samt Trennzeichen?</summary>
@@ -747,11 +813,19 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         if (slot.IsLiteral) Engine?.SuppressCorrection(slot.Word);
 
         string? previous = PreviousWord();
-        ic.CommitText(J(slot.Word + " "), 1);
+        string tail = WordTail;
+        string after = ic.GetTextAfterCursorFormatted(tail.Length + 1, 0)?.ToString() ?? string.Empty;
+        // Steht hinter dem Wort schon Leerraum (Wort mitten im Text), kein zweites Leerzeichen anhängen.
+        bool spaceFollows = after.Length > tail.Length && char.IsWhiteSpace(after[tail.Length]);
+        ic.BeginBatchEdit();
+        if (tail.Length > 0) ic.DeleteSurroundingText(0, tail.Length); // Rest des angetippten Worts gehört dazu
+        ic.CommitText(J(spaceFollows ? slot.Word : slot.Word + " "), 1);
+        ic.EndBatchEdit();
         _composing.Clear();
+        _wordTail = string.Empty;
         _glideActive = false;
         _lastCorrection = null;
-        _autoSpaceInserted = true;
+        _autoSpaceInserted = !spaceFollows;
         if (slot.IsPhrase)
         {
             foreach (var word in slot.Word.Split(' ', StringSplitOptions.RemoveEmptyEntries))
@@ -896,6 +970,7 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         }
 
         _composing.Clear().Append(_glideCandidates[0]);
+        _wordTail = string.Empty;
         ic.SetComposingText(J(_composing.ToString()), 1);
         _glideActive = true;
         _lastCorrection = null;
@@ -981,7 +1056,7 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
         }
 
         // Persönliches Wörterbuch: eigene Wörter und Kürzel, auch solange die Wortlisten noch laden
-        if (_composing.Length > 0 && !_glideActive && _profile.AllowSuggestions && ShowPersonalSuggestions(_composing.ToString())) return;
+        if (_composing.Length > 0 && !_glideActive && _profile.AllowSuggestions && ShowPersonalSuggestions(CurrentWord)) return;
 
         var engine = Engine;
         if (engine == null || !_profile.AllowSuggestions)
@@ -1004,9 +1079,9 @@ public sealed partial class ZBoardImeService : InputMethodService, IKeyboardActi
             return;
         }
 
-        var typed = _composing.ToString();
+        var typed = CurrentWord; // mitten im Wort: samt Rest rechts vom Cursor
         long suggestStarted = Perf.Now;
-        var result = engine.Suggest(typed, SentenceContext(), touches: Touches());
+        var result = engine.Suggest(typed, SentenceContext(), touches: WordTail.Length == 0 ? Touches() : null);
         Perf.Log(typed.Length >= 10 ? "suggest-long" : "suggest", Perf.Since(suggestStarted));
         _currentSuggestions = result;
         bool autocorrectActive = _settings.AutoCorrect && _profile.AllowAutocorrect && !InUrlOrAddress();
