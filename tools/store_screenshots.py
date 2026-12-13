@@ -114,6 +114,15 @@ def main():
 
     et.shell("am broadcast -a com.android.systemui.demo -e command exit", check=False)
     et.shell("wm size reset", check=False)
+    # Bilder zusätzlich ins Log (base64), weil Artefakte nicht überall herunterladbar sind
+    import base64
+    for name in sorted(os.listdir(out_dir)):
+        if name.endswith(".png"):
+            with open(os.path.join(out_dir, name), "rb") as f:
+                data = base64.b64encode(f.read()).decode()
+            for i in range(0, len(data), 3000):
+                print(f"SCREENSHOT {name} {i // 3000} {data[i:i + 3000]}")
+
     found = et.crashes()
     if found:
         print("Abstürze:", "; ".join(found[:3]))
