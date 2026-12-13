@@ -60,16 +60,27 @@ def main():
     et.adb("logcat", "-c", check=False)
     et.dismiss_system_dialogs()
 
-    # Sprachen setzen, dann die Tastatur neu laden, damit sie die Einstellung sicher übernimmt
-    open_field(lang, cfg)
-    et.shell(f"am force-stop {et.PACKAGE}")
-    time.sleep(2)
-    et.shell(f"ime enable {et.IME}", check=False)
-    et.shell(f"ime set {et.IME}", check=False)
-    et.adb("logcat", "-c", check=False)
-    open_field(lang, cfg)
-    et.KEYBOARD.layouts.clear()
-    keys = et.KEYBOARD.wait_for(lang, timeout=150)
+    # Sprachen über das Testfeld setzen; erscheint die Tastatur nicht im gewünschten Layout, neu laden
+    keys = None
+    for attempt in range(4):
+        open_field(lang, cfg)
+        try:
+            keys = et.KEYBOARD.wait_for(lang, timeout=60)
+            break
+        except RuntimeError:
+            et.KEYBOARD.refresh()
+            print(f"Versuch {attempt + 1}: Layout {lang} nicht da, gemeldet: {sorted(et.KEYBOARD.layouts)}",
+                  "– Tastatur:", et.shell("settings get secure default_input_method", check=False).strip())
+            et.dismiss_system_dialogs()
+            et.shell(f"am force-stop {et.PACKAGE}")
+            time.sleep(2)
+            et.shell(f"ime enable {et.IME}", check=False)
+            et.shell(f"ime set {et.IME}", check=False)
+            et.KEYBOARD.layouts.clear()
+            et.adb("logcat", "-c", check=False)
+    if keys is None:
+        et.screenshot(out_dir, "fehler")
+        raise RuntimeError(f"Tastatur mit Layout {lang} erscheint nicht")
     time.sleep(5)  # Wörterbuch und Sprachmodell laden im Hintergrund
     print(f"Layout {lang}: {len(keys)} Tasten")
 
