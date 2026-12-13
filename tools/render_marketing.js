@@ -4,7 +4,9 @@
 //   fastlane/metadata/android/<locale>/images/            zBoard: icon.png, featureGraphic.png, phoneScreenshots/*.png
 //   plugin-apps/<Plugin>/fastlane/metadata/android/<locale>/images/   icon.png, featureGraphic.png
 //   docs/store/assets/                                      Icons in Store-Größen (512, 216, 114), Social-Banner 1200 × 630
-// Quellen: docs/logo/*.svg, docs/store/icon-512.svg, docs/store/screenshots/*.png
+// Quellen: docs/logo/*.svg, docs/store/icon-512.svg, docs/store/screenshots/*.png (Deutsch) und
+//          docs/store/screenshots/en/*.png (Englisch, von tools/store_screenshots.py; fehlt eine Datei, gilt die deutsche)
+// Google Play: keine Preis- oder Werbewörter („free“, „best“ …) in Titel, Symbol und Grafiken.
 // Markenregel: Das „z“ von zBoard ist immer schwarz oder weiß; nur „Board“ bzw. der Plugin-Name trägt den Verlauf.
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -25,7 +27,7 @@ const BG = `radial-gradient(70% 120% at 100% 0%, rgba(63,169,217,.22), transpare
 const APPS = [
   { dir: '.', name: 'Board', icon: 'docs/store/icon-512.svg', logo: 'docs/logo/zboard-logo.svg', key: 'zboard',
     tag: { 'de-DE': 'Die freie Tastatur.<br>Schnell. Offline. Open Source.',
-           'en-US': 'The free keyboard.<br>Fast. Offline. Open source.' },
+           'en-US': 'The open source keyboard.<br>Fast. Offline. No cloud.' },
     by: { 'de-DE': 'WORLD OF BYTES', 'en-US': 'WORLD OF BYTES' } },
   { dir: 'plugin-apps/DeepL', name: 'DeepL', icon: 'docs/logo/plugin-deepl.svg', key: 'deepl',
     tag: { 'de-DE': 'Übersetzen, ohne die App<br>zu wechseln.', 'en-US': 'Translate without<br>switching apps.' },
@@ -72,6 +74,10 @@ const SHOTS = [
     h: { 'de-DE': 'Deine Daten bleiben bei dir.', 'en-US': 'Your data stays with you.' },
     s: { 'de-DE': 'Kein Internetzugriff, kein Konto, keine Werbung', 'en-US': 'No internet permission, no account, no ads' } },
 ];
+const rawShot = (file, loc) => {
+  const en = 'docs/store/screenshots/en/' + file;
+  return loc !== 'de-DE' && fs.existsSync(path.join(root, en)) ? en : 'docs/store/screenshots/' + file;
+};
 const screenshot = (shot, loc) => page(1080, 1920, `
   body { display: flex; flex-direction: column; align-items: center; padding-top: 120px; }
   h1 { margin: 0; font-size: 76px; line-height: 1.1; font-weight: 700; color: #FFF; text-align: center; padding: 0 60px; }
@@ -80,7 +86,7 @@ const screenshot = (shot, loc) => page(1080, 1920, `
   .device { width: 860px; height: 1028px; border-radius: 56px; background: #1A212B; padding: 18px; box-sizing: border-box;
             box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 2px #2A3442; }
   .screen { width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #FFF;
-            background-image: url(${pngUri('docs/store/screenshots/' + shot.file)});
+            background-image: url(${pngUri(rawShot(shot.file, loc))});
             background-size: 824px auto; background-position: 0 ${-shot.crop * 824 / 1080}px; background-repeat: no-repeat; }`,
   `<h1>${shot.h[loc]}</h1><p>${shot.s[loc]}</p><div class="bar"></div><div class="device"><div class="screen"></div></div>`);
 
@@ -97,7 +103,7 @@ const social = loc => page(1200, 630, `
   .plugins .lbl { font-size: 22px; color: #98A2B3; letter-spacing: 1px; margin-right: 8px; }`,
   `<div class="row"><img class="main" src="${svgUri('docs/logo/zboard-logo.svg')}">
      <div><h1>z<span class="grad">Board</span></h1>
-     <p>${loc === 'de-DE' ? 'Die freie Android-Tastatur – offline &amp; Open Source.' : 'The free Android keyboard – offline &amp; open source.'}</p></div></div>
+     <p>${loc === 'de-DE' ? 'Die freie Android-Tastatur – offline &amp; Open Source.' : 'The open source Android keyboard – offline, no cloud.'}</p></div></div>
    <div class="plugins"><span class="lbl">PLUGINS</span>
      <img src="${svgUri('docs/logo/plugin-deepl.svg')}"><span>DeepL</span>
      <img src="${svgUri('docs/logo/plugin-pen.svg')}"><span>Pen</span>
