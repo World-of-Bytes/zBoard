@@ -86,6 +86,11 @@ public sealed class TypingTestActivity : Activity
 
         if (Intent?.GetStringExtra("borders") is { } borders) settings.KeyBorders = borders != "false";
 
+        // Extra languages=en,de und language=en: aktive Sprachen und aktuelles Layout (Store-Screenshots)
+        if (Intent?.GetStringExtra("languages") is { } languages)
+            settings.Languages = languages.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (Intent?.GetStringExtra("language") is { } language) settings.CurrentLanguage = language;
+
         // Extra plugins=paket1,paket2: diese Plugins freischalten (ohne den Dialog der Einstellungen)
         if (Intent?.GetStringExtra("plugins") is { } plugins)
         {
