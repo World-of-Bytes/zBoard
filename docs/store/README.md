@@ -61,7 +61,7 @@ Alle Grafiken neu erzeugen (nach neuen Screenshots oder Logo-Änderungen): `node
 
 - Titel, Kurz- und Langbeschreibung, Changelog: aus den fastlane-Dateien.
 - Kategorie: Tools. Werbung: Nein. In-App-Käufe: Nein. Website: https://world-of-bytes.de
-- Datenschutzerklärung: https://world-of-bytes.de/zboard/datenschutz (Inhalt: `docs/PRIVACY.md`, Seite: `docs/website/zboard/datenschutz/index.html`, von Hand zu goneo hochladen) – gilt für alle vier Apps. Plugins mit Sprungmarke: `#sync`, `#pen`, `#deepl`.
+- Datenschutzerklärung: https://world-of-bytes.de/zboard/datenschutz (Inhalt: `docs/PRIVACY.md`, Seite: `docs/website/zboard/datenschutz/index.html`, liegt auch als `zboard-datenschutz.html` am Release; von Hand als `/zboard/datenschutz/index.html` zu goneo hochladen) – gilt für alle vier Apps. Plugins mit Sprungmarke: `#sync`, `#pen`, `#deepl`.
 - Datensicherheit: siehe `data-safety.md` (zBoard und Plugins).
 - Mindestens 2 Screenshots je App. Für die Plugins fehlen sie noch – siehe „Offen“.
 

@@ -312,6 +312,8 @@ jobs:
           cp store-pen/*-Signed.apk "out/zboard-pen-$PEN_VERSION.apk"
           ls -l out
           bash tools/check_abis.sh out/*.aab out/*.apk
+          # Datenschutzerklärung für world-of-bytes.de/zboard/datenschutz/ (wird von Hand zu goneo hochgeladen)
+          cp docs/website/zboard/datenschutz/index.html out/zboard-datenschutz.html
 
       - name: Bereitstellen
         uses: actions/upload-artifact@v5
