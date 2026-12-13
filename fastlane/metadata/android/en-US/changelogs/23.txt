@@ -1,0 +1,1 @@
+First store release: 18 languages, glide typing, phrases, personal dictionary, text editing, custom themes, floating and split keyboard, backup & restore. Handwriting, translation and sync come as plugin apps.

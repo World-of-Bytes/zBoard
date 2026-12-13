@@ -11,8 +11,8 @@
 
     <ApplicationId>de.World_of_Bytes.zBoard</ApplicationId>
     <ApplicationTitle>zBoard</ApplicationTitle>
-    <ApplicationVersion>22</ApplicationVersion>
-    <ApplicationDisplayVersion>1.0.3</ApplicationDisplayVersion>
+    <ApplicationVersion>23</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.4</ApplicationDisplayVersion>
   </PropertyGroup>
 
   <!--
@@ -23,6 +23,17 @@
   -->
   <PropertyGroup>
     <RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <!--
+    Store-Version für Google Play (-p:StoreBuild=true im Workflow) ohne x86_64: Die x86_64-Bibliotheken von
+    ONNX Runtime 1.29 (libonnxruntime.so, libonnxruntime_providers_shared.so) sind nur auf 4 KB ausgerichtet, Google Play
+    verlangt für 64-Bit 16 KB („Speicherseiten mit 16 KB“). x86_64 betrifft praktisch nur Emulatoren; Chromebooks mit
+    Intel-CPU führen die ARM-Version aus. Wieder aufnehmen, sobald ONNX Runtime ausgerichtete x86_64-Bibliotheken liefert
+    (Prüfung: tools/check_16k.py).
+  -->
+  <PropertyGroup Condition="'$(StoreBuild)' == 'true'">
+    <RuntimeIdentifiers>android-arm;android-arm64</RuntimeIdentifiers>
   </PropertyGroup>
 
   <!-- Testprojekt und Werkzeuge gehören nicht in die App -->

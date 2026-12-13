@@ -4,7 +4,8 @@
 # Die Liste muss zu <RuntimeIdentifiers> in den .csproj passen (android-arm, android-arm64, android-x64).
 set -euo pipefail
 
-REQUIRED_ABIS=(armeabi-v7a arm64-v8a x86_64)
+# Überschreibbar: REQUIRED_ABIS="armeabi-v7a arm64-v8a" tools/check_abis.sh …
+read -r -a REQUIRED_ABIS <<< "${REQUIRED_ABIS:-armeabi-v7a arm64-v8a x86_64}"
 
 if [ "$#" -eq 0 ]; then
   echo "Aufruf: $0 <datei.apk|datei.aab> [...]" >&2
