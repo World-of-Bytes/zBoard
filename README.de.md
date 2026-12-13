@@ -85,7 +85,8 @@ Die Oberfläche ist zweisprachig: Deutsch, wenn das System auf Deutsch steht, so
   Upload-Schlüssel aus den Repository-Secrets `zboard-<Version>.aab` (für Google Play) und `zboard-<Version>.apk`
   samt DeepL-Plugin und hängt sie an das Release. Einrichtung des Schlüssels: [signing/README.md](signing/README.md).
 - Texte, Grafiken und Angaben für den Play-Store-Eintrag: [docs/store](docs/store/listing.md),
-  Datenschutzerklärung: [docs/PRIVACY.md](docs/PRIVACY.md).
+  Datenschutzerklärung: [docs/PRIVACY.md](docs/PRIVACY.md), Webseite für world-of-bytes.de/zboard/datenschutz:
+  [docs/website](docs/website/zboard/datenschutz/index.html) (wird von Hand hochgeladen).
 - Version: `ApplicationDisplayVersion` und `ApplicationVersion` (bei jedem Store-Upload um 1 erhöhen) in `ZBoard.csproj`.
 
 ## Tests
