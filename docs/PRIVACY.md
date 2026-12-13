@@ -1,8 +1,13 @@
 # Datenschutzerklärung für zBoard
 
-*Stand: November 2026 · English version below*
+*Stand: 13. Dezember 2026 · English version below*
 
-zBoard ist eine Tastatur-App für Android von World of Bytes, Patrick Zeriadtke (world-of-bytes.de).
+zBoard ist eine Tastatur-App für Android von World of Bytes, Patrick Zeriadtke, Dickhardtstr. 52, 12159 Berlin
+(kontakt@world-of-bytes.de). Diese Erklärung gilt für zBoard (`de.World_of_Bytes.zBoard`) und die Plugin-Apps
+zBoard Sync (`….Sync`), zBoard Pen (`….Pen`) und zBoard DeepL (`….DeepL`).
+
+Veröffentlicht unter https://world-of-bytes.de/zboard/datenschutz/ – Quelle der Seite:
+[docs/website/zboard/datenschutz/index.html](website/zboard/datenschutz/index.html). Bei Änderungen beide anpassen.
 
 ## Kurz gesagt
 
@@ -21,7 +26,7 @@ Die App hat keine Internet-Berechtigung und kann deshalb selbst nichts ins Inter
   das Merken auch ausschalten.
 - **Zwischenablage-Verlauf**: Kopierte Texte werden eine Stunde lang nur im Arbeitsspeicher gehalten. Gespeichert
   werden nur Einträge, die du selbst anheftest. Als vertraulich markierte Inhalte (z. B. aus Passwort-Managern)
-  übernimmt zBoard nie. Der Verlauf lässt sich in den Einstellungen ausschalten.
+  und Kopien aus Passwortfeldern übernimmt zBoard nie. Der Verlauf lässt sich in den Einstellungen ausschalten.
 - **Zuletzt verwendete Emoji** und deine **Einstellungen**.
 
 Beim Deinstallieren der App löscht Android alle diese Daten.
@@ -41,6 +46,13 @@ den du gewählt hast (Google Drive, OneDrive, Dropbox oder ein WebDAV-Server wie
 Datenschutzerklärung. World of Bytes erhält nichts. Die Anmeldedaten bleiben verschlüsselt auf deinem Gerät; Abmelden
 in zBoard Sync löscht sie. Um die Daten aus der Cloud zu entfernen, lösche dort die Datei `zboard-sync.zip` (bei
 Google Drive: Drive-Einstellungen → Apps verwalten → zBoard Sync → Ausgeblendete App-Daten löschen).
+
+zBoard Sync fordert bei Google nur den Bereich `drive.appdata` an (eigene Datei im versteckten App-Ordner, kein
+Zugriff auf andere Dateien oder das Profil). Die Datei dient nur der Synchronisation, wird nicht weitergegeben, nicht
+für Werbung genutzt, nicht verkauft und nicht zum Training von KI-Modellen verwendet. Die Nutzung und Übermittlung
+von Informationen, die zBoard Sync über Google-APIs erhält, entspricht der
+[Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
+einschließlich der Anforderungen zur eingeschränkten Nutzung („Limited Use“).
 
 ## Handschrift (Plugin „zBoard Pen“)
 
@@ -64,7 +76,21 @@ Die Berechtigung für das Mikrofon fragt zBoard erst beim ersten Tippen auf das 
 zBoard kann um Plugins erweitert werden – eigene Apps wie „zBoard DeepL“, die z. B. Internet zum Übersetzen nutzen.
 zBoard selbst bekommt dadurch keinen Internetzugriff. Ein Plugin erhält nur Text, wenn du es in den Einstellungen
 eingeschaltet hast und in der Leiste eine seiner Aktionen antippst (markierter Text oder Inhalt des Felds, nie aus
-Passwortfeldern). Was das Plugin damit macht, regelt dessen eigene Datenschutzerklärung.
+Passwortfeldern). Für Plugins anderer Herausgeber gilt deren eigene Datenschutzerklärung.
+
+## Übersetzen (Plugin „zBoard DeepL“)
+
+Nur wenn du in der Leiste eine Übersetzung antippst, sendet zBoard DeepL den markierten Text bzw. den Inhalt des
+Felds, die Zielsprache und deinen eigenen DeepL-API-Schlüssel per HTTPS direkt an die DeepL SE, Maarweg 165,
+50825 Köln. Es gilt die Datenschutzerklärung von DeepL; wie lange DeepL Texte speichert, hängt von deinem Tarif ab
+(API Free oder Pro). Der Schlüssel liegt im geschützten App-Speicher und wird nur an DeepL gesendet. World of Bytes
+erhält nichts.
+
+## Google Play
+
+Für Download und Updates ist Google verantwortlich. In der Play Console sieht World of Bytes nur zusammengefasste
+Statistiken (Installationen, Bewertungen, Absturz- und Leistungsberichte von Nutzern, die das in Android erlaubt
+haben) – ohne eingegebene Texte – und nutzt sie nur zur Fehlerbehebung.
 
 ## Berechtigungen
 
@@ -73,17 +99,29 @@ Passwortfeldern). Was das Plugin damit macht, regelt dessen eigene Datenschutzer
 | Mikrofon (`RECORD_AUDIO`) | Spracheingabe, nur auf deinen Wunsch |
 | Vibration (`VIBRATE`) | Haptisches Feedback beim Tippen |
 
+## Deine Rechte
+
+Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) über
+kontakt@world-of-bytes.de. Beschwerde z. B. bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.
+Übermittlungen an Cloud-Anbieter, DeepL oder den Erkennungsdienst erfolgen nur, weil du die Funktion einrichtest
+oder auslöst (Art. 6 Abs. 1 lit. b DSGVO); für die Verarbeitung dort sind diese Anbieter verantwortlich.
+
 ## Kontakt
 
-World of Bytes, Patrick Zeriadtke · world-of-bytes.de
+World of Bytes, Patrick Zeriadtke · Dickhardtstr. 52, 12159 Berlin · kontakt@world-of-bytes.de
 
 ---
 
 # Privacy policy for zBoard
 
-*Last updated: November 2026*
+*Last updated: 13 December 2026*
 
-zBoard is a keyboard app for Android by World of Bytes, Patrick Zeriadtke (world-of-bytes.de).
+zBoard is a keyboard app for Android by World of Bytes, Patrick Zeriadtke, Dickhardtstr. 52, 12159 Berlin, Germany
+(kontakt@world-of-bytes.de). This policy covers zBoard (`de.World_of_Bytes.zBoard`) and the plugin apps
+zBoard Sync (`….Sync`), zBoard Pen (`….Pen`) and zBoard DeepL (`….DeepL`).
+
+Published at https://world-of-bytes.de/zboard/datenschutz/ – source of the page:
+[docs/website/zboard/datenschutz/index.html](website/zboard/datenschutz/index.html). Keep both in sync.
 
 ## In short
 
@@ -100,7 +138,8 @@ The app has no internet permission, so it cannot send anything to the internet i
   private storage). Not in incognito windows or fields where the app disallows learning. Remove a single address by
   long-pressing it in the suggestion bar, or all of them under "Dictionary", where you can also turn this off.
 - **Clipboard history**: copied text is kept in memory only, for one hour. Only items you pin are saved.
-  zBoard never takes content marked as sensitive (e.g. from password managers). You can turn the history off.
+  zBoard never takes content marked as sensitive (e.g. from password managers) or copies from password fields.
+  You can turn the history off.
 - **Recently used emoji** and your **settings**.
 
 Android deletes all of this data when you uninstall the app.
@@ -119,6 +158,12 @@ addresses to that app, which stores them as a file in the cloud storage you chos
 a WebDAV server such as HiDrive). That provider's privacy policy applies. World of Bytes receives nothing. The sign-in
 data stays encrypted on your device; signing out in zBoard Sync deletes it. To remove the data from the cloud, delete
 the file `zboard-sync.zip` there (for Google Drive: Drive settings → Manage apps → zBoard Sync → Delete hidden data).
+
+zBoard Sync requests only the Google scope `drive.appdata` (its own file in the hidden app folder, no access to other
+files or your profile). The file is used only for sync; it is not shared, not used for advertising, not sold and not
+used to train AI models. zBoard Sync's use and transfer of information received from Google APIs adheres to the
+[Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
+including the Limited Use requirements.
 
 ## Handwriting (plugin "zBoard Pen")
 
@@ -142,7 +187,20 @@ zBoard asks for the microphone permission only when you first tap the microphone
 zBoard can be extended with plugins – separate apps such as “zBoard DeepL” that use e.g. the internet to translate.
 zBoard itself does not gain internet access. A plugin only receives text when you have turned it on in the settings
 and tap one of its actions in the bar (the selected text or the field's content, never from password fields). What
-the plugin does with it is governed by its own privacy policy.
+plugins from other publishers are governed by their own privacy policies.
+
+## Translation (plugin "zBoard DeepL")
+
+Only when you tap a translation in the bar does zBoard DeepL send the selected text or the field's content, the
+target language and your own DeepL API key over HTTPS directly to DeepL SE, Maarweg 165, 50825 Cologne, Germany.
+DeepL's privacy policy applies; how long DeepL keeps texts depends on your plan (API Free or Pro). The key is kept in
+the app's private storage and only sent to DeepL. World of Bytes receives nothing.
+
+## Google Play
+
+Google is responsible for downloads and updates. In the Play Console, World of Bytes only sees aggregated statistics
+(installs, ratings, crash and performance reports from users who allowed this in Android) – without any typed text –
+and uses them only to fix bugs.
 
 ## Permissions
 
@@ -151,6 +209,13 @@ the plugin does with it is governed by its own privacy policy.
 | Microphone (`RECORD_AUDIO`) | Voice typing, only when you ask for it |
 | Vibration (`VIBRATE`) | Haptic feedback while typing |
 
+## Your rights
+
+Access, rectification, erasure, restriction, data portability and objection (Art. 15–21 GDPR) via
+kontakt@world-of-bytes.de. You may complain e.g. to the Berlin Commissioner for Data Protection and Freedom of
+Information. Data is sent to cloud providers, DeepL or the recognition service only because you set up or trigger
+the feature (Art. 6(1)(b) GDPR); those providers are responsible for their processing.
+
 ## Contact
 
-World of Bytes, Patrick Zeriadtke · world-of-bytes.de
+World of Bytes, Patrick Zeriadtke · Dickhardtstr. 52, 12159 Berlin, Germany · kontakt@world-of-bytes.de

@@ -85,7 +85,8 @@ The user interface is bilingual: German if the system language is German, Englis
   `zboard-<version>.aab` (for Google Play) and `zboard-<version>.apk` with the upload key from the repository secrets,
   plus the DeepL plugin, and attaches them to the release. Setting up the key: [signing/README.md](signing/README.md).
 - Texts, graphics and details for the Play Store listing: [docs/store](docs/store/listing.md),
-  privacy policy: [docs/PRIVACY.md](docs/PRIVACY.md).
+  privacy policy: [docs/PRIVACY.md](docs/PRIVACY.md), web page for world-of-bytes.de/zboard/datenschutz:
+  [docs/website](docs/website/zboard/datenschutz/index.html) (uploaded manually).
 - Version: `ApplicationDisplayVersion` and `ApplicationVersion` (increase by 1 for every store upload) in `ZBoard.csproj`.
 
 ## Tests

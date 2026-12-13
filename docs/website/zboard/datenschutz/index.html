@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07090D">
+<meta name="robots" content="index, follow">
+<title>Datenschutzerklärung zBoard · Privacy Policy zBoard – World of Bytes</title>
+<meta name="description" content="Datenschutzerklärung für die Android-Tastatur zBoard und die Plugin-Apps zBoard Sync, zBoard Pen und zBoard DeepL von World of Bytes.">
+<link rel="canonical" href="https://world-of-bytes.de/zboard/datenschutz/">
+<style>
+  :root {
+    --bg: #07090D; --surface: #0E131B; --line: #1E2733;
+    --text: #E6EBF0; --muted: #9AA7B6;
+    --green: #B1C740; --blue: #3FA9D9; --blue2: #387ABE;
+    --grad: linear-gradient(90deg, #B1C740 0%, #6BA942 35%, #3FA9D9 70%, #387ABE 100%);
+    /* Keine Schriften von Drittanbietern laden: Barlow/JetBrains Mono nur, wenn lokal installiert */
+    --sans: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --cond: "Barlow Condensed", "Barlow", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:hover { color: var(--green); }
+  header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+  header.top::after { content: ""; display: block; height: 3px; background: var(--grad); }
+  .bar { max-width: 860px; margin: 0 auto; padding: 14px 22px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .brand { font: 600 20px/1 var(--cond); letter-spacing: .04em; color: var(--text); text-decoration: none; text-transform: uppercase; }
+  .brand span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lang { display: flex; gap: 6px; }
+  .lang a { font: 600 14px/1 var(--mono); padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; color: var(--muted); }
+  .lang a:hover { color: var(--text); border-color: var(--blue2); }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 22px 60px; }
+  h1 { font: 600 clamp(30px, 5vw, 42px)/1.15 var(--cond); margin: 18px 0 6px; letter-spacing: .01em; }
+  h2 { font: 600 26px/1.25 var(--cond); margin: 44px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  h3 { font: 600 20px/1.3 var(--cond); margin: 26px 0 6px; color: #fff; scroll-margin-top: 16px; }
+  .stand { font: 14px/1.4 var(--mono); color: var(--muted); margin: 0 0 22px; }
+  .summary { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+  .summary p { margin: .3em 0; }
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 20px; margin: 20px 0; }
+  nav.toc ol { margin: 6px 0; padding-left: 22px; }
+  nav.toc li { margin: 2px 0; }
+  code { font: .88em var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font: 600 15px var(--cond); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  .divider { height: 3px; background: var(--grad); border: 0; margin: 70px 0 10px; border-radius: 2px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .bar { justify-content: flex-start; }
+  @media print { body { background: #fff; color: #000; } header.top, .lang { display: none; } a { color: #000; } .summary, nav.toc, code { background: #fff; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="https://world-of-bytes.de/">World <span>of</span> Bytes</a>
+    <div class="lang"><a href="#de" hreflang="de">DE</a><a href="#en" hreflang="en">EN</a></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================== DEUTSCH ============================== -->
+<article id="de" lang="de">
+  <h1>Datenschutzerklärung für zBoard und seine Plugin-Apps</h1>
+  <p class="stand">Stand: 13. Dezember 2026 · <a href="#en">English version below</a></p>
+
+  <div class="summary">
+    <p><strong>Kurz gesagt:</strong> Die Tastatur zBoard hat keine Internet-Berechtigung. Sie sendet nichts an World of Bytes oder an Dritte. Was zBoard aus deinen Eingaben lernt, bleibt auf deinem Gerät.</p>
+    <p>Funktionen, die Internet brauchen, gibt es nur als eigene Apps, die du zusätzlich installierst (zBoard Sync, zBoard Pen, zBoard DeepL). Auch diese senden nichts an World of Bytes. Sie verbinden sich nur mit dem Dienst, den du selbst auswählst.</p>
+    <p>Es gibt in keiner dieser Apps Werbung, Tracking, Analyse-Werkzeuge oder ein Benutzerkonto bei World of Bytes.</p>
+  </div>
+
+  <nav class="toc" aria-label="Inhalt">
+    <strong>Inhalt</strong>
+    <ol>
+      <li><a href="#verantwortlicher">Verantwortlicher und Geltungsbereich</a></li>
+      <li><a href="#zboard">zBoard (Tastatur)</a></li>
+      <li><a href="#sync">zBoard Sync (Synchronisation)</a></li>
+      <li><a href="#pen">zBoard Pen (Handschrift)</a></li>
+      <li><a href="#deepl">zBoard DeepL (Übersetzen)</a></li>
+      <li><a href="#google-play">Google Play</a></li>
+      <li><a href="#rechte">Rechtsgrundlagen und deine Rechte</a></li>
+      <li><a href="#sonstiges">Kinder, Änderungen, Kontakt</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="verantwortlicher">1. Verantwortlicher und Geltungsbereich</h2>
+  <p>World of Bytes, Patrick Zeriadtke<br>
+     Dickhardtstr. 52, 12159 Berlin, Deutschland<br>
+     E-Mail: <a href="mailto:kontakt@world-of-bytes.de">kontakt@world-of-bytes.de</a><br>
+     Web: <a href="https://world-of-bytes.de/">world-of-bytes.de</a></p>
+  <p>Diese Datenschutzerklärung gilt für die folgenden Android-Apps:</p>
+  <table>
+    <thead><tr><th>App</th><th>Paketname</th><th>Internet</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#zboard">zBoard</a></td><td><code>de.World_of_Bytes.zBoard</code></td><td>nein</td></tr>
+      <tr><td><a href="#sync">zBoard Sync</a></td><td><code>de.World_of_Bytes.zBoard.Sync</code></td><td>ja, nur zu deinem Cloud-Speicher</td></tr>
+      <tr><td><a href="#pen">zBoard Pen</a></td><td><code>de.World_of_Bytes.zBoard.Pen</code></td><td>ja, für Schriftmodelle von Google</td></tr>
+      <tr><td><a href="#deepl">zBoard DeepL</a></td><td><code>de.World_of_Bytes.zBoard.DeepL</code></td><td>ja, nur zu DeepL</td></tr>
+    </tbody>
+  </table>
+  <p>Für den Besuch dieser Website gilt die <a href="https://world-of-bytes.de/#datenschutz">Datenschutzerklärung von world-of-bytes.de</a>.</p>
+
+  <h2 id="zboard">2. zBoard (Tastatur)</h2>
+  <p>zBoard hat <strong>keine Internet-Berechtigung</strong> und kann deshalb selbst keine Daten ins Internet übertragen. World of Bytes erhält keine Daten, auch keine Tastenanschläge, Texte, Statistiken oder Absturzberichte.</p>
+
+  <h3>Was auf deinem Gerät gespeichert wird</h3>
+  <ul>
+    <li><strong>Gelernte Wörter und Wortfolgen</strong>, damit die Vorschläge zu deinem Schreibstil passen. In Passwort-, E-Mail-, Adress- und Zahlenfeldern lernt zBoard nichts, ebenso wenig in Feldern, in denen die App das Lernen untersagt (Inkognito-Modus). Du kannst das Lernen ausschalten und alles Gelernte unter Einstellungen → Wörterbuch löschen.</li>
+    <li><strong>E-Mail-Adressen</strong>, die du in E-Mail-Feldern eingibst, damit zBoard sie dort wieder vorschlagen kann (höchstens 50). Das gilt nicht in Inkognito-Fenstern und nicht in Feldern, in denen die App das Lernen untersagt. Einzelne Adressen entfernst du per langem Druck in der Vorschlagsleiste, alle unter Einstellungen → Wörterbuch. Dort kannst du das Merken auch ausschalten.</li>
+    <li><strong>Zwischenablage-Verlauf:</strong> Kopierte Texte werden eine Stunde lang nur im Arbeitsspeicher gehalten. Dauerhaft gespeichert werden nur Einträge, die du selbst anheftest. Als vertraulich markierte Inhalte (z. B. aus Passwort-Managern) und Kopien aus Passwortfeldern übernimmt zBoard nie. Der Verlauf lässt sich ausschalten.</li>
+    <li><strong>Zuletzt verwendete Emoji</strong> und deine <strong>Einstellungen</strong>.</li>
+  </ul>
+  <p>Diese Daten liegen im geschützten App-Speicher, auf den andere Apps keinen Zugriff haben. Beim Deinstallieren von zBoard löscht Android sie vollständig.</p>
+
+  <h3>Sichern und wiederherstellen</h3>
+  <p>Unter Einstellungen → Sichern &amp; wiederherstellen kannst du selbst eine Sicherungsdatei erstellen. Sie kann deine Einstellungen, gelernten Wörter, E-Mail-Adressen und angehefteten Zwischenablage-Einträge enthalten, jeweils abwählbar. Den Speicherort wählst du in der Dateiauswahl des Systems. Legst du die Datei in einem Cloud-Speicher ab, gelten dessen Bedingungen. Die Datei ist <strong>nicht verschlüsselt</strong>, bewahre sie deshalb sorgfältig auf.</p>
+
+  <h3>Spracheingabe</h3>
+  <p>Wenn du auf das Mikrofon tippst, nutzt zBoard die Spracherkennung, die auf deinem Gerät installiert ist (z. B. von Google oder vom Gerätehersteller). zBoard selbst zeichnet nichts auf und speichert keine Audiodaten. Standardmäßig fordert zBoard eine Erkennung <strong>auf dem Gerät</strong> an. Schaltest du „Nur Offline-Erkennung“ aus, kann der Erkennungsdienst deine Sprache zur Verarbeitung an seinen Anbieter senden. Dafür gilt die Datenschutzerklärung dieses Anbieters.</p>
+
+  <h3>Plugins</h3>
+  <p>Ein Plugin ist eine eigene App, die du zusätzlich installierst. zBoard bekommt dadurch keinen Internetzugriff. Ein Plugin erhält nur dann Daten, wenn du es unter Einstellungen → Plugins eingeschaltet hast. Text aus Passwortfeldern gibt zBoard nie an Plugins weiter. Welche Daten die Plugins von World of Bytes erhalten und was sie damit tun, steht in den Abschnitten <a href="#sync">3</a> bis <a href="#deepl">5</a>. Für Plugins anderer Herausgeber gilt deren eigene Datenschutzerklärung.</p>
+
+  <h3>Berechtigungen</h3>
+  <table>
+    <thead><tr><th>Berechtigung</th><th>Zweck</th></tr></thead>
+    <tbody>
+      <tr><td>Mikrofon (<code>RECORD_AUDIO</code>)</td><td>Spracheingabe. zBoard fragt erst beim ersten Tippen auf das Mikrofon danach.</td></tr>
+      <tr><td>Vibration (<code>VIBRATE</code>)</td><td>Spürbare Rückmeldung beim Tippen.</td></tr>
+    </tbody>
+  </table>
+  <p>Android weist bei jeder Tastatur darauf hin, dass sie alle eingegebenen Texte erfassen könnte. Bei zBoard verlassen diese Texte das Gerät nicht. Der Quellcode ist öffentlich und kann überprüft werden: <a href="https://github.com/World-of-Bytes/zBoard">github.com/World-of-Bytes/zBoard</a>.</p>
+
+  <h2 id="sync">3. zBoard Sync (Synchronisation)</h2>
+  <p>zBoard Sync gleicht deine Einstellungen, gelernten Wörter und Wortfolgen sowie deine E-Mail-Adressen zwischen deinen Geräten ab. Dafür übergibt zBoard diese Daten an zBoard Sync. Die App speichert sie als Datei <code>zboard-sync.zip</code> in dem Cloud-Speicher, den du ausgewählt hast, und holt sie von dort wieder ab. Zusammengeführt werden die Daten in zBoard auf deinem Gerät.</p>
+  <table>
+    <thead><tr><th>Anbieter</th><th>Speicherort</th><th>Zugriff von zBoard Sync</th></tr></thead>
+    <tbody>
+      <tr><td>Google Drive (Google Ireland Ltd.)</td><td>versteckter App-Ordner</td><td>nur eigene App-Daten (<code>drive.appdata</code>)</td></tr>
+      <tr><td>Microsoft OneDrive (Microsoft Ireland Operations Ltd.)</td><td>„Apps/zBoard Sync“</td><td>nur der eigene App-Ordner</td></tr>
+      <tr><td>Dropbox (Dropbox International Unlimited Company)</td><td>eigener App-Ordner unter „Apps“</td><td>nur der eigene App-Ordner</td></tr>
+      <tr><td>WebDAV, z. B. STRATO HiDrive, Nextcloud, eigenes NAS</td><td>Ordner „zBoard“</td><td>über die Zugangsdaten, die du eingibst</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Die Verbindung läuft direkt von deinem Gerät zu diesem Anbieter, nur über HTTPS. World of Bytes betreibt keinen eigenen Server dafür und erhält keine Daten.</li>
+    <li>Zur Anmeldung bei Google, Microsoft und Dropbox öffnet sich deren eigene Anmeldeseite. zBoard Sync sieht dein Passwort nicht. Die Zugriffs-Tokens und ein eventuelles WebDAV-Passwort liegen mit einem Schlüssel aus dem Android Keystore verschlüsselt im geschützten App-Speicher. Wenn du dich in zBoard Sync abmeldest, werden sie gelöscht.</li>
+    <li>Für die Speicherung beim Anbieter gilt dessen Datenschutzerklärung. Je nach Anbieter kann das eine Übermittlung in Drittländer wie die USA bedeuten.</li>
+    <li><strong>Daten aus der Cloud löschen:</strong> Lösche dort die Datei <code>zboard-sync.zip</code>. Bei Google Drive geht das unter Drive-Einstellungen → Apps verwalten → zBoard Sync → Ausgeblendete App-Daten löschen. Den Zugriff entziehst du in den Kontoeinstellungen des jeweiligen Anbieters, bei Google unter <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+  </ul>
+  <h3>Umgang mit Daten aus deinem Google-Konto</h3>
+  <p>zBoard Sync fordert ausschließlich den Bereich <code>https://www.googleapis.com/auth/drive.appdata</code> an. Damit kann die App nur ihre eigene Datei im versteckten App-Ordner deines Google Drive lesen und schreiben. Auf deine anderen Dateien, deine E-Mail-Adresse oder dein Profil hat sie keinen Zugriff. Die Datei wird nur für die Synchronisation zwischen deinen Geräten verwendet. Sie wird weder an World of Bytes noch an andere übermittelt, nicht für Werbung genutzt, nicht verkauft und nicht zum Trainieren von KI-Modellen verwendet.</p>
+  <p>Die Nutzung und Übermittlung von Informationen, die zBoard Sync über Google-APIs erhält, entspricht der <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung („Limited Use“).</p>
+  <p class="muted">Berechtigung: Internet (<code>INTERNET</code>).</p>
+
+  <h2 id="pen">4. zBoard Pen (Handschrift)</h2>
+  <p>Mit zBoard Pen schreibst du auf einer Schreibfläche in zBoard mit dem Finger oder Stift. zBoard übergibt zBoard Pen die Striche, die du schreibst, und bis zu 20 Zeichen vor dem Cursor, damit die Erkennung den Zusammenhang kennt. Nicht übergeben wird Text aus Passwortfeldern.</p>
+  <ul>
+    <li>Die Erkennung läuft mit <strong>Google ML Kit auf deinem Gerät</strong>. Die Striche und der erkannte Text verlassen das Gerät nicht.</li>
+    <li>Internet nutzt zBoard Pen, um die Schriftmodelle der gewählten Sprachen von Servern von Google herunterzuladen. Google erhält dabei technisch notwendige Daten wie die IP-Adresse.</li>
+    <li>Google ML Kit kann außerdem Nutzungs- und Diagnosedaten an Google senden, z. B. Laufzeiten, Fehler und Angaben zum Gerät und zur App. Dafür ist Google verantwortlich, es gilt die <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a> und die <a href="https://developers.google.com/ml-kit/terms">ML-Kit-Bedingungen</a>.</li>
+    <li>World of Bytes erhält keine Daten.</li>
+  </ul>
+  <p class="muted">Berechtigungen: Internet (<code>INTERNET</code>), Netzwerkstatus (<code>ACCESS_NETWORK_STATE</code>, um Modelle nur bei bestehender Verbindung zu laden).</p>
+
+  <h2 id="deepl">5. zBoard DeepL (Übersetzen)</h2>
+  <p>zBoard DeepL übersetzt Text über die DeepL-API. Dafür brauchst du einen eigenen API-Schlüssel von DeepL, den du in der App einträgst.</p>
+  <ul>
+    <li>Text wird nur übertragen, wenn du in der zBoard-Leiste ausdrücklich eine Übersetzung antippst. Übertragen werden dann der markierte Text oder der Inhalt des Eingabefelds sowie die Zielsprache, nie Text aus Passwortfeldern.</li>
+    <li>Der Text geht über HTTPS direkt von deinem Gerät an die DeepL SE, Maarweg 165, 50825 Köln, Deutschland. Mit dem Text wird dein API-Schlüssel übermittelt. DeepL verarbeitet die Daten nach seinen eigenen Bedingungen und der <a href="https://www.deepl.com/privacy">Datenschutzerklärung von DeepL</a>. Wie lange DeepL Texte speichert und ob DeepL sie zur Verbesserung seiner Dienste nutzt, hängt von deinem DeepL-Tarif ab (z. B. „DeepL API Free“ oder „DeepL API Pro“).</li>
+    <li>Den API-Schlüssel speichert zBoard DeepL im geschützten App-Speicher auf deinem Gerät. Er wird nur an DeepL gesendet. Beim Deinstallieren wird er gelöscht.</li>
+    <li>World of Bytes erhält weder Texte noch Übersetzungen noch deinen API-Schlüssel.</li>
+  </ul>
+  <p class="muted">Berechtigung: Internet (<code>INTERNET</code>).</p>
+
+  <h2 id="google-play">6. Google Play</h2>
+  <p>Die Apps werden über Google Play vertrieben. Für den Download, Updates und Zahlungen ist Google verantwortlich, es gilt die <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>. Google stellt World of Bytes in der Play Console zusammengefasste Statistiken bereit, z. B. Zahl der Installationen, Bewertungen sowie Absturz- und Leistungsberichte von Nutzern, die der Weitergabe in ihren Android-Einstellungen zugestimmt haben. Diese Berichte enthalten keine eingegebenen Texte. World of Bytes nutzt sie nur, um Fehler zu beheben.</p>
+
+  <h2 id="rechte">7. Rechtsgrundlagen und deine Rechte</h2>
+  <p>World of Bytes verarbeitet über die Apps keine personenbezogenen Daten von dir auf eigenen Systemen. Die Verarbeitung auf deinem Gerät geschieht in deinem Auftrag und unter deiner Kontrolle. Die Übermittlung an Cloud-Anbieter, an DeepL und an den Erkennungsdienst erfolgt nur, weil du die jeweilige Funktion ausdrücklich einrichtest oder auslöst (Art. 6 Abs. 1 lit. b DSGVO). Für die Verarbeitung bei diesen Anbietern sind die Anbieter selbst verantwortlich. Wenn du uns per E-Mail schreibst, nutzen wir deine Angaben nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO).</p>
+  <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Wende dich dafür an <a href="mailto:kontakt@world-of-bytes.de">kontakt@world-of-bytes.de</a>. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der <a href="https://www.datenschutz-berlin.de/">Berliner Beauftragten für Datenschutz und Informationsfreiheit</a>.</p>
+
+  <h2 id="sonstiges">8. Kinder, Änderungen, Kontakt</h2>
+  <p><strong>Kinder:</strong> Die Apps richten sich nicht gezielt an Kinder. Sie erheben auch von Kindern keine Daten für World of Bytes.</p>
+  <p><strong>Änderungen:</strong> Wenn sich die Apps ändern, passen wir diese Erklärung an. Es gilt immer die hier veröffentlichte Fassung mit dem oben genannten Stand.</p>
+  <p><strong>Fragen zum Datenschutz:</strong> <a href="mailto:kontakt@world-of-bytes.de">kontakt@world-of-bytes.de</a></p>
+</article>
+
+<hr class="divider">
+
+<!-- ============================== ENGLISH ============================== -->
+<article id="en" lang="en">
+  <h1>Privacy Policy for zBoard and its plugin apps</h1>
+  <p class="stand">Last updated: 13 December 2026 · <a href="#de">Deutsche Fassung oben</a></p>
+
+  <div class="summary">
+    <p><strong>In short:</strong> The zBoard keyboard has no internet permission. It sends nothing to World of Bytes or to third parties. What zBoard learns from your typing stays on your device.</p>
+    <p>Features that need the internet are only available as separate apps that you install in addition (zBoard Sync, zBoard Pen, zBoard DeepL). They send nothing to World of Bytes either. They only connect to the service you choose yourself.</p>
+    <p>None of these apps contains ads, tracking, analytics tools or a World of Bytes user account.</p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#en-controller">Controller and scope</a></li>
+      <li><a href="#en-zboard">zBoard (keyboard)</a></li>
+      <li><a href="#en-sync">zBoard Sync (sync)</a></li>
+      <li><a href="#en-pen">zBoard Pen (handwriting)</a></li>
+      <li><a href="#en-deepl">zBoard DeepL (translation)</a></li>
+      <li><a href="#en-google-play">Google Play</a></li>
+      <li><a href="#en-rights">Legal bases and your rights</a></li>
+      <li><a href="#en-other">Children, changes, contact</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="en-controller">1. Controller and scope</h2>
+  <p>World of Bytes, Patrick Zeriadtke<br>
+     Dickhardtstr. 52, 12159 Berlin, Germany<br>
+     Email: <a href="mailto:kontakt@world-of-bytes.de">kontakt@world-of-bytes.de</a><br>
+     Web: <a href="https://world-of-bytes.de/">world-of-bytes.de</a></p>
+  <p>This privacy policy applies to the following Android apps:</p>
+  <table>
+    <thead><tr><th>App</th><th>Package name</th><th>Internet</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#en-zboard">zBoard</a></td><td><code>de.World_of_Bytes.zBoard</code></td><td>no</td></tr>
+      <tr><td><a href="#en-sync">zBoard Sync</a></td><td><code>de.World_of_Bytes.zBoard.Sync</code></td><td>yes, only to your cloud storage</td></tr>
+      <tr><td><a href="#en-pen">zBoard Pen</a></td><td><code>de.World_of_Bytes.zBoard.Pen</code></td><td>yes, for handwriting models from Google</td></tr>
+      <tr><td><a href="#en-deepl">zBoard DeepL</a></td><td><code>de.World_of_Bytes.zBoard.DeepL</code></td><td>yes, only to DeepL</td></tr>
+    </tbody>
+  </table>
+  <p>Visits to this website are covered by the <a href="https://world-of-bytes.de/#datenschutz">world-of-bytes.de privacy policy</a>.</p>
+
+  <h2 id="en-zboard">2. zBoard (keyboard)</h2>
+  <p>zBoard has <strong>no internet permission</strong>, so it cannot send any data to the internet itself. World of Bytes receives no data, including no keystrokes, texts, statistics or crash reports.</p>
+
+  <h3>What is stored on your device</h3>
+  <ul>
+    <li><strong>Learned words and phrases</strong>, so suggestions match the way you write. zBoard learns nothing in password, email, address and number fields, or in fields where the app disallows learning (incognito mode). You can turn learning off and delete everything learned under Settings → Dictionary.</li>
+    <li><strong>Email addresses</strong> you enter in email fields, so zBoard can suggest them there again (at most 50). Not in incognito windows or in fields where the app disallows learning. Remove a single address by long-pressing it in the suggestion bar, or all of them under Settings → Dictionary, where you can also turn this off.</li>
+    <li><strong>Clipboard history:</strong> copied text is kept in memory only, for one hour. Only items you pin are saved permanently. zBoard never takes content marked as sensitive (e.g. from password managers) or copies from password fields. You can turn the history off.</li>
+    <li><strong>Recently used emoji</strong> and your <strong>settings</strong>.</li>
+  </ul>
+  <p>This data is kept in the app's private storage, which other apps cannot access. Android deletes it completely when you uninstall zBoard.</p>
+
+  <h3>Backup and restore</h3>
+  <p>Under Settings → Backup &amp; restore you can create a backup file yourself. It can contain your settings, learned words, email addresses and pinned clipboard items, each optional. You choose where it is saved in the system file picker. If you save it to a cloud storage service, that service's terms apply. The file is <strong>not encrypted</strong>, so keep it somewhere safe.</p>
+
+  <h3>Voice typing</h3>
+  <p>When you tap the microphone, zBoard uses the speech recognition installed on your device (e.g. from Google or your device manufacturer). zBoard itself does not record or store any audio. By default zBoard requests <strong>on-device</strong> recognition. If you turn off "Offline recognition only", the recognition service may send your speech to its provider for processing; that provider's privacy policy applies.</p>
+
+  <h3>Plugins</h3>
+  <p>A plugin is a separate app that you install in addition. zBoard itself does not gain internet access. A plugin only receives data when you have turned it on under Settings → Plugins. zBoard never passes text from password fields to plugins. Sections <a href="#en-sync">3</a> to <a href="#en-deepl">5</a> describe what data the World of Bytes plugins receive and what they do with it. Plugins from other publishers are governed by their own privacy policies.</p>
+
+  <h3>Permissions</h3>
+  <table>
+    <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Microphone (<code>RECORD_AUDIO</code>)</td><td>Voice typing. zBoard asks for it only when you first tap the microphone.</td></tr>
+      <tr><td>Vibration (<code>VIBRATE</code>)</td><td>Haptic feedback while typing.</td></tr>
+    </tbody>
+  </table>
+  <p>Android warns for every keyboard that it could collect all the text you type. With zBoard, this text does not leave your device. The source code is public and can be checked: <a href="https://github.com/World-of-Bytes/zBoard">github.com/World-of-Bytes/zBoard</a>.</p>
+
+  <h2 id="en-sync">3. zBoard Sync (sync)</h2>
+  <p>zBoard Sync keeps your settings, learned words and phrases and your email addresses in sync between your devices. To do this, zBoard hands this data to zBoard Sync, which stores it as a file <code>zboard-sync.zip</code> in the cloud storage you chose and fetches it from there. The data is merged by zBoard on your device.</p>
+  <table>
+    <thead><tr><th>Provider</th><th>Location</th><th>Access by zBoard Sync</th></tr></thead>
+    <tbody>
+      <tr><td>Google Drive (Google Ireland Ltd.)</td><td>hidden app folder</td><td>its own app data only (<code>drive.appdata</code>)</td></tr>
+      <tr><td>Microsoft OneDrive (Microsoft Ireland Operations Ltd.)</td><td>"Apps/zBoard Sync"</td><td>its own app folder only</td></tr>
+      <tr><td>Dropbox (Dropbox International Unlimited Company)</td><td>its own app folder under "Apps"</td><td>its own app folder only</td></tr>
+      <tr><td>WebDAV, e.g. STRATO HiDrive, Nextcloud, your own NAS</td><td>folder "zBoard"</td><td>via the credentials you enter</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>The connection goes directly from your device to that provider, over HTTPS only. World of Bytes runs no server for this and receives no data.</li>
+    <li>To sign in to Google, Microsoft and Dropbox, their own sign-in page opens. zBoard Sync does not see your password. The access tokens and any WebDAV password are stored in the app's private storage, encrypted with a key from the Android Keystore. They are deleted when you sign out in zBoard Sync.</li>
+    <li>Storage at the provider is governed by that provider's privacy policy. Depending on the provider, this may involve a transfer to third countries such as the USA.</li>
+    <li><strong>Deleting data from the cloud:</strong> delete the file <code>zboard-sync.zip</code> there. For Google Drive: Drive settings → Manage apps → zBoard Sync → Delete hidden app data. You can revoke access in the account settings of the provider; for Google at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+  </ul>
+  <h3>Use of data from your Google Account</h3>
+  <p>zBoard Sync requests only the scope <code>https://www.googleapis.com/auth/drive.appdata</code>. This lets the app read and write only its own file in the hidden app folder of your Google Drive. It has no access to your other files, your email address or your profile. The file is used only to sync between your devices. It is not transferred to World of Bytes or anyone else, not used for advertising, not sold and not used to train AI models.</p>
+  <p>zBoard Sync's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+  <p class="muted">Permission: internet (<code>INTERNET</code>).</p>
+
+  <h2 id="en-pen">4. zBoard Pen (handwriting)</h2>
+  <p>With zBoard Pen you write on a writing area in zBoard with your finger or a stylus. zBoard hands zBoard Pen the strokes you write and up to 20 characters before the cursor, so the recognition knows the context. Text from password fields is never handed over.</p>
+  <ul>
+    <li>Recognition runs with <strong>Google ML Kit on your device</strong>. The strokes and the recognized text do not leave the device.</li>
+    <li>zBoard Pen uses the internet to download the handwriting models for your chosen languages from Google's servers. In doing so, Google receives technically necessary data such as your IP address.</li>
+    <li>Google ML Kit may also send usage and diagnostic data to Google, such as timings, errors and details about the device and app. Google is responsible for this; the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://developers.google.com/ml-kit/terms">ML Kit terms</a> apply.</li>
+    <li>World of Bytes receives no data.</li>
+  </ul>
+  <p class="muted">Permissions: internet (<code>INTERNET</code>), network state (<code>ACCESS_NETWORK_STATE</code>, to download models only when connected).</p>
+
+  <h2 id="en-deepl">5. zBoard DeepL (translation)</h2>
+  <p>zBoard DeepL translates text using the DeepL API. You need your own DeepL API key, which you enter in the app.</p>
+  <ul>
+    <li>Text is only sent when you explicitly tap a translation in the zBoard bar. What is sent is the selected text or the content of the input field plus the target language, never text from password fields.</li>
+    <li>The text goes over HTTPS directly from your device to DeepL SE, Maarweg 165, 50825 Cologne, Germany, together with your API key. DeepL processes the data under its own terms and the <a href="https://www.deepl.com/privacy">DeepL privacy policy</a>. How long DeepL stores texts and whether it uses them to improve its services depends on your DeepL plan (e.g. "DeepL API Free" or "DeepL API Pro").</li>
+    <li>zBoard DeepL stores the API key in the app's private storage on your device. It is only sent to DeepL and is deleted when you uninstall the app.</li>
+    <li>World of Bytes receives neither texts nor translations nor your API key.</li>
+  </ul>
+  <p class="muted">Permission: internet (<code>INTERNET</code>).</p>
+
+  <h2 id="en-google-play">6. Google Play</h2>
+  <p>The apps are distributed through Google Play. Google is responsible for downloads, updates and payments; the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> applies. In the Play Console, Google provides World of Bytes with aggregated statistics, such as the number of installs, ratings, and crash and performance reports from users who have agreed to share them in their Android settings. These reports contain no typed text. World of Bytes uses them only to fix bugs.</p>
+
+  <h2 id="en-rights">7. Legal bases and your rights</h2>
+  <p>World of Bytes does not process any of your personal data on its own systems through these apps. Processing on your device happens on your behalf and under your control. Data is transferred to cloud providers, to DeepL and to the recognition service only because you explicitly set up or trigger the respective feature (Art. 6(1)(b) GDPR). These providers are themselves responsible for their processing. If you email us, we use your details only to answer your request (Art. 6(1)(b) or (f) GDPR).</p>
+  <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15 to 21 GDPR). Contact <a href="mailto:kontakt@world-of-bytes.de">kontakt@world-of-bytes.de</a>. You may also lodge a complaint with a data protection supervisory authority, for example the <a href="https://www.datenschutz-berlin.de/">Berlin Commissioner for Data Protection and Freedom of Information</a>.</p>
+
+  <h2 id="en-other">8. Children, changes, contact</h2>
+  <p><strong>Children:</strong> The apps are not specifically directed at children. They collect no data for World of Bytes from children either.</p>
+  <p><strong>Changes:</strong> When the apps change, we update this policy. The version published here, with the date shown above, always applies. If the German and English versions differ, the German version prevails.</p>
+  <p><strong>Privacy questions:</strong> <a href="mailto:kontakt@world-of-bytes.de">kontakt@world-of-bytes.de</a></p>
+</article>
+
+</main>
+
+<footer>
+  <div class="bar">© 2026 Patrick Zeriadtke · <a href="https://world-of-bytes.de/">world-of-bytes.de</a> · <a href="https://world-of-bytes.de/#impressum">Impressum</a> · <a href="https://world-of-bytes.de/#datenschutz">Datenschutz Website</a></div>
+</footer>
+
+</body>
+</html>
