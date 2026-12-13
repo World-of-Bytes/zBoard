@@ -155,12 +155,12 @@ jobs:
         run: dotnet workload install android
 
       - name: zBoard wie im Store bauen (.aab)
-        run: dotnet publish ZBoard.csproj -c Release -f net10.0-android -o store -p:StoreBuild=true -p:AndroidPackageFormats=aab
+        run: dotnet publish ZBoard.csproj -c Release -f net10.0-android -o store -p:StoreBuild=true -p:AndroidPackageFormats=aab -p:AndroidKeyStore=false
 
       - name: Plugins bauen (.aab)
         run: |
           for p in DeepL Sync Pen; do
-            dotnet publish plugin-apps/$p/ZBoard.$p.csproj -c Release -f net10.0-android -o store-$p -p:AndroidPackageFormats=aab
+            dotnet publish plugin-apps/$p/ZBoard.$p.csproj -c Release -f net10.0-android -o store-$p -p:AndroidPackageFormats=aab -p:AndroidKeyStore=false
           done
 
       - name: 16 KB und ABIs prüfen
