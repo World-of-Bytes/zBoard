@@ -1,6 +1,8 @@
 using Android.Gms.Tasks;
 using Xamarin.Google.MLKit.Common.Model;
-using Xamarin.Google.MLKit.Vision.DigitalInk;
+// ML Kit Digital Ink 19: Klassen in ….digitalink.recognition und ….digitalink.common (vorher ….digitalink)
+using Google.MLKit.Vision.Digitalink.Common;
+using Google.MLKit.Vision.Digitalink.Recognition;
 using Task = System.Threading.Tasks.Task;
 
 namespace ZBoard.Pen;

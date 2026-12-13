@@ -133,6 +133,45 @@ jobs:
           path: bin/Release/net10.0-android/*-Signed.apk
           if-no-files-found: error
 
+  # Wie die Store-Version gebaut (ohne Signatur), damit Google-Play-Vorgaben schon im Pull Request auffallen:
+  # 16-KB-Ausrichtung der 64-Bit-Bibliotheken (tools/check_16k.py) und ABIs (tools/check_abis.sh)
+  store-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Android-Workload installieren
+        run: dotnet workload install android
+
+      - name: zBoard wie im Store bauen (.aab)
+        run: dotnet publish ZBoard.csproj -c Release -f net10.0-android -o store -p:StoreBuild=true -p:AndroidPackageFormats=aab -p:AndroidKeyStore=false
+
+      - name: Plugins bauen (.aab)
+        run: |
+          for p in DeepL Sync Pen; do
+            dotnet publish plugin-apps/$p/ZBoard.$p.csproj -c Release -f net10.0-android -o store-$p -p:AndroidPackageFormats=aab -p:AndroidKeyStore=false
+          done
+
+      - name: 16 KB und ABIs prüfen
+        run: |
+          ZB=$(ls store/*.aab | grep -v -- '-Signed' | head -n 1 || true)
+          [ -n "$ZB" ] || ZB=$(ls store/*.aab | head -n 1)
+          REQUIRED_ABIS="armeabi-v7a arm64-v8a" bash tools/check_abis.sh "$ZB"
+          PLUGINS=$(for p in DeepL Sync Pen; do ls store-$p/*.aab | head -n 1; done)
+          bash tools/check_abis.sh $PLUGINS
+          python3 tools/check_16k.py "$ZB" $PLUGINS
+
   emulator-test:
     if: github.event_name != 'release'
     needs: [build, release-test-build]
@@ -250,6 +289,7 @@ jobs:
           KEY_PASS: ${{ secrets.ZBOARD_UPLOAD_KEY_PASSWORD }}
         run: >
           dotnet publish ZBoard.csproj -c Release -f net10.0-android -o store
+          -p:StoreBuild=true
           -p:AndroidSigningKeyStore="$RUNNER_TEMP/upload.keystore"
           -p:AndroidSigningStorePass=env:STORE_PASS
           -p:AndroidSigningKeyAlias="$KEY_ALIAS"
@@ -311,7 +351,11 @@ jobs:
           cp store-pen/*-Signed.aab "out/zboard-pen-$PEN_VERSION.aab"
           cp store-pen/*-Signed.apk "out/zboard-pen-$PEN_VERSION.apk"
           ls -l out
-          bash tools/check_abis.sh out/*.aab out/*.apk
+          # zBoard im Store ohne x86_64 (siehe StoreBuild in ZBoard.csproj), Plugins mit allen drei ABIs
+          REQUIRED_ABIS="armeabi-v7a arm64-v8a" bash tools/check_abis.sh out/zboard-[0-9]*.aab out/zboard-[0-9]*.apk
+          bash tools/check_abis.sh out/zboard-*-*.aab out/zboard-*-*.apk
+          # Google Play: 64-Bit-Bibliotheken müssen auf 16 KB ausgerichtet sein
+          python3 tools/check_16k.py out/*.aab out/*.apk
           # Datenschutzerklärung für world-of-bytes.de/zboard/datenschutz/ (wird von Hand zu goneo hochgeladen)
           cp docs/website/zboard/datenschutz/index.html out/zboard-datenschutz.html
 

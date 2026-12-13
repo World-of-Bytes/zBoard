@@ -32,7 +32,7 @@
     einem Paket (Xamarin.Google.MLKit.Vision.DigitalInk).
   -->
   <ItemGroup>
-    <PackageReference Include="Xamarin.Google.MLKit.DigitalInk.Recognition" Version="118.1.0.6" />
+    <PackageReference Include="Xamarin.Google.MLKit.DigitalInk.Recognition" Version="119.0.0.2" />
   </ItemGroup>
 
   <!-- Gemeinsamer Vertrag mit zBoard -->
