@@ -32,7 +32,10 @@ Weitere Dateien in `docs/store/assets/`:
 | `social-de.png`, `social-en.png` | 1200 × 630: Website (Open Graph), Mastodon, LinkedIn, GitHub-Social-Preview |
 
 Alle Grafiken neu erzeugen (nach neuen Screenshots oder Logo-Änderungen): `node tools/render_marketing.js`
-(braucht Playwright mit Chromium). Die Store-Screenshots entstehen aus den Rohbildern in `docs/store/screenshots/`.
+(braucht Playwright mit Chromium). Die Store-Screenshots entstehen aus den Rohbildern in `docs/store/screenshots/`
+(Deutsch) und `docs/store/screenshots/en/` (Englisch). Neue Rohbilder macht der Workflow **Store-Screenshots**
+(`tools/store_screenshots.py`, von Hand starten oder Push auf einen Branch `store/…`); die Bilder stehen als Artefakt
+und base64 im Log. Keine Preis- oder Werbewörter („free“, „best“, „#1“) in Titel, Symbol und Grafiken – Google Play lehnt das ab.
 
 ## Welche App in welchen Store
 
