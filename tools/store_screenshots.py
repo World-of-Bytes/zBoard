@@ -21,7 +21,7 @@ import emulator_test as et  # noqa: E402
 TEXTS = {
     # Satz im normalen Feld (danach zeigt die Leiste die Vorhersage fürs nächste Wort),
     # angefangenes Wort im Suchfeld (Leiste mit Vorschlägen), zweite aktive Sprache
-    "en": {"sentence": "see you at the cafe ", "partial": "wea", "languages": "en,de"},
+    "en": {"sentence": "hello how are ", "partial": "tomo", "languages": "en"},
     "de": {"sentence": "hallo das haus ", "glide": "gut", "partial": "hau", "languages": "de,en"},
 }
 
