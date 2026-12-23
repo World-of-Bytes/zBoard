@@ -51,7 +51,7 @@ Fertige Versionen: [Releases](https://github.com/World-of-Bytes/zBoard/releases)
 | Zwischenablage-Verlauf | ✓ | ✓ eine Stunde, Anheften, vertrauliche Inhalte ausgenommen |
 | Sichern & wiederherstellen (Einstellungen, gelernte Wörter, E-Mail-Adressen, angeheftete Zwischenablage) | teilweise: gelernte Wörter nur per Synchronisation mit dem Google-Konto, Export des persönlichen Wörterbuchs; keine Sicherung der Einstellungen | ✓ als ZIP-Datei, die du ablegst, wo du willst – ohne Konto |
 | GIFs und Sticker | ✓ | bewusst nicht (bräuchte Internetzugriff) |
-| Spracheingabe | ✓ | ✓ über die Spracherkennung des Systems, standardmäßig nur offline |
+| Spracheingabe | ✓ | ✓ über die Spracherkennung des Systems, standardmäßig nur offline; fehlt sie, über die Plugin-App „zBoard Voice“ (Whisper auf dem Gerät) |
 | Werkzeugleiste (Zwischenablage, Mikrofon, Einstellungen) | ✓ | ✓ über den Pfeil links in der Vorschlagsleiste |
 | Einhandmodus, Höhe, Zahlenreihe | ✓ | ✓ |
 | Schwebende Tastatur | ✓ | ✓ über die Werkzeugleiste, am Griff verschiebbar |
@@ -138,8 +138,10 @@ ersten Laden fertig vorbereitet im Zwischenspeicher der App ab (`cache/dict/`; n
 | `Assets/lm/` | neuronale Sprachmodelle (`<Sprache>.lm.onnx`, `<Sprache>.vocab.txt`) |
 | `Assets/emoji/` | Emoji nach Kategorien, Namen und Suchbegriffe pro Sprache |
 | `Plugins/` | `PluginContract` (Schnittstelle), `PluginRegistry` (installierte Plugins), `PluginClient` (Messenger) |
+| `Speech/` | `VoiceRouting` (System oder Plugin), `VoiceRecorder` und `SpeechEndpointer` (Aufnahme für das Plugin) |
 | `plugin-apps/DeepL/` | Plugin-App „zBoard DeepL“ (eigene App mit Internet-Berechtigung) |
 | `plugin-apps/Pen/` | Plugin-App „zBoard Pen“ (Handschrift mit Google ML Kit) |
+| `plugin-apps/Voice/` | Plugin-App „zBoard Voice“ (Spracherkennung mit Whisper) |
 | `Sync/` | `SyncManager` (Abgleich über ein Plugin), `SyncFileProvider` (Datei-Übergabe an das Plugin) |
 | `plugin-apps/Sync/` | Plugin-App „zBoard Sync“ (Google Drive, OneDrive, Dropbox, WebDAV); Einrichtung der Anbieter in der README dort |
 | `tools/` | `build_dictionaries.py` (Wortlisten), `NgramBuilder` (Sprachmodelle), `LanguageModel/train_lm.py` (KI-Vorhersage), `SuggestionEval` (Vorschlagsmessung), `LoadBench` (Ladezeiten, Zeit je Tastendruck), `build_emoji.py` (Emoji-Daten), `emulator_test.py` |
@@ -390,7 +392,10 @@ von Google werden nicht übernommen. zBoard hat keine Internet-Berechtigung (Rel
   (`WordDictionary.ReferenceTotal`); seltene Einträge einer weiteren Sprache (Tippfehler aus den Untertiteln wie „teh“)
   verhindern keine Korrektur.
 - **Spracheingabe:** nutzt die Spracherkennung des Systems. Standardmäßig nur, wenn das Gerät offline erkennen kann
-  (ab Android 12, je nach Hersteller); sonst ginge die Sprache an den Anbieter des Erkennungsdienstes. Die
+  (ab Android 12, je nach Hersteller); sonst ginge die Sprache an den Anbieter des Erkennungsdienstes. Erkennt das
+  System die Tastatursprache nicht offline, übernimmt die Plugin-App **zBoard Voice** (`plugin-apps/Voice`,
+  64-Bit-Geräte): zBoard nimmt bis zur nächsten Sprechpause auf, Whisper macht daraus auf dem Gerät Text. Internet
+  braucht sie einmalig für das Sprachmodell (190 oder 148 MB). Die
   Mikrofon-Berechtigung fragt die zBoard-App beim ersten Tippen auf 🎤 ab.
 
 ### Emoji-Daten neu erzeugen

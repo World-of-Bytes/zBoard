@@ -17,6 +17,7 @@ Die Texte und Bilder liegen im **fastlane-Format**. F-Droid und IzzyOnDroid lese
 | zBoard DeepL | `plugin-apps/DeepL/fastlane/metadata/android/<locale>/` | `de.World_of_Bytes.zBoard.DeepL` |
 | zBoard Pen | `plugin-apps/Pen/fastlane/metadata/android/<locale>/` | `de.World_of_Bytes.zBoard.Pen` |
 | zBoard Sync | `plugin-apps/Sync/fastlane/metadata/android/<locale>/` | `de.World_of_Bytes.zBoard.Sync` |
+| zBoard Voice | `plugin-apps/Voice/fastlane/metadata/android/<locale>/` | `de.World_of_Bytes.zBoard.Voice` |
 
 Je Sprache: `title.txt` (≤ 30 Zeichen), `short_description.txt` (≤ 80), `full_description.txt` (≤ 4000),
 `changelogs/<versionCode>.txt` (≤ 500), `images/icon.png` (512 × 512), `images/featureGraphic.png` (1024 × 500),
@@ -39,15 +40,15 @@ und base64 im Log. Keine Preis- oder Werbewörter („free“, „best“, „#1
 
 ## Welche App in welchen Store
 
-| Store | zBoard | DeepL | Pen | Sync | Format |
-| --- | --- | --- | --- | --- | --- |
-| Google Play | ✓ | ✓ | ✓ | ✓ | AAB |
-| F-Droid | ✓ ¹ | ✓ Anti-Feature *NonFreeNet* | ✗ ² | ✓ Anti-Feature *NonFreeNet* | baut selbst aus dem Quellcode |
-| IzzyOnDroid | ✓ | ✓ | ✗ ² | ✓ | APK aus dem GitHub-Release |
-| Samsung Galaxy Store | ✓ | ✓ | ✓ | ✓ | APK ³ |
-| Amazon Appstore | ✓ | ✓ | ⚠ ⁴ | ✓ | APK |
-| Huawei AppGallery | ✓ | ✓ | ⚠ ⁴ | ✓ | APK |
-| GitHub Releases | ✓ | ✓ | ✓ | ✓ | APK (macht der Release-Workflow) |
+| Store | zBoard | DeepL | Pen | Sync | Voice | Format |
+| --- | --- | --- | --- | --- | --- | --- |
+| Google Play | ✓ | ✓ | ✓ | ✓ | ✓ | AAB |
+| F-Droid | ✓ ¹ | ✓ Anti-Feature *NonFreeNet* | ✗ ² | ✓ Anti-Feature *NonFreeNet* | ✓ | baut selbst aus dem Quellcode |
+| IzzyOnDroid | ✓ | ✓ | ✗ ² | ✓ | ✓ | APK aus dem GitHub-Release |
+| Samsung Galaxy Store | ✓ | ✓ | ✓ | ✓ | ✓ | APK ³ |
+| Amazon Appstore | ✓ | ✓ | ⚠ ⁴ | ✓ | ✓ | APK |
+| Huawei AppGallery | ✓ | ✓ | ⚠ ⁴ | ✓ | ✓ | APK |
+| GitHub Releases | ✓ | ✓ | ✓ | ✓ | ✓ | APK (macht der Release-Workflow) |
 
 1. F-Droid baut jede App selbst. Ein .NET-for-Android-Build ist dort ungewöhnlich (SDK und Android-Workload werden
    heruntergeladen) – vor dem Merge Request mit dem F-Droid-Team klären. IzzyOnDroid ist der schnellere Weg.
@@ -109,6 +110,7 @@ Open source (BSD 2-Clause)
 ```
 zBoard DeepL (en): `Translate in any app without switching` · `15 target languages` · `Works with a free DeepL API key` · `Text only leaves the device when you tap Translate` · `Undo restores the original`
 zBoard Pen (en): `Handwriting in 18 languages` · `Recognition on the device` · `Up to eight suggestions per word` · `Great for tablets and stylus devices`
+zBoard Voice (en): `Voice typing on the device with Whisper` · `One speech model for 18 languages` · `Recordings are never stored` · `No microphone permission of its own`
 zBoard Sync (en): `Google Drive, OneDrive, Dropbox or WebDAV` · `Merges learned words – nothing gets lost` · `No servers of ours, no account with us` · `Sign-in data encrypted on the device`
 
 - Keywords: `keyboard, tastatur, privacy, offline, open source, glide, swipe, emoji, autocorrect`

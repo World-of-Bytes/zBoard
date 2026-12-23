@@ -1,0 +1,1 @@
+First release: voice typing for zBoard in 18 languages, recognized on the device.

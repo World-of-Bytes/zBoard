@@ -33,6 +33,11 @@
     <Compile Include="../../Suggestions/PersonalDictionary.cs" Link="Core/PersonalDictionary.cs" />
     <Compile Include="../../Backup/BackupArchive.cs" Link="Core/BackupArchive.cs" />
     <Compile Include="../../Backup/BackupMerge.cs" Link="Core/BackupMerge.cs" />
+    <Compile Include="../../Speech/VoiceRouting.cs" Link="Core/VoiceRouting.cs" />
+    <Compile Include="../../Speech/SpeechEndpointer.cs" Link="Core/SpeechEndpointer.cs" />
+    <Compile Include="../../plugin-apps/Voice/VoiceModels.cs" Link="Core/VoiceModels.cs" />
+    <Compile Include="../../plugin-apps/Voice/SpeechCompaction.cs" Link="Core/SpeechCompaction.cs" />
+    <Compile Include="../../plugin-apps/Voice/TranscriptCleanup.cs" Link="Core/TranscriptCleanup.cs" />
   </ItemGroup>
 
   <ItemGroup>

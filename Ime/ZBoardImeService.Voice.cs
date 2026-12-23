@@ -4,14 +4,18 @@ using Android.OS;
 using Android.Speech;
 using Android.Widget;
 using ZBoard.Keyboard;
-using ZBoard.Settings;
 using ZBoard.Localization;
+using ZBoard.Plugins;
+using ZBoard.Settings;
+using ZBoard.Speech;
 
 namespace ZBoard.Ime;
 
 /// <summary>
 /// Spracheingabe über den SpeechRecognizer des Systems. Bevorzugt die Erkennung auf dem Gerät (ab Android 12);
-/// mit „Nur offline“ (Standard) wird nichts an einen Server geschickt.
+/// mit „Nur offline“ (Standard) wird nichts an einen Server geschickt. Kann das System die Sprache nicht offline
+/// erkennen, nimmt zBoard selbst auf und ein Spracherkennungs-Plugin (zBoard Voice) macht daraus Text
+/// (Auswahl: <see cref="VoiceRouting"/>).
 /// </summary>
 public sealed partial class ZBoardImeService
 {
@@ -30,6 +34,14 @@ public sealed partial class ZBoardImeService
     Java.Lang.Runnable? _voiceTimeout;
     Handler? _voiceHandler;
     string _voicePrefix = string.Empty;   // Leerzeichen vor dem gesprochenen Text, beim Start festgelegt
+    int _voiceGeneration;                 // ändert sich mit jedem Ende: späte Antworten verwerfen
+    bool _voiceStarting;                  // fragt gerade das System, ob es die Sprache kann
+
+    PluginInfo? _voicePlugin;             // eingeschaltetes Spracherkennungs-Plugin
+    VoiceRecorder? _voiceRecorder;        // gesetzt, solange für das Plugin aufgenommen oder erkannt wird
+    CancellationTokenSource? _voiceCancel;
+    readonly HashSet<string> _voiceInstalled = [];   // Sprachen, die das System offline kann
+    readonly HashSet<string> _voiceRejected = [];    // Sprachen, die es trotzdem abgelehnt hat
 
     void StartVoice()
     {
@@ -50,10 +62,68 @@ public sealed partial class ZBoardImeService
             return;
         }
 
-        _recognizer = CreateRecognizer();
+        if (!_voiceStarting) _ = ChooseAndStartVoice();
+    }
+
+    async Task ChooseAndStartVoice()
+    {
+        string language = _language;
+        string tag = Layouts.LocaleTag(language);
+        bool onDevice = OperatingSystem.IsAndroidVersionAtLeast(31) && SpeechRecognizer.IsOnDeviceRecognitionAvailable(this);
+        var support = OfflineSupport.Unknown;
+        if (_voiceInstalled.Contains(tag))
+        {
+            support = OfflineSupport.Installed;
+        }
+        else if (onDevice && !_voiceRejected.Contains(tag))
+        {
+            int generation = _voiceGeneration;
+            _voiceStarting = true;
+            support = await SystemVoiceSupport.CheckAsync(this, tag);
+            _voiceStarting = false;
+            if (generation != _voiceGeneration || language != _language) return; // Tastatur zu oder Sprache gewechselt
+            if (support == OfflineSupport.Installed) _voiceInstalled.Add(tag);
+        }
+
+        var route = VoiceRouting.Choose(onDevice, support, _voiceRejected.Contains(tag), _settings.VoiceOfflineOnly,
+            SpeechRecognizer.IsRecognitionAvailable(this), _voicePlugin != null);
+        switch (route)
+        {
+            case VoiceRoute.Plugin:
+                StartPluginVoice(_voicePlugin!);
+                break;
+            case VoiceRoute.None:
+                Toast.MakeText(this, NoVoiceMessage(), ToastLength.Long)!.Show();
+                break;
+            default:
+                StartSystemVoice(route == VoiceRoute.SystemOffline);
+                break;
+        }
+    }
+
+    string NoVoiceMessage()
+    {
+        if (!_profile.IsPassword && PluginRegistry.Installed(this).FirstOrDefault(p => p.CanVoice) is { } plugin)
+        {
+            return L.T($"Dieses Gerät erkennt die Sprache nicht offline. Schalte in den zBoard-Einstellungen unter Plugins „{plugin.Label}“ ein.",
+                $"This device can't recognize this language offline. Turn on “{plugin.Label}” in the zBoard settings under Plugins.");
+        }
+
+        return _settings.VoiceOfflineOnly
+            ? L.T("Dieses Gerät erkennt die Sprache nicht offline. Mit der Plugin-App „zBoard Voice“ geht es trotzdem, oder du erlaubst in den zBoard-Einstellungen die Online-Erkennung des Systems.",
+                "This device can't recognize this language offline. The plugin app “zBoard Voice” can, or you can allow the system's online recognition in the zBoard settings.")
+            : L.T("Auf diesem Gerät ist keine Spracherkennung installiert. Die Plugin-App „zBoard Voice“ bringt eine mit.",
+                "No speech recognition is installed on this device. The plugin app “zBoard Voice” provides one.");
+    }
+
+    void StartSystemVoice(bool offline)
+    {
+        _recognizer = offline && OperatingSystem.IsAndroidVersionAtLeast(31)
+            ? SpeechRecognizer.CreateOnDeviceSpeechRecognizer(this)
+            : SpeechRecognizer.CreateSpeechRecognizer(this);
         if (_recognizer == null) return;
 
-        if (_composing.Length > 0) CommitComposing(autocorrect: true, separator: string.Empty);
+        BeginVoice();
 
         var recognize = new Intent(RecognizerIntent.ActionRecognizeSpeech);
         recognize.PutExtra(RecognizerIntent.ExtraLanguageModel, RecognizerIntent.LanguageModelFreeForm);
@@ -62,41 +132,101 @@ public sealed partial class ZBoardImeService
         recognize.PutExtra(RecognizerIntent.ExtraPreferOffline, true);
 
         _recognizer.SetRecognitionListener(new VoiceListener(this));
+        _recognizer.StartListening(recognize);
+    }
+
+    void BeginVoice()
+    {
+        if (_composing.Length > 0) CommitComposing(autocorrect: true, separator: string.Empty);
         _voiceActive = true;
         _voiceHasPartial = false;
         _voiceEnded = false;
         string before = TextBeforeCursor(1);
         _voicePrefix = before.Length > 0 && !char.IsWhiteSpace(before[0]) ? " " : string.Empty;
         _suggestionBar?.SetStatus(L.T("Ich höre zu … (antippen zum Beenden)", "Listening … (tap to stop)"));
-        _recognizer.StartListening(recognize);
     }
 
-    SpeechRecognizer? CreateRecognizer()
+    // ---------- Plugin (zBoard Voice) ----------
+
+    void StartPluginVoice(PluginInfo plugin)
     {
-        if (OperatingSystem.IsAndroidVersionAtLeast(31) && SpeechRecognizer.IsOnDeviceRecognitionAvailable(this))
+        string language = _language;
+        var recorder = new VoiceRecorder((state, pcm) => OnPluginRecordingFinished(plugin, language, state, pcm));
+        if (!recorder.Start(PluginContract.MaxVoiceSeconds))
         {
-            return SpeechRecognizer.CreateOnDeviceSpeechRecognizer(this);
+            Toast.MakeText(this, L.T("Mikrofon nicht verfügbar.", "Microphone not available."), ToastLength.Short)!.Show();
+            return;
         }
 
-        if (_settings.VoiceOfflineOnly)
-        {
-            Toast.MakeText(this,
-                L.T("Dieses Gerät bietet keine Offline-Spracherkennung. In den zBoard-Einstellungen lässt sich die Online-Erkennung des Systems erlauben.", "This device has no offline speech recognition. You can allow the system's online recognition in the zBoard settings."),
-                ToastLength.Long)!.Show();
-            return null;
-        }
-
-        if (!SpeechRecognizer.IsRecognitionAvailable(this))
-        {
-            Toast.MakeText(this, L.T("Auf diesem Gerät ist keine Spracherkennung installiert.", "No speech recognition is installed on this device."), ToastLength.Long)!.Show();
-            return null;
-        }
-
-        return SpeechRecognizer.CreateSpeechRecognizer(this);
+        _voiceRecorder = recorder;
+        _voiceCancel = new CancellationTokenSource();
+        BeginVoice();
+        _ = PreparePlugin(plugin, language, _voiceGeneration, _voiceCancel.Token);
     }
+
+    /// <summary>Läuft neben der Aufnahme: das Plugin lädt schon sein Modell, oder sagt gleich, dass noch eins fehlt.</summary>
+    async Task PreparePlugin(PluginInfo plugin, string language, int generation, CancellationToken cancel)
+    {
+        _pluginClient ??= new PluginClient(this);
+        var status = await _pluginClient.PrepareVoiceAsync(plugin, language, cancel);
+        if (generation != _voiceGeneration || status.State == PluginContract.VoiceReady) return;
+        if (status.State == null && status.Error == null) return; // keine Antwort: das Erkennen meldet es
+
+        FailPluginVoice(plugin, status.Error);
+        if (status.State == PluginContract.VoiceMissing && PackageManager?.GetLaunchIntentForPackage(plugin.Package) is { } setup)
+        {
+            setup.AddFlags(ActivityFlags.NewTask);
+            StartActivity(setup);
+        }
+    }
+
+    async void OnPluginRecordingFinished(PluginInfo plugin, string language, EndpointState state, byte[] pcm)
+    {
+        if (!_voiceActive || _voiceCancel == null) return;
+        if (state == EndpointState.NoSpeech)
+        {
+            FailPluginVoice(plugin, L.T("Nichts verstanden.", "Didn't catch that."));
+            return;
+        }
+
+        _voiceEnded = true;
+        _suggestionBar?.SetStatus(L.T("Wird erkannt … (antippen zum Abbrechen)", "Recognizing … (tap to cancel)"));
+        int generation = _voiceGeneration;
+        _pluginClient ??= new PluginClient(this);
+        PluginResult result;
+        try
+        {
+            result = await _pluginClient.RecognizeVoiceAsync(plugin, pcm, VoiceRecorder.SampleRate, language, _voiceCancel.Token);
+        }
+        catch (Java.Lang.Exception)
+        {
+            result = new PluginResult(null, null);
+        }
+
+        if (generation != _voiceGeneration) return; // abgebrochen
+        if (!string.IsNullOrWhiteSpace(result.Text)) OnVoiceFinal(result.Text);
+        else FailPluginVoice(plugin, result.Error ?? (result.Text != null ? L.T("Nichts verstanden.", "Didn't catch that.") : null));
+    }
+
+    void FailPluginVoice(PluginInfo plugin, string? message)
+    {
+        Toast.MakeText(this, message ?? L.T($"{plugin.Label} hat nicht geantwortet.", $"{plugin.Label} did not respond."), ToastLength.Long)!.Show();
+        EndVoice();
+    }
+
+    // ---------- Ende ----------
 
     void StopVoice(bool cancel)
     {
+        if (cancel) _voiceGeneration++; // auch, wenn erst noch geprüft wird, womit erkannt werden soll
+        if (_voiceRecorder != null)
+        {
+            // Zweites Antippen, während das Plugin erkennt: abbrechen
+            if (cancel || _voiceEnded) EndVoice();
+            else _voiceRecorder.Stop(); // weiter in OnPluginRecordingFinished
+            return;
+        }
+
         if (_recognizer == null) return;
         if (cancel)
         {
@@ -131,6 +261,11 @@ public sealed partial class ZBoardImeService
         if (_voiceTimeout != null) _voiceHandler?.RemoveCallbacks(_voiceTimeout);
         var recognizer = _recognizer;
         _recognizer = null;
+        _voiceGeneration++;
+        _voiceRecorder?.Cancel();
+        _voiceRecorder = null;
+        _voiceCancel?.Cancel();
+        _voiceCancel = null;
         _voiceActive = false;
         _voiceEnded = false;
         // Nicht innerhalb eines Rückrufs des Erkenners zerstören
@@ -180,6 +315,27 @@ public sealed partial class ZBoardImeService
         {
             // Erkannt wurde schon etwas: behalten statt Fehlermeldung
             EndVoice();
+            return;
+        }
+
+        // 12 = ERROR_LANGUAGE_NOT_SUPPORTED, 13 = ERROR_LANGUAGE_UNAVAILABLE (Sprachpaket fehlt), beide ab Android 12
+        if ((int)error is 12 or 13)
+        {
+            string tag = Layouts.LocaleTag(_language);
+            _voiceInstalled.Remove(tag);
+            if (_voicePlugin is { } plugin)
+            {
+                // Gleich mit dem Plugin weiter; bis zum nächsten Start der Tastatur direkt damit
+                _voiceRejected.Add(tag);
+                EndVoice();
+                StartPluginVoice(plugin);
+            }
+            else
+            {
+                Toast.MakeText(this, NoVoiceMessage(), ToastLength.Long)!.Show();
+                EndVoice();
+            }
+
             return;
         }
 

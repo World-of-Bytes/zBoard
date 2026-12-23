@@ -131,6 +131,15 @@ Symbole aus [Material Symbols](https://github.com/google/material-design-icons) 
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Änderung: von SVG in Android-VectorDrawables umgewandelt
 (`tools/build_icons.py`).
 
+## Plugin-App zBoard Voice
+
+| Inhalt | Quelle | Lizenz |
+| --- | --- | --- |
+| Whisper.net und die nativen Bibliotheken | [Whisper.net](https://github.com/sandrohanea/whisper.net) mit [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | MIT |
+| `plugin-apps/Voice/Assets/silero-vad.bin` | [Silero VAD](https://github.com/snakers4/silero-vad) 6.2, für whisper.cpp umgewandelt (dort `models/for-tests-silero-v6.2.0-ggml.bin`) | MIT |
+
+Die Whisper-Modelle (OpenAI, MIT) sind nicht enthalten; die App lädt sie auf Wunsch von Hugging Face.
+
 ## Nur beim Erzeugen benutzt, nicht enthalten
 
 | Quelle | Verwendung | Lizenz |

@@ -15,6 +15,9 @@ public sealed record InkResult(IReadOnlyList<string> Candidates, string? Error, 
 /// <summary>Strich auf der Schreibfläche: Punkte (x, y in Pixeln) mit Zeitpunkt in Millisekunden.</summary>
 public sealed record InkStroke(IReadOnlyList<(float X, float Y, long Time)> Points);
 
+/// <summary>Zustand eines Spracherkennungs-Plugins (<see cref="PluginContract.KeyVoiceState"/>); null: keine Antwort.</summary>
+public sealed record VoiceStatus(string? State, string? Error);
+
 /// <summary>Zustand eines Synchronisations-Plugins: eingerichtet?, Anzeige des Speichers, Fehlermeldung.</summary>
 public sealed record SyncStatus(bool Ready, string? Target, string? Error);
 
@@ -94,6 +97,77 @@ public sealed class PluginClient(Context context)
         if (reply == null) return new InkResult([], null, false);
         return new InkResult(reply.GetStringArray(PluginContract.KeyCandidates) ?? [], reply.GetString(PluginContract.KeyError),
             reply.GetBoolean(PluginContract.KeyInkLoading, false));
+    }
+
+    // ---------- Spracherkennung ----------
+
+    /// <summary>Whisper braucht auf langsamen Geräten länger als die Aufnahme selbst; Antippen bricht ab.</summary>
+    public static readonly TimeSpan VoiceTimeout = TimeSpan.FromMinutes(3);
+
+    public async Task<VoiceStatus> PrepareVoiceAsync(PluginInfo plugin, string language, CancellationToken cancel = default)
+    {
+        var data = new Bundle();
+        data.PutString(PluginContract.KeyLanguage, language);
+        var reply = await RequestAsync(plugin, PluginContract.MsgVoicePrepare, data, ListTimeout, cancel);
+        return new VoiceStatus(reply?.GetString(PluginContract.KeyVoiceState), reply?.GetString(PluginContract.KeyError));
+    }
+
+    /// <summary>Aufnahme (PCM16, mono) an ein Spracherkennungs-Plugin; Text und Fehler null, wenn es nicht antwortet.</summary>
+    public async Task<PluginResult> RecognizeVoiceAsync(PluginInfo plugin, byte[] pcm, int sampleRate, string language,
+        CancellationToken cancel = default)
+    {
+        // Über eine Pipe: Für eine Nachricht wäre die Aufnahme zu groß, und so landet sie in keiner Datei
+        var pipe = ParcelFileDescriptor.CreatePipe();
+        if (pipe is not [{ } readSide, { } writeSide]) return new PluginResult(null, null);
+        _ = Task.Run(() => WritePipe(writeSide, pcm), CancellationToken.None);
+        try
+        {
+            var data = new Bundle();
+            data.PutParcelable(PluginContract.KeyAudio, readSide);
+            data.PutInt(PluginContract.KeySampleRate, sampleRate);
+            data.PutString(PluginContract.KeyLanguage, language);
+            var reply = await RequestAsync(plugin, PluginContract.MsgVoiceRecognize, data, VoiceTimeout, cancel);
+            return new PluginResult(reply?.GetString(PluginContract.KeyText), reply?.GetString(PluginContract.KeyError));
+        }
+        finally
+        {
+            // Liest das Plugin nicht (mehr), endet damit auch das Schreiben
+            CloseQuietly(readSide);
+        }
+    }
+
+    static void WritePipe(ParcelFileDescriptor writeSide, byte[] pcm)
+    {
+        using var output = new ParcelFileDescriptor.AutoCloseOutputStream(writeSide);
+        try
+        {
+            output.Write(pcm, 0, pcm.Length);
+        }
+        catch (Java.IO.IOException)
+        {
+            // Plugin hat vorzeitig aufgehört zu lesen
+        }
+        finally
+        {
+            try
+            {
+                output.Close(); // erst das Schließen ist für das Plugin das Ende der Aufnahme
+            }
+            catch (Java.IO.IOException)
+            {
+            }
+        }
+    }
+
+    static void CloseQuietly(ParcelFileDescriptor descriptor)
+    {
+        try
+        {
+            descriptor.Close();
+        }
+        catch (Java.IO.IOException)
+        {
+        }
     }
 
     // ---------- Synchronisation ----------

@@ -31,6 +31,7 @@ ERWEITERBAR MIT PLUGINS
 zBoard selbst bleibt offline. Wer mehr möchte, installiert eine Plugin-App – nur diese bekommt Internetzugriff:
 • zBoard DeepL – Text direkt in der Tastatur übersetzen
 • zBoard Pen – mit Finger oder Stift schreiben
+• zBoard Voice – Spracheingabe auf Geräten ohne Offline-Erkennung
 • zBoard Sync – Wörter und Einstellungen zwischen Geräten abgleichen
 
 OPEN SOURCE

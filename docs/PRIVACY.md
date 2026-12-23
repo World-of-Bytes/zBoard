@@ -1,10 +1,10 @@
 # Datenschutzerklärung für zBoard
 
-*Stand: 13. Dezember 2026 · English version below*
+*Stand: 23. Dezember 2026 · English version below*
 
 zBoard ist eine Tastatur-App für Android von World of Bytes, Patrick Zeriadtke, Dickhardtstr. 52, 12159 Berlin
 (kontakt@world-of-bytes.de). Diese Erklärung gilt für zBoard (`de.World_of_Bytes.zBoard`) und die Plugin-Apps
-zBoard Sync (`….Sync`), zBoard Pen (`….Pen`) und zBoard DeepL (`….DeepL`).
+zBoard Sync (`….Sync`), zBoard Pen (`….Pen`), zBoard Voice (`….Voice`) und zBoard DeepL (`….DeepL`).
 
 Veröffentlicht unter https://world-of-bytes.de/zboard/datenschutz/ – Quelle der Seite:
 [docs/website/zboard/datenschutz/index.html](website/zboard/datenschutz/index.html). Bei Änderungen beide anpassen.
@@ -65,11 +65,22 @@ Fehler, Geräteangaben) an Google senden; es gilt die Datenschutzerklärung von 
 ## Spracheingabe
 
 Wenn du auf das Mikrofon tippst, nutzt zBoard die Spracherkennung, die auf deinem Gerät installiert ist
-(z. B. von Google oder dem Gerätehersteller). zBoard selbst zeichnet nichts auf und speichert keine Audiodaten.
+(z. B. von Google oder dem Gerätehersteller). zBoard selbst zeichnet dabei nichts auf und speichert keine Audiodaten.
 Standardmäßig fordert zBoard eine Erkennung **auf dem Gerät** an. Schaltest du „Nur Offline-Erkennung“ aus, kann der
 Erkennungsdienst die Sprache zur Verarbeitung an seinen Anbieter senden. Dafür gilt dessen Datenschutzerklärung.
 
+Hast du das Plugin „zBoard Voice“ eingeschaltet und erkennt dein Gerät die Sprache nicht offline, nimmt zBoard nach
+dem Tippen auf das Mikrofon selbst auf (höchstens 60 Sekunden, bis zur nächsten Sprechpause) und übergibt die Aufnahme
+an zBoard Voice. Sie liegt nur im Arbeitsspeicher und wird nach dem Erkennen verworfen.
+
 Die Berechtigung für das Mikrofon fragt zBoard erst beim ersten Tippen auf das Mikrofon ab.
+
+## Spracherkennung (Plugin „zBoard Voice“)
+
+zBoard Voice erkennt die Aufnahme mit Whisper auf dem Gerät. Weder die Aufnahme noch der Text verlassen das Gerät oder
+werden gespeichert; eine eigene Mikrofon-Berechtigung hat die App nicht. Internet nutzt zBoard Voice nur, wenn du ein
+Sprachmodell lädst: Es kommt von Hugging Face, Inc. (USA), die dabei technisch notwendige Daten wie deine IP-Adresse
+erhält; es gilt die Datenschutzerklärung von Hugging Face. World of Bytes erhält nichts.
 
 ## Plugins
 
@@ -114,11 +125,11 @@ World of Bytes, Patrick Zeriadtke · Dickhardtstr. 52, 12159 Berlin · kontakt@w
 
 # Privacy policy for zBoard
 
-*Last updated: 13 December 2026*
+*Last updated: 23 December 2026*
 
 zBoard is a keyboard app for Android by World of Bytes, Patrick Zeriadtke, Dickhardtstr. 52, 12159 Berlin, Germany
 (kontakt@world-of-bytes.de). This policy covers zBoard (`de.World_of_Bytes.zBoard`) and the plugin apps
-zBoard Sync (`….Sync`), zBoard Pen (`….Pen`) and zBoard DeepL (`….DeepL`).
+zBoard Sync (`….Sync`), zBoard Pen (`….Pen`), zBoard Voice (`….Voice`) and zBoard DeepL (`….DeepL`).
 
 Published at https://world-of-bytes.de/zboard/datenschutz/ – source of the page:
 [docs/website/zboard/datenschutz/index.html](website/zboard/datenschutz/index.html). Keep both in sync.
@@ -176,11 +187,22 @@ process and during use; Google's privacy policy applies. World of Bytes receives
 ## Voice typing
 
 When you tap the microphone, zBoard uses the speech recognition installed on your device (e.g. from Google or your
-device manufacturer). zBoard itself does not record or store any audio. By default zBoard requests **on-device**
+device manufacturer). zBoard itself does not record or store any audio in this case. By default zBoard requests **on-device**
 recognition. If you turn off "Offline recognition only", the recognition service may send your speech to its
 provider for processing; that provider's privacy policy applies.
 
+If you have turned on the plugin "zBoard Voice" and your device can't recognize the language offline, zBoard records
+the audio itself after you tap the microphone (at most 60 seconds, until you pause) and hands the recording to zBoard
+Voice. It is only kept in memory and discarded after recognition.
+
 zBoard asks for the microphone permission only when you first tap the microphone.
+
+## Speech recognition (plugin "zBoard Voice")
+
+zBoard Voice recognizes the recording with Whisper on the device. Neither the recording nor the text leaves the device
+or is stored; the app has no microphone permission of its own. zBoard Voice only uses the internet when you download a
+speech model: it comes from Hugging Face, Inc. (USA), which receives technically necessary data such as your IP
+address; Hugging Face's privacy policy applies. World of Bytes receives nothing.
 
 ## Plugins
 

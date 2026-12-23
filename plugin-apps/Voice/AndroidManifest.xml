@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Internet nur für das Laden des Sprachmodells. Erkannt wird auf dem Gerät; aufgenommen wird in zBoard, deshalb
+     hat diese App bewusst KEINE Mikrofon-Berechtigung. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+  <application
+      android:label="zBoard Voice"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher"
+      android:allowBackup="false"
+      android:supportsRtl="true" />
+</manifest>
