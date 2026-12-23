@@ -112,6 +112,7 @@ public sealed class KeyboardView : View
 
     readonly float _dp;
     readonly Icons _icons;
+    readonly SpaceKeyPainter _spaceKey;
     readonly Paint _fill = new(PaintFlags.AntiAlias);
     readonly Paint _text = new(PaintFlags.AntiAlias);
     readonly Paint _hint = new(PaintFlags.AntiAlias);
@@ -149,6 +150,7 @@ public sealed class KeyboardView : View
     {
         _dp = context.Resources!.DisplayMetrics!.Density;
         _icons = new Icons(context);
+        _spaceKey = new SpaceKeyPainter(_dp);
         _text.TextAlign = Paint.Align.Center;
         _hint.TextAlign = Paint.Align.Center;
         _trail.SetStyle(Paint.Style.Stroke);
@@ -210,7 +212,7 @@ public sealed class KeyboardView : View
     /// <summary>Sprache des angezeigten Layouts; in der Auswahl über der Leertaste vorausgewählt.</summary>
     public string CurrentLanguage { get; set; } = string.Empty;
 
-    /// <summary>Tasten als Flächen zeichnen (Gboard: „Tastenrahmen“); aus: nur Beschriftung, Enter bleibt farbig.</summary>
+    /// <summary>Tasten als Flächen zeichnen (Gboard: „Tastenrahmen“); aus: nur Beschriftung, Leertaste und Enter bleiben farbig.</summary>
     public bool KeyBorders
     {
         get;
@@ -414,8 +416,12 @@ public sealed class KeyboardView : View
             }
 
             bool pressed = _press is { Gliding: false } current && current.Key == pk && _popup == null;
-            // Ohne Tastenrahmen wie bei Gboard nur Beschriftungen; Enter und die gedrückte Taste bleiben sichtbar
-            if (KeyBorders || pressed || pk.Key.Action == KeyAction.Enter)
+            // Ohne Tastenrahmen wie bei Gboard nur Beschriftungen; Leertaste, Enter und die gedrückte Taste bleiben sichtbar
+            if (pk.Key.Action == KeyAction.Space)
+            {
+                _spaceKey.DrawKey(canvas, pk.Bounds, radius, pressed);
+            }
+            else if (KeyBorders || pressed || pk.Key.Action == KeyAction.Enter)
             {
                 _fill.Color = pressed ? Theme.KeyPressed : KeyColor(pk);
                 // Wie Gboard: Ebenen- und Enter-Taste als Pille
@@ -446,7 +452,7 @@ public sealed class KeyboardView : View
     Color KeyColor(PlacedKey pk) => pk.Key.Action switch
     {
         KeyAction.Character when pk.Functional => Theme.SpecialKey,
-        KeyAction.Character or KeyAction.Space or KeyAction.Emoji => Theme.Key,
+        KeyAction.Character or KeyAction.Emoji => Theme.Key,
         KeyAction.Enter => Theme.EnterKey,
         _ => Theme.SpecialKey,
     };
@@ -487,10 +493,17 @@ public sealed class KeyboardView : View
 
         string label = DisplayLabel(key);
 
+        if (key.Action == KeyAction.Space)
+        {
+            // Unter dem Popup fehlt der Verlauf: dort die Hinweisfarbe des Designs, sonst wäre die Schrift auf dunklem Grund unlesbar
+            if (faded) _spaceKey.DrawLabel(canvas, b, label, Theme.HintText, FadedAlpha);
+            else _spaceKey.DrawLabel(canvas, b, label, SpaceKeyPainter.LabelColor);
+            return;
+        }
+
         float size = key.Action switch
         {
             KeyAction.Character => 24,
-            KeyAction.Space => 13,
             KeyAction.ToSymbols or KeyAction.ToSymbols2 or KeyAction.ToAlpha => 15,
             KeyAction.Delete when _press is { DeleteSwipe: true } => 15,
             _ => 20,
@@ -498,7 +511,6 @@ public sealed class KeyboardView : View
         _text.TextSize = size * _dp;
         _text.Color = key.Action switch
         {
-            KeyAction.Space => Theme.HintText,
             KeyAction.Delete when _press is { DeleteSwipe: true, DeleteWords: > 0 } => Theme.Accent,
             _ => Theme.Text,
         };
