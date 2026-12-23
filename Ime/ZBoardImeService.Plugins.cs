@@ -201,6 +201,12 @@ public sealed partial class ZBoardImeService
         if (session != _pluginSession || cancel.IsCancellationRequested) return;
         _pluginCancel = null;
 
+        if (result.Open is { } open && OpenPluginActivity(open))
+        {
+            UpdateSuggestions();
+            return;
+        }
+
         string? message = result.Error;
         if (message == null && result.Text == null) message = L.T($"{action.Plugin.Label} hat nicht geantwortet.", $"{action.Plugin.Label} did not respond.");
         else if (message == null && !FieldHas(input.Start, input.Text)) message = L.T("Der Text wurde inzwischen geändert und bleibt, wie er ist.", "The text changed in the meantime and was left as is.");
@@ -218,6 +224,26 @@ public sealed partial class ZBoardImeService
         _pluginChoices = [];
         _choicesAreUndo = true;
         _suggestionBar.SetChoices([L.T("↶ Rückgängig", "↶ Undo")]);
+    }
+
+    /// <summary>Öffnet die Oberfläche eines Plugins; ab Android 14 muss zBoard den Start aus dem Hintergrund erlauben.</summary>
+    bool OpenPluginActivity(Android.App.PendingIntent open)
+    {
+        try
+        {
+            if (OperatingSystem.IsAndroidVersionAtLeast(34))
+            {
+                var options = Android.App.ActivityOptions.MakeBasic()!;
+                options.SetPendingIntentBackgroundActivityStartMode(Android.App.BackgroundActivityStartMode.Allowed);
+                open.Send(this, 0, null, null, null, null, options.ToBundle());
+            }
+            else open.Send();
+            return true;
+        }
+        catch (Android.App.PendingIntent.CanceledException)
+        {
+            return false;
+        }
     }
 
     void UndoPlugin()

@@ -287,6 +287,9 @@ def main():
         print(f"{'OK  ' if condition else 'FEHL'} {name} {detail}")
 
     try:
+        # Auf langsamen Runnern meldet Android alle paar Sekunden „Pixel Launcher isn't responding“; das Fenster fängt dann
+        # die Tipper ab. Android soll solche Apps ohne Dialog beenden (Abstürze stehen weiter im Log und fallen im Test auf).
+        shell("settings put global hide_error_dialogs 1", check=False)
         print(adb("install", "-r", apk, timeout=300).strip())
         wait_for_ime()
         shell(f"ime enable {IME}")
@@ -607,6 +610,8 @@ def main():
                         found = re.findall(r"CANDIDATES (.*)$", adb("logcat", "-d", "-s", "zBoardTest:I", check=False), re.M)
                         candidates = [c for c in found[-1].split("|") if c] if found else []
                     screenshot(out_dir, "5e-handschrift")
+                    if not candidates:
+                        print("Log von zBoard Pen:\n" + adb("logcat", "-d", "-s", "zBoardPen", "MlKit:*", "DigitalInk:*", "MDD:*", check=False)[-3000:])
                     check("Handschrift: zBoard Pen erkennt ein „o“", any(c.lower() in ("o", "0", "ο", "о") for c in candidates),
                           f"→ {candidates[:6]}")
                     pen = {k: tuple(map(int, v.split(","))) for k, v in re.findall(r"(\w+)@(\d+,\d+)", (re.findall(r"PEN (.*)$", adb("logcat", "-d", "-s", "zBoardTest:I", check=False), re.M) or [""])[-1])}

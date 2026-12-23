@@ -42,7 +42,7 @@ lässt sich direkt in Plugin-Projekte einbinden).
 | `what` | Anfrage (`data`) | Antwort |
 | --- | --- | --- |
 | `1` Aktionen auflisten | `requestId`, `apiVersion` | `actionIds` (string[]), `actionLabels` (string[], in Gerätesprache) |
-| `2` Aktion ausführen | `requestId`, `apiVersion`, `action`, `text`, `language` (z. B. `de`) | `text` (neuer Text) **oder** `error` (Meldung für den Nutzer) |
+| `2` Aktion ausführen | `requestId`, `apiVersion`, `action`, `text`, `language` (z. B. `de`) | `text` (neuer Text) **oder** `error` (Meldung für den Nutzer) **oder** `open` (ab Android 14: ein `PendingIntent` für eine Activity; zBoard öffnet sie und lässt den Text stehen. Für ältere zBoard-Versionen zusätzlich `error` senden) |
 
 Zeitlimits in zBoard: 5 s für die Verbindung und die Aktionsliste, 20 s für eine Aktion. Höchstens 8 Aktionen je Plugin.
 

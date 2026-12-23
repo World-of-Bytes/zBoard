@@ -51,6 +51,12 @@ public static class PluginContract
     /// <summary>string: Fehlermeldung für den Nutzer (statt <see cref="KeyText"/>).</summary>
     public const string KeyError = "error";
 
+    /// <summary>
+    /// PendingIntent (Activity): zBoard öffnet ihn und lässt den Text, wie er ist. Ab Android 14 darf ein Plugin-Dienst
+    /// selbst keine Oberfläche öffnen. Das Plugin füllt zusätzlich <see cref="KeyError"/> für ältere zBoard-Versionen.
+    /// </summary>
+    public const string KeyOpen = "open";
+
     /// <summary>Längster Text, den zBoard an ein Plugin schickt.</summary>
     public const int MaxTextLength = 5000;
 
