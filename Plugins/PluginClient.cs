@@ -6,8 +6,8 @@ namespace ZBoard.Plugins;
 /// <summary>Aktion eines Plugins, wie sie in der Leiste zur Auswahl steht.</summary>
 public sealed record PluginAction(PluginInfo Plugin, string Id, string Label);
 
-/// <summary>Antwort eines Plugins: neuer Text oder Fehlermeldung.</summary>
-public sealed record PluginResult(string? Text, string? Error);
+/// <summary>Antwort eines Plugins: neuer Text, Fehlermeldung oder eine Oberfläche, die zBoard öffnen soll.</summary>
+public sealed record PluginResult(string? Text, string? Error, Android.App.PendingIntent? Open = null);
 
 /// <summary>Antwort eines Handschrift-Plugins: erkannte Texte, oder Fehlermeldung (Loading: Modell wird noch geladen).</summary>
 public sealed record InkResult(IReadOnlyList<string> Candidates, string? Error, bool Loading);
@@ -56,7 +56,14 @@ public sealed class PluginClient(Context context)
         data.PutString(PluginContract.KeyLanguage, language);
         var reply = await RequestAsync(action.Plugin, PluginContract.MsgRun, data, RunTimeout, cancel);
         if (reply == null) return new PluginResult(null, null);
-        return new PluginResult(reply.GetString(PluginContract.KeyText), reply.GetString(PluginContract.KeyError));
+        return new PluginResult(reply.GetString(PluginContract.KeyText), reply.GetString(PluginContract.KeyError), OpenIntent(reply));
+    }
+
+    static Android.App.PendingIntent? OpenIntent(Bundle reply)
+    {
+#pragma warning disable CA1422 // die Variante mit Typ gibt es erst ab Android 13
+        return reply.GetParcelable(PluginContract.KeyOpen) as Android.App.PendingIntent;
+#pragma warning restore CA1422
     }
 
     // ---------- Handschrift ----------

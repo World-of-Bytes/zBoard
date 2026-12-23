@@ -42,7 +42,7 @@ in plugin projects).
 | `what` | Request (`data`) | Response |
 | --- | --- | --- |
 | `1` list actions | `requestId`, `apiVersion` | `actionIds` (string[]), `actionLabels` (string[], in the device language) |
-| `2` run action | `requestId`, `apiVersion`, `action`, `text`, `language` (e.g. `de`) | `text` (new text) **or** `error` (message for the user) |
+| `2` run action | `requestId`, `apiVersion`, `action`, `text`, `language` (e.g. `de`) | `text` (new text) **or** `error` (message for the user) **or** `open` (Android 14+: a `PendingIntent` for an activity; zBoard opens it and keeps the text. Also send `error` for older zBoard versions) |
 
 Time limits in zBoard: 5 s for connecting and the action list, 20 s for an action. At most 8 actions per plugin.
 
