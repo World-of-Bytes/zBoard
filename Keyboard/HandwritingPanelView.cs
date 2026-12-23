@@ -42,6 +42,7 @@ public sealed class HandwritingPanelView : View
 
     readonly float _dp;
     readonly Icons _icons;
+    readonly SpaceKeyPainter _spaceKey;
     readonly Paint _fill = new(PaintFlags.AntiAlias);
     readonly Paint _text = new(PaintFlags.AntiAlias);
     readonly Paint _ink = new(PaintFlags.AntiAlias);
@@ -61,6 +62,7 @@ public sealed class HandwritingPanelView : View
     {
         _dp = context.Resources!.DisplayMetrics!.Density;
         _icons = new Icons(context);
+        _spaceKey = new SpaceKeyPainter(_dp);
         _text.TextAlign = Paint.Align.Center;
         _ink.SetStyle(Paint.Style.Stroke);
         _ink.StrokeWidth = 4 * _dp;
@@ -208,11 +210,17 @@ public sealed class HandwritingPanelView : View
     void DrawButton(Canvas canvas, Button button)
     {
         var b = button.Bounds;
+        if (button.Key == HandwritingKey.Space)
+        {
+            _spaceKey.DrawKey(canvas, b, 7 * _dp, button == _pressed);
+            return;
+        }
+
         _fill.Color = button == _pressed ? Theme.KeyPressed
             : button.Key switch
             {
                 HandwritingKey.Enter => Theme.EnterKey,
-                HandwritingKey.Space or HandwritingKey.Comma or HandwritingKey.Period => Theme.Key,
+                HandwritingKey.Comma or HandwritingKey.Period => Theme.Key,
                 _ => Theme.SpecialKey,
             };
         float r = button.Key is HandwritingKey.Close or HandwritingKey.Enter ? b.Height() / 2 : 7 * _dp;
