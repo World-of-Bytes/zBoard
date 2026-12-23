@@ -51,7 +51,7 @@ Finished versions: [Releases](https://github.com/World-of-Bytes/zBoard/releases)
 | Clipboard history | ✓ | ✓ one hour, pinning, sensitive content excluded |
 | Backup & restore (settings, learned words, email addresses, pinned clips) | partly: learned words only via sync with the Google account, personal dictionary export; no settings backup | ✓ as a ZIP file you store wherever you like, no account needed |
 | GIFs and stickers | ✓ | deliberately not (would need internet access) |
-| Voice typing | ✓ | ✓ via the system's speech recognition, offline only by default |
+| Voice typing | ✓ | ✓ via the system's speech recognition, offline only by default; without one via the plugin app "zBoard Voice" (Whisper on the device) |
 | Toolbar (clipboard, microphone, settings) | ✓ | ✓ via the arrow at the left of the suggestion bar |
 | One-handed mode, height, number row | ✓ | ✓ |
 | Floating keyboard | ✓ | ✓ from the toolbar, movable by its handle |
@@ -138,8 +138,10 @@ prepared form in the app's cache after loading it for the first time (`cache/dic
 | `Assets/lm/` | neural language models (`<language>.lm.onnx`, `<language>.vocab.txt`) |
 | `Assets/emoji/` | emoji by category, names and search terms per language |
 | `Plugins/` | `PluginContract` (interface), `PluginRegistry` (installed plugins), `PluginClient` (messenger) |
+| `Speech/` | `VoiceRouting` (system or plugin), `VoiceRecorder` and `SpeechEndpointer` (recording for the plugin) |
 | `plugin-apps/DeepL/` | plugin app "zBoard DeepL" (a separate app with internet permission) |
 | `plugin-apps/Pen/` | plugin app "zBoard Pen" (handwriting with Google ML Kit) |
+| `plugin-apps/Voice/` | plugin app "zBoard Voice" (speech recognition with Whisper) |
 | `Sync/` | `SyncManager` (sync through a plugin), `SyncFileProvider` (hands the file to the plugin) |
 | `plugin-apps/Sync/` | plugin app "zBoard Sync" (Google Drive, OneDrive, Dropbox, WebDAV); provider setup in its README |
 | `tools/` | `build_dictionaries.py` (word lists), `NgramBuilder` (language models), `LanguageModel/train_lm.py` (AI prediction), `SuggestionEval` (suggestion measurement), `LoadBench` (loading times, time per keystroke), `build_emoji.py` (emoji data), `emulator_test.py` |
@@ -387,7 +389,9 @@ used. zBoard has no internet permission (release build).
   subtitles such as “teh”) don't prevent a correction.
 - **Voice typing:** uses the system's speech recognition. By default only if the device can recognise speech offline
   (Android 12 and later, depending on the manufacturer); otherwise your speech would go to the provider of the
-  recognition service. The zBoard app asks for the microphone permission the first time you tap 🎤.
+  recognition service. If the system can't recognize the keyboard language offline, the plugin app **zBoard Voice**
+  (`plugin-apps/Voice`, 64-bit devices) takes over: zBoard records until you pause, Whisper turns it into text on the
+  device. It needs the internet once to download the speech model (190 or 148 MB). The zBoard app asks for the microphone permission the first time you tap 🎤.
 
 ### Regenerating the emoji data
 

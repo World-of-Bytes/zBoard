@@ -1,0 +1,1 @@
+Erste Veröffentlichung: Spracheingabe für zBoard in 18 Sprachen, Erkennung auf dem Gerät.

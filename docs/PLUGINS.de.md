@@ -8,6 +8,7 @@ fragt nach Internet – wer kein Plugin installiert, hat eine Tastatur ohne Inte
 
 Plugins: **zBoard DeepL** (`plugin-apps/DeepL`) – übersetzt den markierten Text oder den Inhalt des Felds;
 **zBoard Pen** (`plugin-apps/Pen`) – Handschrift, erkannt mit Google ML Kit auf dem Gerät;
+**zBoard Voice** (`plugin-apps/Voice`) – Spracheingabe mit Whisper auf Geräten ohne Offline-Erkennung;
 **zBoard Sync** (`plugin-apps/Sync`) – gleicht Einstellungen und Gelerntes über Google Drive, OneDrive, Dropbox oder
 WebDAV (HiDrive, Nextcloud …) zwischen Geräten ab.
 
@@ -75,6 +76,20 @@ der Leiste.
 | `20` Erkennen | `inkStrokes` (int[]: Punkte je Strich), `inkPoints` (float[]: x, y abwechselnd, Pixel der Schreibfläche), `inkTimes` (long[]: ms je Punkt), `inkWidth`, `inkHeight` (float), `language`, `preContext` (bis 20 Zeichen vor dem Cursor) | `candidates` (string[], bester zuerst) **oder** `error`; dazu `inkLoading` = true, solange das Plugin noch lädt, was es braucht – zBoard fragt dann alle 2 s erneut |
 
 Zeitlimit 10 s, höchstens 20 000 Punkte je Anfrage. Beispiel: `plugin-apps/Pen`.
+
+### Spracherkennungs-Plugins
+
+Ein Plugin mit zusätzlicher Meta-Angabe `de.World_of_Bytes.zBoard.plugin.VOICE` = `true` erkennt Sprache. zBoard nutzt
+es, wenn das System die Tastatursprache nicht offline erkennt (`Speech/VoiceRouting.cs`). zBoard nimmt selbst auf,
+das Plugin braucht also keine Mikrofon-Berechtigung.
+
+| `what` | Anfrage (`data`) | Antwort |
+| --- | --- | --- |
+| `30` Vorbereiten (zu Beginn der Aufnahme; das Plugin kann sein Modell laden) | `language` | `voiceState`: `ready`, `loading`, `missing` (zBoard öffnet die App des Plugins) oder `unsupported`; `error`, wenn nicht bereit |
+| `31` Erkennen | `audio` (`ParcelFileDescriptor`, Leseseite einer Pipe: PCM16 little-endian, mono, bis zum Dateiende), `sampleRate` (16000), `language` | `text` (leer: nichts verstanden) **oder** `error` |
+
+Eine Aufnahme dauert höchstens 60 s, das Zeitlimit für das Erkennen ist 3 Minuten. Löst zBoard die Bindung vorher, hat
+der Nutzer abgebrochen. Beispiel: `plugin-apps/Voice`.
 
 ### Sicherheit
 

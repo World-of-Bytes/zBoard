@@ -440,9 +440,11 @@ public sealed class SettingsActivity : Activity
             _settings.VoiceOfflineOnly, (_, v) => _settings.VoiceOfflineOnly = v);
         Row(Resource.Drawable.ms_mic, L.T("Mikrofon freigeben", "Allow microphone"), L.T("Einmalig nötig für die Spracheingabe", "Needed once for voice typing"), RequestMicrophone);
         Note(L.T("Das Mikrofon rechts in der Vorschlagsleiste startet die Spracherkennung des Systems. Antippen während der "
-               + "Aufnahme beendet sie.",
+               + "Aufnahme beendet sie. Erkennt dein Gerät eine Sprache nicht offline, übernimmt die Plugin-App "
+               + "„zBoard Voice“, sobald sie installiert und unter Plugins eingeschaltet ist – ebenfalls auf dem Gerät.",
             "The microphone on the right of the suggestion bar starts the system's speech recognition. Tap while "
-            + "recording to stop."));
+            + "recording to stop. If your device can't recognize a language offline, the plugin app “zBoard Voice” "
+            + "takes over once it is installed and turned on under Plugins – also on the device."));
     }
 
     void BuildClipboard()
@@ -964,6 +966,13 @@ public sealed class SettingsActivity : Activity
                             "The plugin receives what you write on the writing area (the strokes) and the last 20 "
                             + "characters before the cursor to recognize better. zBoard Pen only needs the internet to "
                             + "download handwriting models; recognition runs on the device.")
+                        : plugin.CanVoice
+                        ? L.T("Das Plugin bekommt deine Aufnahme, wenn du das Mikrofon antippst und dein Gerät die Sprache nicht "
+                              + "selbst offline erkennt. zBoard Voice erkennt sie auf dem Gerät und braucht Internet nur, um das "
+                              + "Sprachmodell zu laden.",
+                            "The plugin receives your recording when you tap the microphone and your device can't recognize the "
+                            + "language offline itself. zBoard Voice recognizes it on the device and only needs the internet to "
+                            + "download the speech model.")
                         : plugin.CanSync
                         ? L.T("Das Plugin bekommt deine Einstellungen, gelernten Wörter und E-Mail-Adressen, sobald du unter "
                               + "„Sichern & wiederherstellen“ die Synchronisation einschaltest, und speichert sie in deinem Cloud-Speicher.",

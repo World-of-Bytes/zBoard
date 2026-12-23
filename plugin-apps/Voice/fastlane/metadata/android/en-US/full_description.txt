@@ -1,0 +1,24 @@
+Speak instead of typing: zBoard Voice brings voice typing to the open source keyboard zBoard – for devices that can't recognize speech offline themselves.
+
+Tap the microphone above the keyboard and speak. After a short pause the text is in the field, with punctuation and capitalization.
+
+WHAT zBoard Voice DOES
+• Speech recognition with Whisper in all 18 zBoard languages
+• One speech model for all languages, more accurate (190 MB) or faster (148 MB)
+• Steps in when your device can't recognize a language offline; otherwise zBoard keeps using the device's recognition
+
+YOUR DATA
+• Recognition runs on the device. Recordings and text are not stored or transmitted.
+• zBoard Voice only needs the internet to download the speech model once from Hugging Face.
+• zBoard itself stays without internet permission. No account, no ads.
+
+SETUP
+1. Install zBoard and enable it as your keyboard.
+2. Open zBoard Voice and download a speech model.
+3. In zBoard, go to Settings → Plugins and turn on "zBoard Voice".
+
+Requires the keyboard app zBoard and a 64-bit device. On older devices recognizing takes longer than speaking.
+
+Open source (BSD 2-Clause): github.com/World-of-Bytes/zBoard
+
+A World of Bytes project – world-of-bytes.de

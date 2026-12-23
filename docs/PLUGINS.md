@@ -8,6 +8,7 @@ internet access – without a plugin, you have a keyboard without internet.
 
 Plugins: **zBoard DeepL** (`plugin-apps/DeepL`) – translates the selected text or the content of the field;
 **zBoard Pen** (`plugin-apps/Pen`) – handwriting, recognized on the device with Google ML Kit;
+**zBoard Voice** (`plugin-apps/Voice`) – voice typing with Whisper on devices without offline recognition;
 **zBoard Sync** (`plugin-apps/Sync`) – syncs settings and learned data between devices via Google Drive, OneDrive,
 Dropbox or WebDAV (HiDrive, Nextcloud …).
 
@@ -73,6 +74,20 @@ in the bar.
 | `20` Recognize | `inkStrokes` (int[]: points per stroke), `inkPoints` (float[]: x, y alternating, pixels of the writing area), `inkTimes` (long[]: ms per point), `inkWidth`, `inkHeight` (float), `language`, `preContext` (up to 20 characters before the cursor) | `candidates` (string[], best first) **or** `error`; plus `inkLoading` = true while the plugin is still downloading what it needs – zBoard then asks again every 2 s |
 
 Time limit 10 s, at most 20,000 points per request. Example: `plugin-apps/Pen`.
+
+### Speech recognition plugins
+
+A plugin with the additional meta-data entry `de.World_of_Bytes.zBoard.plugin.VOICE` = `true` recognizes speech. zBoard
+uses it when the system can't recognize the keyboard language offline (`Speech/VoiceRouting.cs`). zBoard records
+the audio itself, so the plugin needs no microphone permission.
+
+| `what` | Request (`data`) | Reply |
+| --- | --- | --- |
+| `30` Prepare (sent when recording starts; the plugin can load its model) | `language` | `voiceState`: `ready`, `loading`, `missing` (zBoard opens the plugin's app) or `unsupported`; `error` unless ready |
+| `31` Recognize | `audio` (`ParcelFileDescriptor`, read end of a pipe: PCM16 little-endian, mono, until end of file), `sampleRate` (16000), `language` | `text` (empty: nothing understood) **or** `error` |
+
+Recordings last at most 60 s, the time limit for recognizing is 3 minutes. If zBoard unbinds earlier, the user has
+cancelled. Example: `plugin-apps/Voice`.
 
 ### Security
 

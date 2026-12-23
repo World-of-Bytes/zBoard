@@ -91,6 +91,17 @@ jobs:
           path: plugin-apps/Pen/bin/Debug/net10.0-android/*-Signed.apk
           if-no-files-found: error
 
+      # Plugin-App "zBoard Voice" (Spracherkennung mit Whisper), ebenfalls mit dem Testschlüssel
+      - name: Plugin zBoard Voice bauen (Debug-APK)
+        run: dotnet build plugin-apps/Voice/ZBoard.Voice.csproj -c Debug -f net10.0-android -p:EmbedAssembliesIntoApk=true
+
+      - name: Voice-Plugin-APK bereitstellen
+        uses: actions/upload-artifact@v5
+        with:
+          name: zboard-voice-debug-apk
+          path: plugin-apps/Voice/bin/Debug/net10.0-android/*-Signed.apk
+          if-no-files-found: error
+
   # Release-Build (AOT, getrimmt) mit Testhaken und Testschlüssel: so nah an der Store-Version wie möglich,
   # aber im Emulator prüfbar und über ältere Testversionen installierbar.
   release-test-build:
@@ -159,7 +170,7 @@ jobs:
 
       - name: Plugins bauen (.aab)
         run: |
-          for p in DeepL Sync Pen; do
+          for p in DeepL Sync Pen Voice; do
             dotnet publish plugin-apps/$p/ZBoard.$p.csproj -c Release -f net10.0-android -o store-$p -p:AndroidPackageFormats=aab -p:AndroidKeyStore=false
           done
 
@@ -170,7 +181,10 @@ jobs:
           REQUIRED_ABIS="armeabi-v7a arm64-v8a" bash tools/check_abis.sh "$ZB"
           PLUGINS=$(for p in DeepL Sync Pen; do ls store-$p/*.aab | head -n 1; done)
           bash tools/check_abis.sh $PLUGINS
-          python3 tools/check_16k.py "$ZB" $PLUGINS
+          # Whisper gibt es für Android nur in 64-Bit
+          VOICE=$(ls store-Voice/*.aab | head -n 1)
+          REQUIRED_ABIS="arm64-v8a x86_64" bash tools/check_abis.sh "$VOICE"
+          python3 tools/check_16k.py "$ZB" $PLUGINS "$VOICE"
 
   emulator-test:
     if: github.event_name != 'release'
@@ -335,6 +349,19 @@ jobs:
           -p:AndroidSigningKeyAlias="$KEY_ALIAS"
           -p:AndroidSigningKeyPass=env:KEY_PASS
 
+      - name: Plugin zBoard Voice bauen (.aab und .apk)
+        env:
+          STORE_PASS: ${{ secrets.ZBOARD_UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ZBOARD_UPLOAD_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ZBOARD_UPLOAD_KEY_PASSWORD }}
+        run: >
+          dotnet publish plugin-apps/Voice/ZBoard.Voice.csproj -c Release -f net10.0-android -o store-voice
+          -p:AndroidKeyStore=true
+          -p:AndroidSigningKeyStore="$RUNNER_TEMP/upload.keystore"
+          -p:AndroidSigningStorePass=env:STORE_PASS
+          -p:AndroidSigningKeyAlias="$KEY_ALIAS"
+          -p:AndroidSigningKeyPass=env:KEY_PASS
+
       - name: Dateien benennen
         run: |
           VERSION=$(grep -oP '(?<=<ApplicationDisplayVersion>)[^<]+' ZBoard.csproj)
@@ -350,10 +377,14 @@ jobs:
           PEN_VERSION=$(grep -oP '(?<=<ApplicationDisplayVersion>)[^<]+' plugin-apps/Pen/ZBoard.Pen.csproj)
           cp store-pen/*-Signed.aab "out/zboard-pen-$PEN_VERSION.aab"
           cp store-pen/*-Signed.apk "out/zboard-pen-$PEN_VERSION.apk"
+          VOICE_VERSION=$(grep -oP '(?<=<ApplicationDisplayVersion>)[^<]+' plugin-apps/Voice/ZBoard.Voice.csproj)
+          cp store-voice/*-Signed.aab "out/zboard-voice-$VOICE_VERSION.aab"
+          cp store-voice/*-Signed.apk "out/zboard-voice-$VOICE_VERSION.apk"
           ls -l out
-          # zBoard im Store ohne x86_64 (siehe StoreBuild in ZBoard.csproj), Plugins mit allen drei ABIs
+          # zBoard im Store ohne x86_64 (siehe StoreBuild in ZBoard.csproj), Plugins mit allen drei ABIs, Voice nur 64-Bit
           REQUIRED_ABIS="armeabi-v7a arm64-v8a" bash tools/check_abis.sh out/zboard-[0-9]*.aab out/zboard-[0-9]*.apk
-          bash tools/check_abis.sh out/zboard-*-*.aab out/zboard-*-*.apk
+          bash tools/check_abis.sh $(ls out/zboard-*-*.aab out/zboard-*-*.apk | grep -v zboard-voice)
+          REQUIRED_ABIS="arm64-v8a x86_64" bash tools/check_abis.sh out/zboard-voice-*.aab out/zboard-voice-*.apk
           # Google Play: 64-Bit-Bibliotheken müssen auf 16 KB ausgerichtet sein
           python3 tools/check_16k.py out/*.aab out/*.apk
           # Datenschutzerklärung für world-of-bytes.de/zboard/datenschutz/ (wird von Hand zu goneo hochgeladen)

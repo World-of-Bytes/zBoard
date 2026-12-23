@@ -1,0 +1,1 @@
+Spracheingabe für die zBoard-Tastatur – Whisper erkennt direkt auf dem Gerät.

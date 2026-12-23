@@ -1,0 +1,24 @@
+Sprechen statt tippen: zBoard Voice bringt Spracheingabe in die freie Tastatur zBoard – für Geräte, die Sprache nicht selbst offline erkennen.
+
+Tipp auf das Mikrofon über der Tastatur und sprich. Nach einer kurzen Pause steht der Text im Feld, mit Satzzeichen und Großschreibung.
+
+DAS KANN zBoard Voice
+• Spracherkennung mit Whisper in allen 18 Sprachen von zBoard
+• Ein Sprachmodell für alle Sprachen, wahlweise genauer (190 MB) oder schneller (148 MB)
+• Springt ein, wenn dein Gerät eine Sprache nicht offline erkennt; sonst nutzt zBoard weiter die Erkennung des Geräts
+
+DEINE DATEN
+• Erkannt wird auf dem Gerät. Aufnahme und Text werden nicht gespeichert und nicht übertragen.
+• Internet braucht zBoard Voice nur, um das Sprachmodell einmalig von Hugging Face zu laden.
+• zBoard selbst bleibt ohne Internet-Berechtigung. Kein Konto, keine Werbung.
+
+EINRICHTEN
+1. zBoard installieren und als Tastatur aktivieren.
+2. zBoard Voice öffnen und ein Sprachmodell laden.
+3. In zBoard unter Einstellungen → Plugins „zBoard Voice“ einschalten.
+
+Voraussetzung: die Tastatur-App zBoard und ein 64-Bit-Gerät. Auf älteren Geräten dauert das Erkennen länger als das Sprechen.
+
+Open Source (BSD-2-Clause): github.com/World-of-Bytes/zBoard
+
+Ein Projekt von World of Bytes – world-of-bytes.de

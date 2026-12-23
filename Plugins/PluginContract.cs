@@ -135,4 +135,47 @@ public static class PluginContract
 
     /// <summary>Höchstens so viele Punkte schickt zBoard in einer Anfrage.</summary>
     public const int MaxInkPoints = 20_000;
+
+    // ---------- Spracherkennung (Plugins mit Meta-Daten MetaVoice = true) ----------
+    // zBoard nimmt auf (das Plugin braucht kein Mikrofon) und übergibt die fertige Aufnahme; das Plugin antwortet mit
+    // dem Text (z. B. zBoard Voice mit Whisper). Kommt nur zum Zug, wenn das System die Sprache nicht offline erkennt.
+
+    /// <summary>Meta-Daten am Dienst (boolean, true): das Plugin erkennt Sprache.</summary>
+    public const string MetaVoice = "de.World_of_Bytes.zBoard.plugin.VOICE";
+
+    /// <summary>
+    /// Die Aufnahme beginnt: Ist das Plugin bereit für <see cref="KeyLanguage"/>? Es kann sein Modell schon laden.
+    /// Antwort: <see cref="KeyVoiceState"/>, dazu <see cref="KeyError"/>, wenn es nicht bereit ist.
+    /// </summary>
+    public const int MsgVoicePrepare = 30;
+
+    /// <summary>
+    /// Aufnahme erkennen. Anfrage: <see cref="KeyAudio"/>, <see cref="KeySampleRate"/>, <see cref="KeyLanguage"/>.
+    /// Antwort: <see cref="KeyText"/> (leer: nichts verstanden) oder <see cref="KeyError"/>.
+    /// Löst zBoard die Bindung vorher, ist die Anfrage abgebrochen.
+    /// </summary>
+    public const int MsgVoiceRecognize = 31;
+
+    /// <summary>ParcelFileDescriptor: Leseseite einer Pipe mit PCM16 (little-endian, mono) bis zum Dateiende.</summary>
+    public const string KeyAudio = "audio";
+
+    /// <summary>int: Abtastrate in Hz (zBoard nimmt mit 16000 auf).</summary>
+    public const string KeySampleRate = "sampleRate";
+
+    /// <summary>string: <see cref="VoiceReady"/>, <see cref="VoiceLoading"/>, <see cref="VoiceMissing"/> oder <see cref="VoiceUnsupported"/>.</summary>
+    public const string KeyVoiceState = "voiceState";
+
+    public const string VoiceReady = "ready";
+
+    /// <summary>Das Modell wird gerade heruntergeladen.</summary>
+    public const string VoiceLoading = "loading";
+
+    /// <summary>Noch kein Modell eingerichtet: zBoard öffnet die App des Plugins.</summary>
+    public const string VoiceMissing = "missing";
+
+    /// <summary>Das Plugin kann diese Sprache nicht.</summary>
+    public const string VoiceUnsupported = "unsupported";
+
+    /// <summary>Längste Aufnahme in Sekunden.</summary>
+    public const int MaxVoiceSeconds = 60;
 }

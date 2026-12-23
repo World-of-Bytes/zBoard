@@ -37,7 +37,7 @@ bei Google als „erhoben“, auch wenn es nur an einen Dienst geht, den der Nut
 Nutzer ausgelöste Übertragung an einen Dritten gilt dagegen nicht als „Teilen“. Die Verantwortung für die Angaben
 liegt beim Herausgeber; bitte vor dem Absenden mit `docs/PRIVACY.md` abgleichen.
 
-Für alle drei: Verschlüsselung bei der Übertragung **Ja** (nur HTTPS) · Keine Werbung · Alle Funktionen ohne Konto bei
+Für alle: Verschlüsselung bei der Übertragung **Ja** (nur HTTPS) · Keine Werbung · Alle Funktionen ohne Konto bei
 uns · Zielgruppe 13+ · IARC wie zBoard.
 
 ### zBoard DeepL
@@ -56,6 +56,11 @@ Löschen: nichts gespeichert; API-Schlüssel wird mit der App gelöscht.
 
 Die Striche selbst verlassen das Gerät nicht. Google beschreibt die von ML Kit erhobenen Daten unter
 https://developers.google.com/ml-kit/android-data-disclosure.
+
+### zBoard Voice
+
+Keine Daten erhoben, keine geteilt: Aufnahme und Text bleiben auf dem Gerät. Beim Laden des Sprachmodells sieht Hugging
+Face nur die IP-Adresse.
 
 ### zBoard Sync
 

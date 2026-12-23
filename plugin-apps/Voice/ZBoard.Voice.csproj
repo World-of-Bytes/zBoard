@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- zBoard Voice: Spracherkennungs-Plugin für zBoard (Whisper auf dem Gerät). Eigene App, damit nur sie Internet braucht (zum Laden des Sprachmodells) – zBoard bleibt offline. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ZBoard.Voice</RootNamespace>
+    <AssemblyName>ZBoard.Voice</AssemblyName>
+
+    <ApplicationId>de.World_of_Bytes.zBoard.Voice</ApplicationId>
+    <ApplicationTitle>zBoard Voice</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+  </PropertyGroup>
+
+  <!--
+    Nur 64-Bit: Whisper.net liefert für Android keine Bibliothek für 32-Bit-ARM (armeabi-v7a), und Whisper wäre dort
+    auch zu langsam. zBoard selbst läuft weiter auf 32-Bit-Geräten. Prüfung im Build: tools/check_abis.sh
+  -->
+  <PropertyGroup>
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <!-- whisper.cpp für .NET (MIT). Runtime = native Bibliotheken, auf 16 KB ausgerichtet (tools/check_16k.py). -->
+  <ItemGroup>
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+  </ItemGroup>
+
+  <!-- Gemeinsamer Vertrag mit zBoard -->
+  <ItemGroup>
+    <Compile Include="../../Plugins/PluginContract.cs" Link="Contract/PluginContract.cs" />
+  </ItemGroup>
+
+  <!-- Debug wie zBoard mit dem Testschlüssel signieren (zBoard zeigt dann "vom selben Entwickler") -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(MSBuildThisFileDirectory)../../signing/zboard-test.keystore</AndroidSigningKeyStore>
+    <AndroidSigningStorePass>zboard-test</AndroidSigningStorePass>
+    <AndroidSigningKeyAlias>zboard-test</AndroidSigningKeyAlias>
+    <AndroidSigningKeyPass>zboard-test</AndroidSigningKeyPass>
+  </PropertyGroup>
+
+  <!-- Release für Google Play: Upload-Schlüssel per -p:AndroidSigningKeyStore=… usw. übergeben -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidPackageFormats>aab;apk</AndroidPackageFormats>
+  </PropertyGroup>
+
+</Project>

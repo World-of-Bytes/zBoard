@@ -30,6 +30,7 @@ EXTEND IT WITH PLUGINS
 zBoard itself stays offline. If you want more, install a plugin app – only the plugin gets internet access:
 • zBoard DeepL – translate right in the keyboard
 • zBoard Pen – write with your finger or stylus
+• zBoard Voice – voice typing on devices without offline recognition
 • zBoard Sync – sync words and settings between devices
 
 OPEN SOURCE
