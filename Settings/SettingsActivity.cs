@@ -973,6 +973,13 @@ public sealed class SettingsActivity : Activity
                             "The plugin receives your recording when you tap the microphone and your device can't recognize the "
                             + "language offline itself. zBoard Voice recognizes it on the device and only needs the internet to "
                             + "download the speech model.")
+                        : plugin.CanReader
+                        ? L.T("Nach jedem Diktat bekommt das Plugin den diktierten Text und den Namen der App. zBoard Reader liest "
+                              + "dann dort den sichtbaren Text, bis die nächste Antwort vorgelesen ist. Dafür braucht die App deine "
+                              + "Zustimmung und den Schalter in den Bedienungshilfen von Android; beides richtest du in ihr ein.",
+                            "After each dictation the plugin receives the dictated text and the name of the app. zBoard Reader then "
+                            + "reads the visible text there until the next answer has been read aloud. This requires your consent and "
+                            + "the switch in Android's accessibility settings; you set up both in that app.")
                         : plugin.CanSync
                         ? L.T("Das Plugin bekommt deine Einstellungen, gelernten Wörter und E-Mail-Adressen, sobald du unter "
                               + "„Sichern & wiederherstellen“ die Synchronisation einschaltest, und speichert sie in deinem Cloud-Speicher.",

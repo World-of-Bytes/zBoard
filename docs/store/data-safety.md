@@ -62,6 +62,11 @@ https://developers.google.com/ml-kit/android-data-disclosure.
 Keine Daten erhoben, keine geteilt: Aufnahme und Text bleiben auf dem Gerät. Beim Laden des Sprachmodells sieht Hugging
 Face nur die IP-Adresse.
 
+### zBoard Reader
+
+Keine Daten erhoben, keine geteilt: Der gelesene Text geht nur an die Sprachausgabe auf dem Gerät, die App hat keine
+Internet-Berechtigung. Zusätzlich nötig: das Formular zur AccessibilityService API (siehe `README.md`).
+
 ### zBoard Sync
 
 | Datentyp | Erhoben | Geteilt | Kurzlebig verarbeitet | Pflicht/optional | Zweck |

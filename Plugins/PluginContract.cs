@@ -172,4 +172,23 @@ public static class PluginContract
 
     /// <summary>Längste Aufnahme in Sekunden.</summary>
     public const int MaxVoiceSeconds = 60;
+
+    // ---------- Vorlesen (Plugins mit Meta-Daten MetaReader = true) ----------
+    // Nach einem Diktat meldet zBoard dem Plugin die App; das Plugin liest dort die nächste Antwort vor (z. B. zBoard
+    // Reader über die Bedienungshilfen). zBoard selbst liest nichts vom Bildschirm.
+
+    /// <summary>Meta-Daten am Dienst (boolean, true): das Plugin liest Antworten vor.</summary>
+    public const string MetaReader = "de.World_of_Bytes.zBoard.plugin.READER";
+
+    /// <summary>
+    /// Es wurde diktiert. Anfrage: <see cref="KeyPackage"/>, <see cref="KeyText"/> (der diktierte Text, um die eigene
+    /// Nachricht wiederzufinden), <see cref="KeyLanguage"/>. Antwort: leer oder <see cref="KeyError"/>.
+    /// </summary>
+    public const int MsgReaderArm = 40;
+
+    /// <summary>Das nächste Diktat beginnt: still sein und nicht mehr warten. Antwort: leer.</summary>
+    public const int MsgReaderStop = 41;
+
+    /// <summary>string: Paketname der App, in der das Eingabefeld ist.</summary>
+    public const string KeyPackage = "package";
 }

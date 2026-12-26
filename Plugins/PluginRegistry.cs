@@ -7,7 +7,7 @@ namespace ZBoard.Plugins;
 /// <summary>Installiertes Plugin: App und Dienst, Name, ob es Internet nutzen darf, was es kann.</summary>
 public sealed record PluginInfo(
     string Package, string Service, string Label, bool HasInternet, bool SameSigner, bool CanSync = false, bool CanInk = false,
-    bool CanVoice = false);
+    bool CanVoice = false, bool CanReader = false);
 
 /// <summary>
 /// Findet installierte Plugins (Dienste mit <see cref="PluginContract.ServiceAction"/>). Freigeschaltet ist ein Plugin
@@ -34,8 +34,10 @@ public static class PluginRegistry
             bool canSync = service.MetaData?.GetBoolean(PluginContract.MetaSync, false) == true;
             bool canInk = service.MetaData?.GetBoolean(PluginContract.MetaInk, false) == true;
             bool canVoice = service.MetaData?.GetBoolean(PluginContract.MetaVoice, false) == true;
+            bool canReader = service.MetaData?.GetBoolean(PluginContract.MetaReader, false) == true;
             result.Add(new PluginInfo(service.PackageName, service.Name, label,
-                HasInternet(pm, service.PackageName), SameSigner(pm, context.PackageName!, service.PackageName), canSync, canInk, canVoice));
+                HasInternet(pm, service.PackageName), SameSigner(pm, context.PackageName!, service.PackageName), canSync, canInk, canVoice,
+                canReader));
         }
 
         return [.. result.OrderBy(p => p.Label, StringComparer.CurrentCultureIgnoreCase)];

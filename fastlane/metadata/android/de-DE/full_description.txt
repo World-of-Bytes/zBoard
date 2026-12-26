@@ -28,10 +28,11 @@ PASST SICH AN
 • Sichern & wiederherstellen: Einstellungen und alles Gelernte als Datei mitnehmen – ohne Konto
 
 ERWEITERBAR MIT PLUGINS
-zBoard selbst bleibt offline. Wer mehr möchte, installiert eine Plugin-App – nur diese bekommt Internetzugriff:
+zBoard selbst bleibt offline. Wer mehr möchte, installiert eine Plugin-App – Internetzugriff bekommt höchstens diese:
 • zBoard DeepL – Text direkt in der Tastatur übersetzen
 • zBoard Pen – mit Finger oder Stift schreiben
 • zBoard Voice – Spracheingabe auf Geräten ohne Offline-Erkennung
+• zBoard Reader – nach dem Diktat die nächste Antwort vorlesen
 • zBoard Sync – Wörter und Einstellungen zwischen Geräten abgleichen
 
 OPEN SOURCE

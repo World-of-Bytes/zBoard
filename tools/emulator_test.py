@@ -2,7 +2,7 @@
 """
 Emulator-Test für zBoard (läuft in GitHub Actions, geht aber auch lokal mit laufendem Emulator).
 
-    python3 tools/emulator_test.py <pfad-zur-debug.apk> <ausgabeordner> [<pfad-zur-pen.apk>]
+    python3 tools/emulator_test.py <pfad-zur-debug.apk> <ausgabeordner> [<pfad-zur-pen.apk> [<pfad-zur-reader.apk>]]
 
 Installiert die Debug-APK, macht zBoard zur aktiven Tastatur, öffnet das Testfeld (TypingTestActivity) und
 tippt echte Fingertipps und eine Wischgeste. Geprüft wird der Text im Eingabefeld. Die Tastenpositionen schreibt
@@ -141,7 +141,9 @@ def field_text():
 
 
 def ui_nodes():
-    shell("uiautomator dump /sdcard/zboard-ui.xml")
+    result = shell("uiautomator dump /sdcard/zboard-ui.xml 2>&1", check=False)
+    if "dumped to" not in result:
+        print("uiautomator dump fehlgeschlagen, letzter Stand gilt weiter:", result.strip()[:200])
     xml = adb("exec-out", "cat", "/sdcard/zboard-ui.xml")
     return list(ET.fromstring(xml).iter("node"))
 
@@ -279,6 +281,7 @@ def crashes():
 def main():
     apk, out_dir = sys.argv[1], sys.argv[2]
     pen_apk = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] else None  # Plugin zBoard Pen (optional)
+    reader_apk = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] else None  # Plugin zBoard Reader (optional, Debug)
     os.makedirs(out_dir, exist_ok=True)
     results = []
 
@@ -618,6 +621,52 @@ def main():
             except Exception as e:  # noqa: BLE001
                 check("Handschrift mit zBoard Pen", False, str(e))
             finally:
+                shell(f"am start -W --activity-clear-task -n {TEST_ACTIVITY} --es plugins ,")
+                time.sleep(2)
+
+        # Vorlesen mit zBoard Reader: diktieren, senden, die nächste Antwort muss einmal und vollständig vorgelesen
+        # werden.
+        if reader_apk:
+            reader = "de.World_of_Bytes.zBoard.Reader"
+            try:
+                print(adb("install", "-r", reader_apk, timeout=300).strip())
+                shell(f"am start -W -n {reader}/{reader}.MainActivity --ez consent true")
+                shell(f"settings put secure enabled_accessibility_services {reader}/{reader}.ReaderService")
+                shell("settings put secure accessibility_enabled 1")
+                adb("logcat", "-c", check=False)
+                shell(f"am start -W --activity-clear-task -n {TEST_ACTIVITY} --ez chat true --es plugins {reader}")
+                time.sleep(3)
+                # Lage der Schaltflächen aus dem Log statt aus „uiautomator dump“: Schlägt der Dump fehl, liest ui_nodes()
+                # den vorigen Bildschirm, und er hält außerdem Bedienungshilfen an.
+                buttons, end = {}, time.time() + 60
+                while len(buttons) < 2 and time.time() < end:
+                    time.sleep(2)
+                    lines = re.findall(r"CHAT (.*)$", adb("logcat", "-d", "-s", "zBoardTest:I", check=False), re.M)
+                    buttons = {k: (int(x), int(y)) for k, x, y in re.findall(r"(\w+)@(\d+),(\d+)", lines[-1])} if lines else {}
+                if len(buttons) < 2:
+                    screenshot(out_dir, "5f-vorlesen")
+                    raise RuntimeError("Testchat erscheint nicht (keine Positionen im Log)")
+                kb.wait_for("de")
+                adb("logcat", "-c", check=False)
+                tap(buttons["Diktat"])
+                time.sleep(3)
+                tap(buttons["Senden"])
+                spoken, end = [], time.time() + 40
+                while time.time() < end and not spoken:
+                    time.sleep(2)
+                    spoken = re.findall(r"SPEAK (.*)$", adb("logcat", "-d", "-s", "zBoardReaderTest:I", check=False), re.M)
+                time.sleep(4)  # käme die Antwort doppelt, dann jetzt
+                spoken = re.findall(r"SPEAK (.*)$", adb("logcat", "-d", "-s", "zBoardReaderTest:I", check=False), re.M)
+                screenshot(out_dir, "5f-vorlesen")
+                check("Vorlesen: zBoard Reader liest die nächste Antwort", [s.strip() for s in spoken] == ["Gern, ich komme um acht."],
+                      f"→ {spoken}")
+                if not spoken:
+                    print(shell("dumpsys accessibility | head -60", check=False))
+            except Exception as e:  # noqa: BLE001
+                check("Vorlesen mit zBoard Reader", False, str(e))
+            finally:
+                shell("settings delete secure enabled_accessibility_services", check=False)
+                shell("settings put secure accessibility_enabled 0", check=False)
                 shell(f"am start -W --activity-clear-task -n {TEST_ACTIVITY} --es plugins ,")
                 time.sleep(2)
 

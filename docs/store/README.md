@@ -18,6 +18,7 @@ Die Texte und Bilder liegen im **fastlane-Format**. F-Droid und IzzyOnDroid lese
 | zBoard Pen | `plugin-apps/Pen/fastlane/metadata/android/<locale>/` | `de.World_of_Bytes.zBoard.Pen` |
 | zBoard Sync | `plugin-apps/Sync/fastlane/metadata/android/<locale>/` | `de.World_of_Bytes.zBoard.Sync` |
 | zBoard Voice | `plugin-apps/Voice/fastlane/metadata/android/<locale>/` | `de.World_of_Bytes.zBoard.Voice` |
+| zBoard Reader | `plugin-apps/Reader/fastlane/metadata/android/<locale>/` | `de.World_of_Bytes.zBoard.Reader` |
 
 Je Sprache: `title.txt` (≤ 30 Zeichen), `short_description.txt` (≤ 80), `full_description.txt` (≤ 4000),
 `changelogs/<versionCode>.txt` (≤ 500), `images/icon.png` (512 × 512), `images/featureGraphic.png` (1024 × 500),
@@ -67,6 +68,11 @@ und base64 im Log. Keine Preis- oder Werbewörter („free“, „best“, „#1
 - Kategorie: Tools. Werbung: Nein. In-App-Käufe: Nein. Website: https://world-of-bytes.de
 - Datenschutzerklärung: https://world-of-bytes.de/zboard/datenschutz (Inhalt: `docs/PRIVACY.md`, Seite: `docs/website/zboard/datenschutz/index.html`, liegt auch als `zboard-datenschutz.html` am Release; von Hand als `/zboard/datenschutz/index.html` zu goneo hochladen) – gilt für alle vier Apps. Plugins mit Sprungmarke: `#sync`, `#pen`, `#deepl`.
 - Datensicherheit: siehe `data-safety.md` (zBoard und Plugins).
+- **zBoard Reader** nutzt die AccessibilityService API: In der Play Console das Formular dazu ausfüllen, mit einem Video,
+  das den Hinweis in der App, Zustimmen, Ablehnen und das Vorlesen zeigt
+  ([Vorgaben](https://support.google.com/googleplay/android-developer/answer/10964491)). `isAccessibilityTool` bleibt
+  weg: Das ist Apps vorbehalten, deren Hauptzweck die Hilfe bei Behinderungen ist. Mit dem erweiterten Schutz von
+  Android 17 lässt sich die Bedienungshilfe deshalb nicht einschalten.
 - Mindestens 2 Screenshots je App. Für die Plugins fehlen sie noch – siehe „Offen“.
 
 ### F-Droid / IzzyOnDroid

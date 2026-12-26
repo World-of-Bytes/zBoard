@@ -102,6 +102,17 @@ jobs:
           path: plugin-apps/Voice/bin/Debug/net10.0-android/*-Signed.apk
           if-no-files-found: error
 
+      # Plugin-App "zBoard Reader" (liest nach dem Diktat die nächste Antwort vor), ebenfalls mit dem Testschlüssel
+      - name: Plugin zBoard Reader bauen (Debug-APK)
+        run: dotnet build plugin-apps/Reader/ZBoard.Reader.csproj -c Debug -f net10.0-android -p:EmbedAssembliesIntoApk=true
+
+      - name: Reader-Plugin-APK bereitstellen
+        uses: actions/upload-artifact@v5
+        with:
+          name: zboard-reader-debug-apk
+          path: plugin-apps/Reader/bin/Debug/net10.0-android/*-Signed.apk
+          if-no-files-found: error
+
   # Release-Build (AOT, getrimmt) mit Testhaken und Testschlüssel: so nah an der Store-Version wie möglich,
   # aber im Emulator prüfbar und über ältere Testversionen installierbar.
   release-test-build:
@@ -170,7 +181,7 @@ jobs:
 
       - name: Plugins bauen (.aab)
         run: |
-          for p in DeepL Sync Pen Voice; do
+          for p in DeepL Sync Pen Reader Voice; do
             dotnet publish plugin-apps/$p/ZBoard.$p.csproj -c Release -f net10.0-android -o store-$p -p:AndroidPackageFormats=aab -p:AndroidKeyStore=false
           done
 
@@ -179,7 +190,7 @@ jobs:
           ZB=$(ls store/*.aab | grep -v -- '-Signed' | head -n 1 || true)
           [ -n "$ZB" ] || ZB=$(ls store/*.aab | head -n 1)
           REQUIRED_ABIS="armeabi-v7a arm64-v8a" bash tools/check_abis.sh "$ZB"
-          PLUGINS=$(for p in DeepL Sync Pen; do ls store-$p/*.aab | head -n 1; done)
+          PLUGINS=$(for p in DeepL Sync Pen Reader; do ls store-$p/*.aab | head -n 1; done)
           bash tools/check_abis.sh $PLUGINS
           # Whisper gibt es für Android nur in 64-Bit
           VOICE=$(ls store-Voice/*.aab | head -n 1)
@@ -209,6 +220,11 @@ jobs:
           name: zboard-pen-debug-apk
           path: apk-pen
 
+      - uses: actions/download-artifact@v5
+        with:
+          name: zboard-reader-debug-apk
+          path: apk-reader
+
       - name: KVM für den Emulator freigeben
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -224,7 +240,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: ZBOARD_LOG_SCREENSHOTS=1 python3 tools/emulator_test.py "$(ls apk/*.apk | head -n 1)" emulator-test "$(ls apk-pen/*.apk | head -n 1)"
+          script: ZBOARD_LOG_SCREENSHOTS=1 python3 tools/emulator_test.py "$(ls apk/*.apk | head -n 1)" emulator-test "$(ls apk-pen/*.apk | head -n 1)" "$(ls apk-reader/*.apk | head -n 1)"
 
       - name: Screenshots und Log bereitstellen
         if: always()
@@ -362,6 +378,19 @@ jobs:
           -p:AndroidSigningKeyAlias="$KEY_ALIAS"
           -p:AndroidSigningKeyPass=env:KEY_PASS
 
+      - name: Plugin zBoard Reader bauen (.aab und .apk)
+        env:
+          STORE_PASS: ${{ secrets.ZBOARD_UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ZBOARD_UPLOAD_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ZBOARD_UPLOAD_KEY_PASSWORD }}
+        run: >
+          dotnet publish plugin-apps/Reader/ZBoard.Reader.csproj -c Release -f net10.0-android -o store-reader
+          -p:AndroidKeyStore=true
+          -p:AndroidSigningKeyStore="$RUNNER_TEMP/upload.keystore"
+          -p:AndroidSigningStorePass=env:STORE_PASS
+          -p:AndroidSigningKeyAlias="$KEY_ALIAS"
+          -p:AndroidSigningKeyPass=env:KEY_PASS
+
       - name: Dateien benennen
         run: |
           VERSION=$(grep -oP '(?<=<ApplicationDisplayVersion>)[^<]+' ZBoard.csproj)
@@ -380,6 +409,9 @@ jobs:
           VOICE_VERSION=$(grep -oP '(?<=<ApplicationDisplayVersion>)[^<]+' plugin-apps/Voice/ZBoard.Voice.csproj)
           cp store-voice/*-Signed.aab "out/zboard-voice-$VOICE_VERSION.aab"
           cp store-voice/*-Signed.apk "out/zboard-voice-$VOICE_VERSION.apk"
+          READER_VERSION=$(grep -oP '(?<=<ApplicationDisplayVersion>)[^<]+' plugin-apps/Reader/ZBoard.Reader.csproj)
+          cp store-reader/*-Signed.aab "out/zboard-reader-$READER_VERSION.aab"
+          cp store-reader/*-Signed.apk "out/zboard-reader-$READER_VERSION.apk"
           ls -l out
           # zBoard im Store ohne x86_64 (siehe StoreBuild in ZBoard.csproj), Plugins mit allen drei ABIs, Voice nur 64-Bit
           REQUIRED_ABIS="armeabi-v7a arm64-v8a" bash tools/check_abis.sh out/zboard-[0-9]*.aab out/zboard-[0-9]*.apk

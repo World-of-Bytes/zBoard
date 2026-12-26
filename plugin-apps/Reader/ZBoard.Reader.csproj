@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- zBoard Reader: liest nach einem Diktat die nächste Antwort vor. Eigene App, damit nur sie die Bedienungshilfen braucht – ohne Internet-Berechtigung. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ZBoard.Reader</RootNamespace>
+    <AssemblyName>ZBoard.Reader</AssemblyName>
+
+    <ApplicationId>de.World_of_Bytes.zBoard.Reader</ApplicationId>
+    <ApplicationTitle>zBoard Reader</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+  </PropertyGroup>
+
+  <!--
+    Seit .NET 9 baut .NET für Android standardmäßig nur 64-Bit (arm64-v8a, x86_64).
+    android-arm (armeabi-v7a) dazu, damit zBoard auch auf 32-Bit-ARM-Geräten läuft.
+    32-Bit-x86 bewusst nicht: praktisch nur alte Emulatoren, und .NET 11 unterstützt es nicht mehr.
+    Prüfung im Build: tools/check_abis.sh
+  -->
+  <PropertyGroup>
+    <RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <!-- Gemeinsamer Vertrag mit zBoard -->
+  <ItemGroup>
+    <Compile Include="../../Plugins/PluginContract.cs" Link="Contract/PluginContract.cs" />
+  </ItemGroup>
+
+  <!-- Debug wie zBoard mit dem Testschlüssel signieren (zBoard zeigt dann "vom selben Entwickler") -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(MSBuildThisFileDirectory)../../signing/zboard-test.keystore</AndroidSigningKeyStore>
+    <AndroidSigningStorePass>zboard-test</AndroidSigningStorePass>
+    <AndroidSigningKeyAlias>zboard-test</AndroidSigningKeyAlias>
+    <AndroidSigningKeyPass>zboard-test</AndroidSigningKeyPass>
+  </PropertyGroup>
+
+  <!-- Release für Google Play: Upload-Schlüssel per -p:AndroidSigningKeyStore=… usw. übergeben -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidPackageFormats>aab;apk</AndroidPackageFormats>
+  </PropertyGroup>
+
+</Project>

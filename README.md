@@ -142,6 +142,7 @@ prepared form in the app's cache after loading it for the first time (`cache/dic
 | `plugin-apps/DeepL/` | plugin app "zBoard DeepL" (a separate app with internet permission) |
 | `plugin-apps/Pen/` | plugin app "zBoard Pen" (handwriting with Google ML Kit) |
 | `plugin-apps/Voice/` | plugin app "zBoard Voice" (speech recognition with Whisper) |
+| `plugin-apps/Reader/` | plugin app "zBoard Reader" (reads the next answer aloud after dictation) |
 | `Sync/` | `SyncManager` (sync through a plugin), `SyncFileProvider` (hands the file to the plugin) |
 | `plugin-apps/Sync/` | plugin app "zBoard Sync" (Google Drive, OneDrive, Dropbox, WebDAV); provider setup in its README |
 | `tools/` | `build_dictionaries.py` (word lists), `NgramBuilder` (language models), `LanguageModel/train_lm.py` (AI prediction), `SuggestionEval` (suggestion measurement), `LoadBench` (loading times, time per keystroke), `build_emoji.py` (emoji data), `emulator_test.py` |
@@ -392,6 +393,9 @@ used. zBoard has no internet permission (release build).
   recognition service. If the system can't recognize the keyboard language offline, the plugin app **zBoard Voice**
   (`plugin-apps/Voice`, 64-bit devices) takes over: zBoard records until you pause, Whisper turns it into text on the
   device. It needs the internet once to download the speech model (190 or 148 MB). The zBoard app asks for the microphone permission the first time you tap 🎤.
+- **Reading the answer aloud:** with the plugin app **zBoard Reader** (`plugin-apps/Reader`) you hear the next answer in the
+  same app after you dictate. It uses Android's accessibility features, only reads after a dictation and has no internet
+  permission.
 
 ### Regenerating the emoji data
 

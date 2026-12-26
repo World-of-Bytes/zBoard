@@ -9,6 +9,7 @@ internet access – without a plugin, you have a keyboard without internet.
 Plugins: **zBoard DeepL** (`plugin-apps/DeepL`) – translates the selected text or the content of the field;
 **zBoard Pen** (`plugin-apps/Pen`) – handwriting, recognized on the device with Google ML Kit;
 **zBoard Voice** (`plugin-apps/Voice`) – voice typing with Whisper on devices without offline recognition;
+**zBoard Reader** (`plugin-apps/Reader`) – reads the next answer aloud after you dictate;
 **zBoard Sync** (`plugin-apps/Sync`) – syncs settings and learned data between devices via Google Drive, OneDrive,
 Dropbox or WebDAV (HiDrive, Nextcloud …).
 
@@ -88,6 +89,19 @@ the audio itself, so the plugin needs no microphone permission.
 
 Recordings last at most 60 s, the time limit for recognizing is 3 minutes. If zBoard unbinds earlier, the user has
 cancelled. Example: `plugin-apps/Voice`.
+
+### Read-aloud plugins
+
+A plugin with the additional meta-data entry `de.World_of_Bytes.zBoard.plugin.READER` = `true` is told about every
+dictation (except in password fields) and then reads the next answer in that app aloud. zBoard itself reads nothing from
+the screen; how the plugin gets the answer is up to the plugin.
+
+| `what` | Request (`data`) | Reply |
+| --- | --- | --- |
+| `40` Dictated | `package` (app with the input field), `text` (dictated text), `language` | empty **or** `error` (zBoard shows the message once) |
+| `41` Be quiet (the next dictation starts) | – | empty |
+
+Example: `plugin-apps/Reader`.
 
 ### Security
 

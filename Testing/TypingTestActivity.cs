@@ -99,8 +99,54 @@ public sealed class TypingTestActivity : Activity
 
         // Klartext fürs Log, weil Android Passwörter in der Oberfläche maskiert
         field.TextChanged += (_, _) => Android.Util.Log.Info("zBoardTest", "FIELD " + field.Text);
-        SetContentView(field);
+        SetContentView(Intent?.GetBooleanExtra("chat", false) == true ? Chat(field) : field);
         field.RequestFocus();
+    }
+
+    static string Center(View view)
+    {
+        var at = new int[2];
+        view.GetLocationOnScreen(at);
+        return $"{at[0] + view.Width / 2},{at[1] + view.Height / 2}";
+    }
+
+    /// <summary>
+    /// Extra chat=true: kleiner Chat zum Test von zBoard Reader. „Diktat“ füllt das Feld wie die Spracheingabe, „Senden“
+    /// stellt die Nachricht in den Verlauf; danach erscheint eine Antwort Stück für Stück wie in einem KI-Chat.
+    /// </summary>
+    LinearLayout Chat(EditText field)
+    {
+        var history = new LinearLayout(this) { Orientation = Orientation.Vertical };
+        TextView Message(string text)
+        {
+            var view = new TextView(this) { Text = text, TextSize = 18 };
+            history.AddView(view);
+            return view;
+        }
+
+        Message("Alte Nachricht");
+        var dictate = new Button(this) { Text = "Diktat" };
+        dictate.Click += (_, _) => ZBoard.Ime.ZBoardImeService.DictateForTest("kommst du heute");
+        var send = new Button(this) { Text = "Senden" };
+        send.Click += async (_, _) =>
+        {
+            Message(field.Text ?? string.Empty);
+            field.Text = string.Empty;
+            var answer = Message("Schreibt …");
+            await Task.Delay(3000);
+            foreach (string text in new[] { "Gern,", "Gern, ich komme", "Gern, ich komme um acht." })
+            {
+                answer.Text = text;
+                await Task.Delay(700);
+            }
+        };
+
+        var chat = new LinearLayout(this) { Orientation = Orientation.Vertical };
+        chat.SetFitsSystemWindows(true);
+        foreach (var view in new View[] { dictate, send, field, history }) chat.AddView(view);
+        chat.ViewTreeObserver!.GlobalLayout += (_, _) =>
+            Android.Util.Log.Info("zBoardTest", $"CHAT Diktat@{Center(dictate)} Senden@{Center(send)}");
+        return chat;
     }
 }
 #endif

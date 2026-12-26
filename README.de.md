@@ -142,6 +142,7 @@ ersten Laden fertig vorbereitet im Zwischenspeicher der App ab (`cache/dict/`; n
 | `plugin-apps/DeepL/` | Plugin-App „zBoard DeepL“ (eigene App mit Internet-Berechtigung) |
 | `plugin-apps/Pen/` | Plugin-App „zBoard Pen“ (Handschrift mit Google ML Kit) |
 | `plugin-apps/Voice/` | Plugin-App „zBoard Voice“ (Spracherkennung mit Whisper) |
+| `plugin-apps/Reader/` | Plugin-App „zBoard Reader“ (liest nach dem Diktat die nächste Antwort vor) |
 | `Sync/` | `SyncManager` (Abgleich über ein Plugin), `SyncFileProvider` (Datei-Übergabe an das Plugin) |
 | `plugin-apps/Sync/` | Plugin-App „zBoard Sync“ (Google Drive, OneDrive, Dropbox, WebDAV); Einrichtung der Anbieter in der README dort |
 | `tools/` | `build_dictionaries.py` (Wortlisten), `NgramBuilder` (Sprachmodelle), `LanguageModel/train_lm.py` (KI-Vorhersage), `SuggestionEval` (Vorschlagsmessung), `LoadBench` (Ladezeiten, Zeit je Tastendruck), `build_emoji.py` (Emoji-Daten), `emulator_test.py` |
@@ -397,6 +398,9 @@ von Google werden nicht übernommen. zBoard hat keine Internet-Berechtigung (Rel
   64-Bit-Geräte): zBoard nimmt bis zur nächsten Sprechpause auf, Whisper macht daraus auf dem Gerät Text. Internet
   braucht sie einmalig für das Sprachmodell (190 oder 148 MB). Die
   Mikrofon-Berechtigung fragt die zBoard-App beim ersten Tippen auf 🎤 ab.
+- **Antwort vorlesen:** Mit der Plugin-App **zBoard Reader** (`plugin-apps/Reader`) hörst du nach einem Diktat die nächste
+  Antwort in derselben App. Sie nutzt die Bedienungshilfen von Android, liest nur nach einem Diktat und hat keine
+  Internet-Berechtigung.
 
 ### Emoji-Daten neu erzeugen
 

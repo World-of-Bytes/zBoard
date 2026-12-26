@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Welche App beobachtet wird, setzt ReaderService zur Laufzeit; ohne Diktat nur die eigene.
+     Kein isAccessibilityTool: Das ist Apps vorbehalten, deren Hauptzweck die Hilfe bei Behinderungen ist. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowContentChanged|typeWindowStateChanged|typeViewTextChanged|typeViewScrolled"
+    android:accessibilityFeedbackType="feedbackSpoken"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/reader_description"
+    android:notificationTimeout="200"
+    android:packageNames="de.World_of_Bytes.zBoard.Reader"
+    android:settingsActivity="de.World_of_Bytes.zBoard.Reader.MainActivity"
+    android:summary="@string/reader_summary" />
