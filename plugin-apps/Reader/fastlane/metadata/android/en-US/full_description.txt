@@ -1,0 +1,23 @@
+Speak and listen: when you dictate a message with the open source keyboard zBoard and send it, zBoard Reader reads the next answer aloud. In messengers and AI chats, without looking at the screen.
+
+WHAT zBoard Reader DOES
+• Reads the next answer in the same app aloud after each dictation
+• Waits for answers that appear bit by bit until they are complete
+• Uses the voice and speed of your Android text-to-speech
+• Stops as soon as you dictate again
+
+YOUR DATA
+• zBoard Reader uses Android's accessibility features (AccessibilityService API) to read the visible text of the app you dictated into. Only after a dictation, and only until the answer has been read aloud.
+• The text only goes to your device's text-to-speech and is not stored.
+• No internet permission, no account, no ads.
+
+SET UP
+1. Install zBoard and turn it on as your keyboard.
+2. Open zBoard Reader, agree to reading the screen and turn on the accessibility service.
+3. In zBoard, go to Settings → Plugins and turn on "zBoard Reader".
+
+Requires the zBoard keyboard app. The chat has to stay open until the answer arrives.
+
+Open source (BSD 2-Clause): github.com/World-of-Bytes/zBoard
+
+A project by World of Bytes – world-of-bytes.de

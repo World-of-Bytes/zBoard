@@ -9,6 +9,7 @@ fragt nach Internet – wer kein Plugin installiert, hat eine Tastatur ohne Inte
 Plugins: **zBoard DeepL** (`plugin-apps/DeepL`) – übersetzt den markierten Text oder den Inhalt des Felds;
 **zBoard Pen** (`plugin-apps/Pen`) – Handschrift, erkannt mit Google ML Kit auf dem Gerät;
 **zBoard Voice** (`plugin-apps/Voice`) – Spracheingabe mit Whisper auf Geräten ohne Offline-Erkennung;
+**zBoard Reader** (`plugin-apps/Reader`) – liest nach einem Diktat die nächste Antwort vor;
 **zBoard Sync** (`plugin-apps/Sync`) – gleicht Einstellungen und Gelerntes über Google Drive, OneDrive, Dropbox oder
 WebDAV (HiDrive, Nextcloud …) zwischen Geräten ab.
 
@@ -90,6 +91,19 @@ das Plugin braucht also keine Mikrofon-Berechtigung.
 
 Eine Aufnahme dauert höchstens 60 s, das Zeitlimit für das Erkennen ist 3 Minuten. Löst zBoard die Bindung vorher, hat
 der Nutzer abgebrochen. Beispiel: `plugin-apps/Voice`.
+
+### Vorlese-Plugins
+
+Ein Plugin mit zusätzlicher Meta-Angabe `de.World_of_Bytes.zBoard.plugin.READER` = `true` erfährt von jedem Diktat
+(außer in Passwortfeldern) und liest danach die nächste Antwort in dieser App vor. zBoard selbst liest nichts vom
+Bildschirm; wie das Plugin an die Antwort kommt, ist seine Sache.
+
+| `what` | Anfrage (`data`) | Antwort |
+| --- | --- | --- |
+| `40` Diktiert | `package` (App mit dem Eingabefeld), `text` (diktierter Text), `language` | leer **oder** `error` (zBoard zeigt die Meldung einmal) |
+| `41` Still sein (das nächste Diktat beginnt) | – | leer |
+
+Beispiel: `plugin-apps/Reader`.
 
 ### Sicherheit
 

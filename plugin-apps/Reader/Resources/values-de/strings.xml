@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="reader_description">Liest nach einem Diktat mit zBoard die nächste Antwort vor. Dafür liest zBoard Reader den sichtbaren Text der App, in die du diktiert hast, und nur, bis die Antwort vorgelesen ist. Nichts wird gespeichert, und die App hat keine Internet-Berechtigung.</string>
+  <string name="reader_summary">Liest nach dem Diktat die nächste Antwort vor</string>
+</resources>

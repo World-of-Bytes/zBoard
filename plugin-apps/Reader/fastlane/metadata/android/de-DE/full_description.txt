@@ -1,0 +1,23 @@
+Sprechen und zuhören: Diktierst du mit der freien Tastatur zBoard eine Nachricht und schickst sie ab, liest zBoard Reader die nächste Antwort vor. In Messengern und in KI-Chats, ohne dass du auf den Bildschirm schauen musst.
+
+DAS KANN zBoard Reader
+• Liest nach jedem Diktat die nächste Antwort in derselben App vor
+• Wartet bei Antworten, die nach und nach erscheinen, bis sie fertig sind
+• Nutzt Stimme und Tempo deiner Android-Sprachausgabe
+• Hört auf, sobald du wieder diktierst
+
+DEINE DATEN
+• zBoard Reader nutzt die Bedienungshilfen von Android (AccessibilityService API), um den sichtbaren Text der App zu lesen, in die du diktiert hast. Nur nach einem Diktat und nur, bis die Antwort vorgelesen ist.
+• Der Text geht nur an die Sprachausgabe deines Geräts und wird nicht gespeichert.
+• Keine Internet-Berechtigung, kein Konto, keine Werbung.
+
+EINRICHTEN
+1. zBoard installieren und als Tastatur aktivieren.
+2. zBoard Reader öffnen, dem Mitlesen zustimmen und die Bedienungshilfe einschalten.
+3. In zBoard unter Einstellungen → Plugins „zBoard Reader“ einschalten.
+
+Voraussetzung: die Tastatur-App zBoard. Der Chat muss geöffnet bleiben, bis die Antwort da ist.
+
+Open Source (BSD-2-Clause): github.com/World-of-Bytes/zBoard
+
+Ein Projekt von World of Bytes – world-of-bytes.de

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">zBoard Reader</string>
+  <string name="reader_description">Reads the next answer aloud after you dictate a message with zBoard. For this, zBoard Reader reads the visible text of the app you dictated into, and only until the answer has been read. Nothing is stored, and the app has no internet permission.</string>
+  <string name="reader_summary">Reads the next answer aloud after dictation</string>
+</resources>

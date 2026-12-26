@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#07090D">
 <meta name="robots" content="index, follow">
 <title>Datenschutzerklärung zBoard · Privacy Policy zBoard – World of Bytes</title>
-<meta name="description" content="Datenschutzerklärung für die Android-Tastatur zBoard und die Plugin-Apps zBoard Sync, zBoard Pen, zBoard Voice und zBoard DeepL von World of Bytes.">
+<meta name="description" content="Datenschutzerklärung für die Android-Tastatur zBoard und die Plugin-Apps zBoard Sync, zBoard Pen, zBoard Voice, zBoard Reader und zBoard DeepL von World of Bytes.">
 <link rel="canonical" href="https://world-of-bytes.de/zboard/datenschutz/">
 <style>
   :root {
@@ -69,7 +69,7 @@
 <!-- ============================== DEUTSCH ============================== -->
 <article id="de" lang="de">
   <h1>Datenschutzerklärung für zBoard und seine Plugin-Apps</h1>
-  <p class="stand">Stand: 23. Dezember 2026 · <a href="#en">English version below</a></p>
+  <p class="stand">Stand: 26. Dezember 2026 · <a href="#en">English version below</a></p>
 
   <div class="summary">
     <p><strong>Kurz gesagt:</strong> Die Tastatur zBoard hat keine Internet-Berechtigung. Sie sendet nichts an World of Bytes oder an Dritte. Was zBoard aus deinen Eingaben lernt, bleibt auf deinem Gerät.</p>
@@ -86,6 +86,7 @@
       <li><a href="#pen">zBoard Pen (Handschrift)</a></li>
       <li><a href="#deepl">zBoard DeepL (Übersetzen)</a></li>
       <li><a href="#voice">zBoard Voice (Spracherkennung)</a></li>
+      <li><a href="#reader">zBoard Reader (Vorlesen)</a></li>
       <li><a href="#google-play">Google Play</a></li>
       <li><a href="#rechte">Rechtsgrundlagen und deine Rechte</a></li>
       <li><a href="#sonstiges">Kinder, Änderungen, Kontakt</a></li>
@@ -106,6 +107,7 @@
       <tr><td><a href="#pen">zBoard Pen</a></td><td><code>de.World_of_Bytes.zBoard.Pen</code></td><td>ja, für Schriftmodelle von Google</td></tr>
       <tr><td><a href="#deepl">zBoard DeepL</a></td><td><code>de.World_of_Bytes.zBoard.DeepL</code></td><td>ja, nur zu DeepL</td></tr>
       <tr><td><a href="#voice">zBoard Voice</a></td><td><code>de.World_of_Bytes.zBoard.Voice</code></td><td>ja, für das Sprachmodell von Hugging Face</td></tr>
+      <tr><td><a href="#reader">zBoard Reader</a></td><td><code>de.World_of_Bytes.zBoard.Reader</code></td><td>nein</td></tr>
     </tbody>
   </table>
   <p>Für den Besuch dieser Website gilt die <a href="https://world-of-bytes.de/#datenschutz">Datenschutzerklärung von world-of-bytes.de</a>.</p>
@@ -130,7 +132,7 @@
   <p>Hast du das Plugin <a href="#voice">zBoard Voice</a> eingeschaltet und erkennt dein Gerät die Sprache nicht offline, nimmt zBoard nach dem Tippen auf das Mikrofon selbst auf (höchstens 60 Sekunden, bis zur nächsten Sprechpause) und übergibt die Aufnahme an zBoard Voice. Sie liegt nur im Arbeitsspeicher und wird nach dem Erkennen verworfen.</p>
 
   <h3>Plugins</h3>
-  <p>Ein Plugin ist eine eigene App, die du zusätzlich installierst. zBoard bekommt dadurch keinen Internetzugriff. Ein Plugin erhält nur dann Daten, wenn du es unter Einstellungen → Plugins eingeschaltet hast. Text aus Passwortfeldern gibt zBoard nie an Plugins weiter. Welche Daten die Plugins von World of Bytes erhalten und was sie damit tun, steht in den Abschnitten <a href="#sync">3</a> bis <a href="#voice">6</a>. Für Plugins anderer Herausgeber gilt deren eigene Datenschutzerklärung.</p>
+  <p>Ein Plugin ist eine eigene App, die du zusätzlich installierst. zBoard bekommt dadurch keinen Internetzugriff. Ein Plugin erhält nur dann Daten, wenn du es unter Einstellungen → Plugins eingeschaltet hast. Text aus Passwortfeldern gibt zBoard nie an Plugins weiter. Welche Daten die Plugins von World of Bytes erhalten und was sie damit tun, steht in den Abschnitten <a href="#sync">3</a> bis <a href="#reader">7</a>. Für Plugins anderer Herausgeber gilt deren eigene Datenschutzerklärung.</p>
 
   <h3>Berechtigungen</h3>
   <table>
@@ -193,14 +195,25 @@
   </ul>
   <p class="muted">Berechtigungen: Internet (<code>INTERNET</code>), Netzwerkstatus (<code>ACCESS_NETWORK_STATE</code>, um vor dem Laden über Mobilfunk zu fragen). Eine Mikrofon-Berechtigung hat zBoard Voice nicht.</p>
 
-  <h2 id="google-play">7. Google Play</h2>
+  <h2 id="reader">7. zBoard Reader (Vorlesen)</h2>
+  <p>zBoard Reader liest nach einem Diktat mit zBoard die nächste Antwort vor, zum Beispiel in einem Messenger. Dafür nutzt die App die Bedienungshilfen von Android (AccessibilityService API).</p>
+  <ul>
+    <li>Nach jedem Diktat übergibt zBoard den diktierten Text und den Namen der App, in die du diktiert hast, nie aus Passwortfeldern.</li>
+    <li>zBoard Reader liest dann den <strong>sichtbaren Text dieser App</strong>, auch Nachrichten anderer Personen, bis die nächste Antwort vorgelesen ist. Es wartet höchstens je zehn Minuten auf das Abschicken und auf die Antwort. Ohne Diktat liest es nichts.</li>
+    <li>Der Text geht nur an die Sprachausgabe, die auf deinem Gerät eingestellt ist (z. B. von Google). Für sie gilt die Datenschutzerklärung ihres Anbieters. zBoard Reader speichert den Text nicht und hat <strong>keine Internet-Berechtigung</strong>.</li>
+    <li>Gelesen wird erst, wenn du in der App zugestimmt und sie in den Bedienungshilfen von Android eingeschaltet hast. Beides kannst du jederzeit zurücknehmen.</li>
+    <li>World of Bytes erhält keine Daten.</li>
+  </ul>
+  <p class="muted">Berechtigung: Bedienungshilfe (<code>BIND_ACCESSIBILITY_SERVICE</code>).</p>
+
+  <h2 id="google-play">8. Google Play</h2>
   <p>Die Apps werden über Google Play vertrieben. Für den Download, Updates und Zahlungen ist Google verantwortlich, es gilt die <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>. Google stellt World of Bytes in der Play Console zusammengefasste Statistiken bereit, z. B. Zahl der Installationen, Bewertungen sowie Absturz- und Leistungsberichte von Nutzern, die der Weitergabe in ihren Android-Einstellungen zugestimmt haben. Diese Berichte enthalten keine eingegebenen Texte. World of Bytes nutzt sie nur, um Fehler zu beheben.</p>
 
-  <h2 id="rechte">8. Rechtsgrundlagen und deine Rechte</h2>
+  <h2 id="rechte">9. Rechtsgrundlagen und deine Rechte</h2>
   <p>World of Bytes verarbeitet über die Apps keine personenbezogenen Daten von dir auf eigenen Systemen. Die Verarbeitung auf deinem Gerät geschieht in deinem Auftrag und unter deiner Kontrolle. Die Übermittlung an Cloud-Anbieter, an DeepL und an den Erkennungsdienst erfolgt nur, weil du die jeweilige Funktion ausdrücklich einrichtest oder auslöst (Art. 6 Abs. 1 lit. b DSGVO). Für die Verarbeitung bei diesen Anbietern sind die Anbieter selbst verantwortlich. Wenn du uns per E-Mail schreibst, nutzen wir deine Angaben nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO).</p>
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Wende dich dafür an <a href="mailto:kontakt@world-of-bytes.de">kontakt@world-of-bytes.de</a>. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der <a href="https://www.datenschutz-berlin.de/">Berliner Beauftragten für Datenschutz und Informationsfreiheit</a>.</p>
 
-  <h2 id="sonstiges">9. Kinder, Änderungen, Kontakt</h2>
+  <h2 id="sonstiges">10. Kinder, Änderungen, Kontakt</h2>
   <p><strong>Kinder:</strong> Die Apps richten sich nicht gezielt an Kinder. Sie erheben auch von Kindern keine Daten für World of Bytes.</p>
   <p><strong>Änderungen:</strong> Wenn sich die Apps ändern, passen wir diese Erklärung an. Es gilt immer die hier veröffentlichte Fassung mit dem oben genannten Stand.</p>
   <p><strong>Fragen zum Datenschutz:</strong> <a href="mailto:kontakt@world-of-bytes.de">kontakt@world-of-bytes.de</a></p>
@@ -211,7 +224,7 @@
 <!-- ============================== ENGLISH ============================== -->
 <article id="en" lang="en">
   <h1>Privacy Policy for zBoard and its plugin apps</h1>
-  <p class="stand">Last updated: 23 December 2026 · <a href="#de">Deutsche Fassung oben</a></p>
+  <p class="stand">Last updated: 26 December 2026 · <a href="#de">Deutsche Fassung oben</a></p>
 
   <div class="summary">
     <p><strong>In short:</strong> The zBoard keyboard has no internet permission. It sends nothing to World of Bytes or to third parties. What zBoard learns from your typing stays on your device.</p>
@@ -228,6 +241,7 @@
       <li><a href="#en-pen">zBoard Pen (handwriting)</a></li>
       <li><a href="#en-deepl">zBoard DeepL (translation)</a></li>
       <li><a href="#en-voice">zBoard Voice (speech recognition)</a></li>
+      <li><a href="#en-reader">zBoard Reader (reading aloud)</a></li>
       <li><a href="#en-google-play">Google Play</a></li>
       <li><a href="#en-rights">Legal bases and your rights</a></li>
       <li><a href="#en-other">Children, changes, contact</a></li>
@@ -248,6 +262,7 @@
       <tr><td><a href="#en-pen">zBoard Pen</a></td><td><code>de.World_of_Bytes.zBoard.Pen</code></td><td>yes, for handwriting models from Google</td></tr>
       <tr><td><a href="#en-deepl">zBoard DeepL</a></td><td><code>de.World_of_Bytes.zBoard.DeepL</code></td><td>yes, only to DeepL</td></tr>
       <tr><td><a href="#en-voice">zBoard Voice</a></td><td><code>de.World_of_Bytes.zBoard.Voice</code></td><td>yes, for the speech model from Hugging Face</td></tr>
+      <tr><td><a href="#en-reader">zBoard Reader</a></td><td><code>de.World_of_Bytes.zBoard.Reader</code></td><td>no</td></tr>
     </tbody>
   </table>
   <p>Visits to this website are covered by the <a href="https://world-of-bytes.de/#datenschutz">world-of-bytes.de privacy policy</a>.</p>
@@ -272,7 +287,7 @@
   <p>If you have turned on the plugin <a href="#en-voice">zBoard Voice</a> and your device can't recognize the language offline, zBoard records the audio itself after you tap the microphone (at most 60 seconds, until you pause) and hands the recording to zBoard Voice. It is only kept in memory and discarded after recognition.</p>
 
   <h3>Plugins</h3>
-  <p>A plugin is a separate app that you install in addition. zBoard itself does not gain internet access. A plugin only receives data when you have turned it on under Settings → Plugins. zBoard never passes text from password fields to plugins. Sections <a href="#en-sync">3</a> to <a href="#en-voice">6</a> describe what data the World of Bytes plugins receive and what they do with it. Plugins from other publishers are governed by their own privacy policies.</p>
+  <p>A plugin is a separate app that you install in addition. zBoard itself does not gain internet access. A plugin only receives data when you have turned it on under Settings → Plugins. zBoard never passes text from password fields to plugins. Sections <a href="#en-sync">3</a> to <a href="#en-reader">7</a> describe what data the World of Bytes plugins receive and what they do with it. Plugins from other publishers are governed by their own privacy policies.</p>
 
   <h3>Permissions</h3>
   <table>
@@ -335,14 +350,25 @@
   </ul>
   <p class="muted">Permissions: internet (<code>INTERNET</code>), network state (<code>ACCESS_NETWORK_STATE</code>, to ask before downloading over mobile data). zBoard Voice has no microphone permission.</p>
 
-  <h2 id="en-google-play">7. Google Play</h2>
+  <h2 id="en-reader">7. zBoard Reader (reading aloud)</h2>
+  <p>zBoard Reader reads the next answer aloud after you dictate with zBoard, for example in a messenger. To do this, the app uses Android's accessibility features (AccessibilityService API).</p>
+  <ul>
+    <li>After each dictation, zBoard hands over the dictated text and the name of the app you dictated into, never from password fields.</li>
+    <li>zBoard Reader then reads the <strong>visible text of that app</strong>, including other people's messages, until the next answer has been read aloud. It waits at most ten minutes each for you to send and for the answer. Without a dictation it reads nothing.</li>
+    <li>The text only goes to the text-to-speech engine set on your device (e.g. from Google). Its provider's privacy policy applies. zBoard Reader does not store the text and has <strong>no internet permission</strong>.</li>
+    <li>It only reads after you have agreed in the app and turned it on in Android's accessibility settings. You can withdraw both at any time.</li>
+    <li>World of Bytes receives no data.</li>
+  </ul>
+  <p class="muted">Permission: accessibility service (<code>BIND_ACCESSIBILITY_SERVICE</code>).</p>
+
+  <h2 id="en-google-play">8. Google Play</h2>
   <p>The apps are distributed through Google Play. Google is responsible for downloads, updates and payments; the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> applies. In the Play Console, Google provides World of Bytes with aggregated statistics, such as the number of installs, ratings, and crash and performance reports from users who have agreed to share them in their Android settings. These reports contain no typed text. World of Bytes uses them only to fix bugs.</p>
 
-  <h2 id="en-rights">8. Legal bases and your rights</h2>
+  <h2 id="en-rights">9. Legal bases and your rights</h2>
   <p>World of Bytes does not process any of your personal data on its own systems through these apps. Processing on your device happens on your behalf and under your control. Data is transferred to cloud providers, to DeepL and to the recognition service only because you explicitly set up or trigger the respective feature (Art. 6(1)(b) GDPR). These providers are themselves responsible for their processing. If you email us, we use your details only to answer your request (Art. 6(1)(b) or (f) GDPR).</p>
   <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15 to 21 GDPR). Contact <a href="mailto:kontakt@world-of-bytes.de">kontakt@world-of-bytes.de</a>. You may also lodge a complaint with a data protection supervisory authority, for example the <a href="https://www.datenschutz-berlin.de/">Berlin Commissioner for Data Protection and Freedom of Information</a>.</p>
 
-  <h2 id="en-other">9. Children, changes, contact</h2>
+  <h2 id="en-other">10. Children, changes, contact</h2>
   <p><strong>Children:</strong> The apps are not specifically directed at children. They collect no data for World of Bytes from children either.</p>
   <p><strong>Changes:</strong> When the apps change, we update this policy. The version published here, with the date shown above, always applies. If the German and English versions differ, the German version prevails.</p>
   <p><strong>Privacy questions:</strong> <a href="mailto:kontakt@world-of-bytes.de">kontakt@world-of-bytes.de</a></p>

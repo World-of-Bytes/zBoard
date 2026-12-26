@@ -30,6 +30,7 @@ public sealed partial class ZBoardImeService
     SpeechRecognizer? _recognizer;
     bool _voiceActive;
     bool _voiceHasPartial;
+    string _voicePartial = string.Empty;  // letztes Zwischenergebnis
     bool _voiceEnded;                     // Aufnahme beendet, warten auf das Ergebnis
     Java.Lang.Runnable? _voiceTimeout;
     Handler? _voiceHandler;
@@ -62,6 +63,7 @@ public sealed partial class ZBoardImeService
             return;
         }
 
+        StopReader(); // sonst nimmt das Mikrofon die vorgelesene Antwort mit auf
         if (!_voiceStarting) _ = ChooseAndStartVoice();
     }
 
@@ -274,6 +276,7 @@ public sealed partial class ZBoardImeService
         {
             Ic?.FinishComposingText();
             _voiceHasPartial = false;
+            ArmReader(_voicePartial);
         }
 
         UpdateSuggestions();
@@ -285,6 +288,7 @@ public sealed partial class ZBoardImeService
         if (!_voiceActive || ic == null || string.IsNullOrWhiteSpace(text)) return;
         ic.SetComposingText(J(VoiceText(text)), 1);
         _voiceHasPartial = true;
+        _voicePartial = text;
     }
 
     void OnVoiceFinal(string? text)
@@ -296,6 +300,7 @@ public sealed partial class ZBoardImeService
             ic.CommitText(J(VoiceText(text)), 1); // ersetzt das Zwischenergebnis
             _voiceHasPartial = false;
             UpdateAutoShift();
+            ArmReader(text);
         }
 
         EndVoice();

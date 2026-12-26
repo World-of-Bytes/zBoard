@@ -1,10 +1,11 @@
 # Datenschutzerklärung für zBoard
 
-*Stand: 23. Dezember 2026 · English version below*
+*Stand: 26. Dezember 2026 · English version below*
 
 zBoard ist eine Tastatur-App für Android von World of Bytes, Patrick Zeriadtke, Dickhardtstr. 52, 12159 Berlin
 (kontakt@world-of-bytes.de). Diese Erklärung gilt für zBoard (`de.World_of_Bytes.zBoard`) und die Plugin-Apps
-zBoard Sync (`….Sync`), zBoard Pen (`….Pen`), zBoard Voice (`….Voice`) und zBoard DeepL (`….DeepL`).
+zBoard Sync (`….Sync`), zBoard Pen (`….Pen`), zBoard Voice (`….Voice`), zBoard Reader
+(`….Reader`) und zBoard DeepL (`….DeepL`).
 
 Veröffentlicht unter https://world-of-bytes.de/zboard/datenschutz/ – Quelle der Seite:
 [docs/website/zboard/datenschutz/index.html](website/zboard/datenschutz/index.html). Bei Änderungen beide anpassen.
@@ -82,6 +83,17 @@ werden gespeichert; eine eigene Mikrofon-Berechtigung hat die App nicht. Interne
 Sprachmodell lädst: Es kommt von Hugging Face, Inc. (USA), die dabei technisch notwendige Daten wie deine IP-Adresse
 erhält; es gilt die Datenschutzerklärung von Hugging Face. World of Bytes erhält nichts.
 
+## Antworten vorlesen (Plugin „zBoard Reader“)
+
+Hast du „zBoard Reader“ eingeschaltet, übergibt zBoard ihm nach jedem Diktat den diktierten Text und den Namen der App,
+in die du diktiert hast (nie aus Passwortfeldern). zBoard Reader liest dann über die Bedienungshilfen von Android den
+sichtbaren Text dieser App, auch Nachrichten anderer, bis die nächste Antwort vorgelesen ist. Er wartet höchstens je
+zehn Minuten auf das Abschicken und auf die Antwort. Vorher und danach liest er nichts. Der Text geht nur an die
+Sprachausgabe, die auf deinem Gerät eingestellt ist (z. B. von Google; für sie gilt die Datenschutzerklärung ihres
+Anbieters). zBoard Reader speichert ihn nicht und hat keine Internet-Berechtigung. World of Bytes erhält nichts. Die App
+liest erst, wenn du in ihr zugestimmt und sie in den Bedienungshilfen eingeschaltet hast; beides kannst du jederzeit
+zurücknehmen.
+
 ## Plugins
 
 zBoard kann um Plugins erweitert werden – eigene Apps wie „zBoard DeepL“, die z. B. Internet zum Übersetzen nutzen.
@@ -125,11 +137,12 @@ World of Bytes, Patrick Zeriadtke · Dickhardtstr. 52, 12159 Berlin · kontakt@w
 
 # Privacy policy for zBoard
 
-*Last updated: 23 December 2026*
+*Last updated: 26 December 2026*
 
 zBoard is a keyboard app for Android by World of Bytes, Patrick Zeriadtke, Dickhardtstr. 52, 12159 Berlin, Germany
 (kontakt@world-of-bytes.de). This policy covers zBoard (`de.World_of_Bytes.zBoard`) and the plugin apps
-zBoard Sync (`….Sync`), zBoard Pen (`….Pen`), zBoard Voice (`….Voice`) and zBoard DeepL (`….DeepL`).
+zBoard Sync (`….Sync`), zBoard Pen (`….Pen`), zBoard Voice (`….Voice`), zBoard Reader
+(`….Reader`) and zBoard DeepL (`….DeepL`).
 
 Published at https://world-of-bytes.de/zboard/datenschutz/ – source of the page:
 [docs/website/zboard/datenschutz/index.html](website/zboard/datenschutz/index.html). Keep both in sync.
@@ -203,6 +216,16 @@ zBoard Voice recognizes the recording with Whisper on the device. Neither the re
 or is stored; the app has no microphone permission of its own. zBoard Voice only uses the internet when you download a
 speech model: it comes from Hugging Face, Inc. (USA), which receives technically necessary data such as your IP
 address; Hugging Face's privacy policy applies. World of Bytes receives nothing.
+
+## Reading answers aloud (plugin "zBoard Reader")
+
+If you have turned on "zBoard Reader", zBoard hands it the dictated text and the name of the app you dictated into after
+each dictation (never from password fields). zBoard Reader then uses Android's accessibility features to read the visible
+text of that app, including other people's messages, until the next answer has been read aloud. It waits at most ten
+minutes each for you to send and for the answer. It reads nothing before or after that. The text only goes to the
+text-to-speech engine set on your device (e.g. from Google; its provider's privacy policy applies). zBoard Reader does
+not store it and has no internet permission. World of Bytes receives nothing. The app only reads after you have agreed in
+it and turned it on in the accessibility settings; you can withdraw both at any time.
 
 ## Plugins
 

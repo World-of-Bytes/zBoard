@@ -45,9 +45,13 @@ public sealed partial class ZBoardImeService
         CancelPlugin();
         _pluginUndo = null;
         var enabled = _profile.IsPassword ? [] : PluginRegistry.Enabled(this, _settings);
-        _enabledPlugins = [.. enabled.Where(p => !p.CanSync && !p.CanInk && !p.CanVoice)];
+        _enabledPlugins = [.. enabled.Where(p => !p.CanSync && !p.CanInk && !p.CanVoice && !p.CanReader)];
         _inkPlugin = enabled.FirstOrDefault(p => p.CanInk);
         _voicePlugin = enabled.FirstOrDefault(p => p.CanVoice);
+        _readerPlugin = enabled.FirstOrDefault(p => p.CanReader);
+#if DEBUG || ZBOARD_TESTHOOKS
+        s_testInstance = this;
+#endif
         _suggestionBar?.ToolbarItems = ToolbarFor(_enabledPlugins.Count > 0, _inkPlugin != null);
     }
 

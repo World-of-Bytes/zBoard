@@ -38,6 +38,8 @@
     <Compile Include="../../plugin-apps/Voice/VoiceModels.cs" Link="Core/VoiceModels.cs" />
     <Compile Include="../../plugin-apps/Voice/SpeechCompaction.cs" Link="Core/SpeechCompaction.cs" />
     <Compile Include="../../plugin-apps/Voice/TranscriptCleanup.cs" Link="Core/TranscriptCleanup.cs" />
+    <Compile Include="../../plugin-apps/Reader/ReplyTracker.cs" Link="Core/ReplyTracker.cs" />
+    <Compile Include="../../plugin-apps/Reader/SpeechText.cs" Link="Core/SpeechText.cs" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,1 @@
+Erste Veröffentlichung: liest nach einem Diktat mit zBoard die nächste Antwort vor.

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bewusst KEINE INTERNET-Berechtigung: Wer Bildschirmtext lesen darf, soll nichts senden können.
+     Hinweis: Debug-Builds von .NET for Android fügen INTERNET für den Debugger automatisch hinzu, Release-Builds nicht. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Paketsichtbarkeit (ab Android 11): Sprachausgabe finden -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.TTS_SERVICE" />
+    </intent>
+  </queries>
+
+  <application
+      android:label="zBoard Reader"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher"
+      android:allowBackup="false"
+      android:supportsRtl="true" />
+</manifest>

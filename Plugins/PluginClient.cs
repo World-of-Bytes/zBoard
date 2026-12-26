@@ -170,6 +170,22 @@ public sealed class PluginClient(Context context)
         }
     }
 
+    // ---------- Vorlesen ----------
+
+    /// <summary>Nach einem Diktat: Das Plugin soll die nächste Antwort vorlesen. Ergebnis: Fehlermeldung oder null.</summary>
+    public async Task<string?> ArmReaderAsync(PluginInfo plugin, string package, string text, string language)
+    {
+        var data = new Bundle();
+        data.PutString(PluginContract.KeyPackage, package);
+        data.PutString(PluginContract.KeyText, text);
+        data.PutString(PluginContract.KeyLanguage, language);
+        var reply = await RequestAsync(plugin, PluginContract.MsgReaderArm, data, ListTimeout, CancellationToken.None);
+        return reply?.GetString(PluginContract.KeyError);
+    }
+
+    public Task StopReaderAsync(PluginInfo plugin) =>
+        RequestAsync(plugin, PluginContract.MsgReaderStop, new Bundle(), ListTimeout, CancellationToken.None);
+
     // ---------- Synchronisation ----------
 
     public static readonly TimeSpan SyncTimeout = TimeSpan.FromSeconds(90);
