@@ -141,7 +141,9 @@ def field_text():
 
 
 def ui_nodes():
-    shell("uiautomator dump /sdcard/zboard-ui.xml")
+    result = shell("uiautomator dump /sdcard/zboard-ui.xml 2>&1", check=False)
+    if "dumped to" not in result:
+        print("uiautomator dump fehlgeschlagen, letzter Stand gilt weiter:", result.strip()[:200])
     xml = adb("exec-out", "cat", "/sdcard/zboard-ui.xml")
     return list(ET.fromstring(xml).iter("node"))
 
@@ -623,7 +625,7 @@ def main():
                 time.sleep(2)
 
         # Vorlesen mit zBoard Reader: diktieren, senden, die nächste Antwort muss einmal und vollständig vorgelesen
-        # werden. „uiautomator dump“ hält Bedienungshilfen an, deshalb zwischen Diktat und Ergebnis keine Dumps.
+        # werden.
         if reader_apk:
             reader = "de.World_of_Bytes.zBoard.Reader"
             try:
@@ -631,25 +633,20 @@ def main():
                 shell(f"am start -W -n {reader}/{reader}.MainActivity --ez consent true")
                 shell(f"settings put secure enabled_accessibility_services {reader}/{reader}.ReaderService")
                 shell("settings put secure accessibility_enabled 1")
+                adb("logcat", "-c", check=False)
                 shell(f"am start -W --activity-clear-task -n {TEST_ACTIVITY} --ez chat true --es plugins {reader}")
                 time.sleep(3)
-                # Die Tastenpositionen sind noch vom vorigen Testfeld bekannt: auf den Chat selbst warten (Debug startet langsam)
-                buttons, visible, end = {}, [], time.time() + 60
+                # Lage der Schaltflächen aus dem Log statt aus „uiautomator dump“: Schlägt der Dump fehl, liest ui_nodes()
+                # den vorigen Bildschirm, und er hält außerdem Bedienungshilfen an.
+                buttons, end = {}, time.time() + 60
                 while len(buttons) < 2 and time.time() < end:
-                    nodes = ui_nodes()
-                    visible = [n.get("text") for n in nodes if n.get("text")]
-                    for node in nodes:
-                        if node.get("text") in ("Diktat", "Senden"):
-                            x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
-                            buttons[node.get("text")] = ((x1 + x2) // 2, (y1 + y2) // 2)
-                    if len(buttons) < 2:
-                        dismiss_system_dialogs()
-                        time.sleep(2)
+                    time.sleep(2)
+                    lines = re.findall(r"CHAT (.*)$", adb("logcat", "-d", "-s", "zBoardTest:I", check=False), re.M)
+                    buttons = {k: (int(x), int(y)) for k, x, y in re.findall(r"(\w+)@(\d+),(\d+)", lines[-1])} if lines else {}
                 if len(buttons) < 2:
                     screenshot(out_dir, "5f-vorlesen")
-                    raise RuntimeError(f"Testchat nicht sichtbar, stattdessen: {visible[:12]}")
+                    raise RuntimeError("Testchat erscheint nicht (keine Positionen im Log)")
                 kb.wait_for("de")
-                time.sleep(5)  # Bedienungshilfe startet nach dem Dump neu
                 adb("logcat", "-c", check=False)
                 tap(buttons["Diktat"])
                 time.sleep(3)

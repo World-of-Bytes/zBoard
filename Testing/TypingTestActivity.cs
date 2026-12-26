@@ -103,6 +103,13 @@ public sealed class TypingTestActivity : Activity
         field.RequestFocus();
     }
 
+    static string Center(View view)
+    {
+        var at = new int[2];
+        view.GetLocationOnScreen(at);
+        return $"{at[0] + view.Width / 2},{at[1] + view.Height / 2}";
+    }
+
     /// <summary>
     /// Extra chat=true: kleiner Chat zum Test von zBoard Reader. „Diktat“ füllt das Feld wie die Spracheingabe, „Senden“
     /// stellt die Nachricht in den Verlauf; danach erscheint eine Antwort Stück für Stück wie in einem KI-Chat.
@@ -137,6 +144,8 @@ public sealed class TypingTestActivity : Activity
         var chat = new LinearLayout(this) { Orientation = Orientation.Vertical };
         chat.SetFitsSystemWindows(true);
         foreach (var view in new View[] { dictate, send, field, history }) chat.AddView(view);
+        chat.ViewTreeObserver!.GlobalLayout += (_, _) =>
+            Android.Util.Log.Info("zBoardTest", $"CHAT Diktat@{Center(dictate)} Senden@{Center(send)}");
         return chat;
     }
 }
