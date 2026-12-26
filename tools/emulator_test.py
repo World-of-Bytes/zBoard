@@ -633,12 +633,22 @@ def main():
                 shell("settings put secure accessibility_enabled 1")
                 shell(f"am start -W --activity-clear-task -n {TEST_ACTIVITY} --ez chat true --es plugins {reader}")
                 time.sleep(3)
+                # Die Tastenpositionen sind noch vom vorigen Testfeld bekannt: auf den Chat selbst warten (Debug startet langsam)
+                buttons, visible, end = {}, [], time.time() + 60
+                while len(buttons) < 2 and time.time() < end:
+                    nodes = ui_nodes()
+                    visible = [n.get("text") for n in nodes if n.get("text")]
+                    for node in nodes:
+                        if node.get("text") in ("Diktat", "Senden"):
+                            x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
+                            buttons[node.get("text")] = ((x1 + x2) // 2, (y1 + y2) // 2)
+                    if len(buttons) < 2:
+                        dismiss_system_dialogs()
+                        time.sleep(2)
+                if len(buttons) < 2:
+                    screenshot(out_dir, "5f-vorlesen")
+                    raise RuntimeError(f"Testchat nicht sichtbar, stattdessen: {visible[:12]}")
                 kb.wait_for("de")
-                buttons = {}
-                for node in ui_nodes():
-                    if node.get("text") in ("Diktat", "Senden"):
-                        x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
-                        buttons[node.get("text")] = ((x1 + x2) // 2, (y1 + y2) // 2)
                 time.sleep(5)  # Bedienungshilfe startet nach dem Dump neu
                 adb("logcat", "-c", check=False)
                 tap(buttons["Diktat"])
